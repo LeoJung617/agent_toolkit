@@ -43,7 +43,7 @@ jobs:
           gh label create "$label" --color 0E8A16 --description '매주 자동 점검 결과' 2>/dev/null || true
           gh label create '후보 제보' --color 1D76DB --description 'SNS 등에서 본 도구 제보' 2>/dev/null || true
           for n in $(gh issue list --label "$label" --state open --json number --jq '.[].number'); do
-            gh issue close "$n" --comment '다음 주 점검이 올라와 닫습니다. 체크와 댓글은 닫힌 뒤에도 매월 반영 때 읽습니다.'
+            gh issue close "$n" --comment '다음 주 점검이 올라와 닫습니다. 체크와 댓글은 닫힌 뒤에도 다음 반영 때 읽습니다.'
           done
           gh issue create --title "주간 점검 $(date -u +%F)" --label "$label" --body-file issue.md
       - name: 기록 저장 (watch-data 브랜치)
