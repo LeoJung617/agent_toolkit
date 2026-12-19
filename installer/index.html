@@ -233,7 +233,9 @@ const C = window.CATALOG, G = window.AgentToolkitGen;
 document.getElementById('ver').textContent = C.VERSION;
 document.getElementById('itemCount').textContent = C.ITEMS.length;
 document.querySelector('.lg.core').textContent = C.STANDARD.tiers.core;
-if (C.RELEASE) document.getElementById('rel').innerHTML = `v${C.RELEASE.version} · ${C.RELEASE.date} 업데이트 · <a href="https://github.com/LeoJung617/agent_toolkit/blob/main/CHANGELOG.md" target="_blank" rel="noopener">변경 내역</a>`;
+// 버전 줄 끝에 점검 주기: health.json 이 오면 마지막 점검 날짜를 붙임 (관리 방식은 guide.html#upkeep)
+const relLine = (date) => { if (C.RELEASE) document.getElementById('rel').innerHTML = `v${C.RELEASE.version} · ${C.RELEASE.date} 업데이트 · <a href="https://github.com/LeoJung617/agent_toolkit/blob/main/CHANGELOG.md" target="_blank" rel="noopener">변경 내역</a> · <a href="guide.html#upkeep">${date ? `${String(date).replace(/[^\d-]/g, '')} 점검` : '점검'} (매주 일요일)</a>`; };
+relLine();
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KEY = 'agent-toolkit-v1', OLD_KEY = 'claude-setup-v1'; // 옛 이름으로 저장한 선택도 불러옴
@@ -431,7 +433,7 @@ $('#bDl').addEventListener('click', () => {
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = last.filename; a.click(); URL.revokeObjectURL(a.href);
 });
 all();
-fetch('health.json').then((r) => (r.ok ? r.json() : null)).then((h) => { if (h && h.items) { H = h; renderGroups(); } }).catch(() => {});
+fetch('health.json').then((r) => (r.ok ? r.json() : null)).then((h) => { if (h && h.items) { H = h; renderGroups(); relLine(h.date); } }).catch(() => {});
 }
 </script>
 </body>
