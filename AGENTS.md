@@ -60,7 +60,7 @@ installer/
 .claude-plugin/marketplace.json, installer/.claude-plugin/plugin.json   플러그인 정의 (version 이 곧 툴킷 버전)
 CHANGELOG.md   버전별 변경 내역 (맨 위 = plugin.json 버전)
 .github/workflows/release.yml   버전이 main 에 들어오면 릴리스 v버전 자동 생성
-.github/workflows/watch.yml     매주 일요일 「주간 점검」 이슈 (기록·건강 점수 health.json 은 watch-data 브랜치)
+.github/workflows/watch.yml     매주 일요일 05:30 KST 「주간 점검」 이슈, 07:30 에이전트 보고 (기록·건강 점수 health.json 은 watch-data 브랜치)
 .github/workflows/pages.yml     웹 화면을 GitHub Pages 로 배포 (main 에 화면 파일이 바뀌면, 주간 점검이 끝나면 health.json 과 함께)
 .github/ISSUE_TEMPLATE/candidate.yml   SNS 등에서 본 도구를 남기는 「후보 제보」 양식
 ```
