@@ -55,7 +55,7 @@ installer/
   cli.js        명령줄 도구
   index.html    웹 선택 화면, guide.html 항목 안내 페이지 (catalog.js 를 그대로 읽음)
   skills/setup/SKILL.md   에이전트용 세팅 절차 (/plugin-picker:setup)
-  watch/        주간 점검: scan.js (후보·항목 건강·묶음 점검 → 이슈 본문, 건강 점수 health.json), sources.json (검색어·문턱), README.md
+  watch/        정기 점검: scan.js (후보·항목 건강·묶음 점검 → 이슈 본문, 건강 점수 health.json), sources.json (검색어·문턱), decisions.json (사람이 정한 것), report-prompt.md (07:30 보고 예약 작업의 일정·프롬프트, 옮길 때 다시 만듦), README.md
   test/         node --test installer/test/*.test.js
 .claude-plugin/marketplace.json, installer/.claude-plugin/plugin.json   플러그인 정의 (version 이 곧 툴킷 버전)
 CHANGELOG.md   버전별 변경 내역 (맨 위 = plugin.json 버전)
@@ -75,7 +75,7 @@ CHANGELOG.md   버전별 변경 내역 (맨 위 = plugin.json 버전)
 4. 「정리 후보」와 「설치 안내가 바뀐 항목」은 저장소를 열어 확인하고 설치 단계를 고치거나 빼는 것을 제안합니다.
 5. 「추천 묶음 점검」을 보고 묶음(`rules.yaml` `profiles`)과 추천 규칙(`signals`, `keywords`) 변경을 제안합니다. 묶음을 새로 만들거나 합치는 것은 사람이 정합니다.
 6. 검증 결과와 제안을 그 주 이슈에 댓글 하나로 짧게 남깁니다 (GitHub 에서도 점검 → 보고 → 결정 → 반영이 보이게).
-7. 사람이 고른 것만 PR 로 올립니다 (아래 「지킬 것」). 반영한 이슈에는 PR 링크를 댓글로 남깁니다.
+7. 사람이 고른 것만 PR 로 올립니다 (아래 「지킬 것」). 같은 PR 에서 `installer/watch/decisions.json` 에 결정(넣음·뺌·바꿈·유지·탈락, 한 줄 이유, 이슈 번호)을 더합니다. 다음 이슈 「지난 점검 뒤 결정과 변화」에 보이고, 탈락한 후보는 다시 올라오지 않습니다. 반영한 이슈에는 PR 링크를 댓글로 남깁니다.
 
 ## 지킬 것
 

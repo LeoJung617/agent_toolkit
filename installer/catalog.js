@@ -1974,7 +1974,7 @@
     }
   };
   CATALOG.VERSION = 'd2eff452e870';
-  CATALOG.RELEASE = {"version":"3.5.2","date":"2026-12-20"};
+  CATALOG.RELEASE = {"version":"3.6.0","date":"2026-12-20"};
   if (typeof module === 'object' && module.exports) module.exports = CATALOG;
   else root.CATALOG = CATALOG;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

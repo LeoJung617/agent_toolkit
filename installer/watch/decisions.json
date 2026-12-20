@@ -1,0 +1,7 @@
+{
+  "_설명": "정기 점검에서 사람이 정한 것. 에이전트가 반영 PR 에 함께 적습니다. kind: candidate(새 도구 후보, target=owner/repo) | item(지금 항목, target=항목 id). verdict: 넣음 | 탈락 | 뺌 | 바꿈 | 유지. 탈락한 후보는 다시 후보에 올리지 않고, skip 에 stale 을 적은 항목은 「커밋 없음」 정리 후보에서 뺍니다. 이슈 「지난 점검 뒤 결정과 변화」에 보입니다.",
+  "decisions": [
+    { "date": "2026-12-20", "kind": "item", "target": "hyperframes", "name": "HyperFrames", "verdict": "바꿈", "why": "공식 마켓에 같은 플러그인이 있어 설치 경로를 공식으로 (#38)" },
+    { "date": "2026-12-20", "kind": "item", "target": "karpathy-skills", "name": "Karpathy Skills", "verdict": "유지", "why": "완성된 원칙 파일이라 커밋이 없어도 그대로 씀 (#38)", "skip": ["stale"] }
+  ]
+}

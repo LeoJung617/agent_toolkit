@@ -83,6 +83,9 @@ section{margin:28px 0}
 .health{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
 .rules{list-style:none;margin:10px 0 6px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
 .upkeep{margin-bottom:18px}
+.upkeep h3{font-size:15px;margin:14px 0 0}
+.checks{list-style:none;margin:8px 0 6px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.checks li{border-left:4px solid var(--acc);padding:2px 0 2px 10px;font-size:14px}.checks b{display:block;font-size:15px}
 .cycle{list-style:none;counter-reset:c;margin:10px 0 6px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
 .cycle li{counter-increment:c;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
 .cycle b{display:block;font-size:15px}.cycle b::before{content:counter(c) ". ";color:var(--acc)}
@@ -153,13 +156,21 @@ footer{color:var(--mut);font-size:13px;padding:10px 0 32px;border-top:1px solid 
 </section>
 
 <section class="upkeep" id="upkeep" aria-labelledby="upkeepTitle">
-  <h2 id="upkeepTitle">목록은 이렇게 관리합니다</h2>
-  <p class="sub">매주 한 번 같은 순서로 돌고, 사람이 고르지 않으면 목록은 바뀌지 않습니다.</p>
+  <h2 id="upkeepTitle">정기 점검·개선</h2>
+  <p class="sub">매주 목록을 점검해 넣고, 빼고, 고칩니다. 사람이 고른 것만 바뀝니다.</p>
+  <h3>무엇을 보나요</h3>
+  <ul class="checks">
+    <li><b>새 도구 → 넣기</b>별·증가세·최근 커밋·라이선스·설치 명령을 넘은 저장소. 2주 연속 걸리면 검토합니다. SNS에서 본 건 후보 제보로.</li>
+    <li><b>지금 항목 → 빼기·바꾸기</b><a href="#health">건강 점수</a>, 개발 종료·저장소 이동·오래 멈춤, 공식 마켓에 생김.</li>
+    <li><b>설치 안내 → 고치기</b>저장소 README의 설치 명령이 바뀌면 설치 단계를 다시 확인합니다.</li>
+    <li><b>추천 묶음 → 조정</b>묶음마다 항목이 너무 적거나 많은지, 새 묶음이 필요한지.</li>
+  </ul>
+  <h3>한 주의 흐름 (일요일, 한국 시간)</h3>
   <ol class="cycle">
-    <li><b>점검</b>매주 일요일 05:30 GitHub Actions가 새 도구 후보, 항목 상태, 건강 점수를 모아 이슈로 올립니다.</li>
-    <li><b>검증·보고</b>07:30 AI가 후보를 직접 확인하고 결과를 그 이슈에 댓글로 남깁니다.</li>
-    <li><b>결정</b>넣을 것과 뺄 것은 사람이 고릅니다.</li>
-    <li><b>반영</b>고른 것만 고치고 버전을 올립니다. 변경 내역과 릴리스에 남습니다.</li>
+    <li><b>05:30 점검</b>GitHub Actions가 위 네 가지를 모아 이슈로 올립니다.</li>
+    <li><b>07:30 검증·보고</b>AI가 후보를 직접 확인하고 제안을 그 이슈에 댓글로 남깁니다.</li>
+    <li><b>결정</b>넣을 것, 뺄 것, 고칠 것을 사람이 고릅니다. 결정과 이유는 다음 이슈 맨 위에 보입니다.</li>
+    <li><b>반영</b>고른 것만 고치고 버전을 올립니다. 변경 내역·릴리스에 남고 이 화면도 바뀝니다.</li>
   </ol>
   <p class="note" id="uWhen"></p>
 </section>

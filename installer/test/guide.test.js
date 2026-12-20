@@ -70,7 +70,7 @@ test('웹 화면은 밝은 화면 하나만 쓴다 (다크 모드 없음)', () =
 test('관리 방식(주간 점검 순서)이 안내 페이지에 보이고 예약 요일과 맞다', () => {
   const index = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   const wf = fs.readFileSync(path.join(__dirname, '..', '..', '.github', 'workflows', 'watch.yml'), 'utf8');
-  assert.match(html, /id="upkeep"[^]*class="cycle"/);
+  assert.match(html, /id="upkeep"[^]*class="checks"[^]*class="cycle"/);
   assert.match(index, /href="guide\.html#upkeep"/);
   // 화면은 「매주 일요일」이라 적음: cron 은 UTC 토요일 15시 이후(= 한국 일요일)
   const m = wf.match(/cron: '(\d+) (\d+) \* \* (\d)'/);
