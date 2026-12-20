@@ -1,5 +1,9 @@
 # Agent Toolkit
 
+> **In English.** A one-click setup tool for AI coding agents. It keeps a curated list (the catalog) of about 40 plugins, skills and MCP servers, recommends the ones that fit your project from its files and your goal, and installs them into **Claude Code, Codex CLI, Gemini CLI and Grok Build**, each in the way that agent expects. It installs only to these four terminal agents; for chat apps (claude.ai, ChatGPT, Gemini) the guide page only explains how to connect a connector. The list is re-checked every week (new candidates, item health, install changes) and changed only by a human decision. It needs nothing but Node.js: no packages, services or accounts. Agent-facing instructions ([AGENTS.md](AGENTS.md), the setup skill) are in English and agents reply in your language; this README, the [web page](https://leojung617.github.io/agent_toolkit/) and the item descriptions are in Korean.
+>
+> Start: give any agent this repository's address and ask it to "read AGENTS.md and set up this project" (no install needed) · or attach the setup tool: Claude Code `claude plugin install plugin-picker --marketplace LeoJung617/agent_toolkit`, then `/plugin-picker:setup` (Codex, Gemini CLI and Grok Build commands are in the table below) · or pick items by hand on the [web page](https://leojung617.github.io/agent_toolkit/) and paste the generated command into a terminal · or script it: `node installer/cli.js recommend --dir . --goal "<goal>" --for codex`. The agent shows you the plan in a table before anything is installed. Changes per version: [CHANGELOG.md](CHANGELOG.md).
+
 > 2026-12-18 agent_settings에서 이름을 바꿨습니다(담긴 것이 설정이 아니라 도구 목록과 설치기라서). 옛 주소는 GitHub가 새 주소로 넘겨 줍니다. 옛 마켓플레이스 이름(agent-settings)으로 붙인 에이전트는 아래 표의 명령으로 다시 붙입니다.
 
 ## AI 에이전트 원클릭 세팅 (`installer/`)
