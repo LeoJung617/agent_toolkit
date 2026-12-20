@@ -68,6 +68,25 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace}
 
 details summary{cursor:pointer}
 
+/* 영역 구조 (두 화면 같은 규칙)
+   큰 영역 .sec = 굵은 먹색 윗줄 + 작은 벽돌 라벨(.sec-no) + 큰 제목 + 한 줄 설명
+   그 안의 칸 .panel = 흰 카드 + 제목(h3). 단계 순서가 있으면 제목 앞에 벽돌 동그라미 번호(.num) */
+.sec{margin:44px 0 0}
+.sec-head{border-top:3px solid var(--ink);padding-top:14px;margin:0 0 16px}
+.sec-no{margin:0 0 2px;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--acc)}
+.sec-head h2{font-size:28px;line-height:1.2;margin:0 0 4px}
+.sec-head .sub{margin:0;font-size:15px}
+.panel{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.panel>h3,.panel-title{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font-size:19px;line-height:1.3;letter-spacing:-.01em;margin:0 0 6px}
+.panel>h3 .sub,.panel-title .sub{margin:0;font-weight:400}
+.num{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-size:15px;font-weight:700;letter-spacing:0}
+.stack{display:grid;gap:12px}
+@media(max-width:600px){.panel{padding:14px 12px}.sec-head h2{font-size:24px}}
+/* 머리 띠 아래 바로가기 */
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
+.toc a{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.4);color:#fff;text-decoration:none;font-size:14px;font-weight:600}
+.toc a:hover{background:rgba(255,255,255,.14)}
+
 /* 복사 알림 (화면 아래 가운데) */
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:20;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none}
 .toast.on{opacity:1}
