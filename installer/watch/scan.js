@@ -2,6 +2,7 @@
 /*
  * 주간 점검: 새로 뜨는 에이전트 도구 후보와 지금 목록(catalog/items.json) 항목의 상태를 GitHub 에서 모아
  * 이슈 본문(마크다운)과 다음 주 비교용 스냅샷(JSON)을 만듭니다. 목록은 고치지 않습니다.
+ * 이슈 맨 위에 「한눈에」(단계별 개수·탈락 사유), 지난 점검 뒤 결정과 변화(decisions.json, 목록 넣음·뺌, 점수 변화), 판단 기준을 둡니다.
  *
  *   node installer/watch/scan.js --prev snapshot.json --out snapshot.json --issue issue.md --health health.json
  *
@@ -166,7 +167,7 @@ function checkGroups({ sources, items, rules, candidates, health }) {
   return { sizes, affected, loose: loose.map((c) => c.full), newGroups, names: Object.fromEntries(profiles.map((p) => [p.id, p.name])) };
 }
 
-async function scan({ sources, items, rules = {}, healthChecks = [], prev, now = new Date(), api, repoSlug }) {
+async function scan({ sources, items, rules = {}, healthChecks = [], decisions = [], prev, now = new Date(), api, repoSlug }) {
   const today = iso(now);
   const g = sources.gate;
   const errors = [];
@@ -192,13 +193,21 @@ async function scan({ sources, items, rules = {}, healthChecks = [], prev, now =
   const fill = (q) => q.replace('{pushed}', iso(now - g.maxDaysSincePush * DAY)).replace('{created}', iso(now - g.createdWithinDays * DAY));
   const seen = new Map();
   let searchOk = 0;
+  // 탈락 사유별 개수 (이슈 「한눈에」). 저장소 하나는 처음 걸린 사유 하나로 셈
+  const drop = { inList: new Set(), archivedFork: new Set(), excluded: new Set(), rejected: new Set(), weak: 0, stale: 0, noLicense: 0, noInstall: 0, notChecked: 0 };
+  const rejected = new Map(decisions.filter((d) => d.kind === 'candidate' && d.verdict === '탈락').map((d) => [lc(d.target), d]));
+  const why = {}; // 저장소 → 이번 주 떨어진 사유 (지난주 후보가 빠진 이유를 보이려고)
   for (const q of sources.queries) {
     const res = await call(`/search/repositories?q=${encodeURIComponent(fill(q))}&sort=stars&order=desc&per_page=100`);
     if (res.status !== 200 || !res.body) { errors.push(`검색 실패(${res.status}): ${fill(q)}`); continue; }
     searchOk++;
     for (const x of res.body.items || []) {
       const k = lc(x.full_name);
-      if (seen.has(k) || catalog.has(k) || x.archived || x.fork || excluded(x.name)) continue;
+      if (seen.has(k)) continue;
+      if (catalog.has(k)) { drop.inList.add(k); continue; }
+      if (x.archived || x.fork) { drop.archivedFork.add(k); why[k] = x.archived ? '개발 종료' : '포크'; continue; }
+      if (excluded(x.name)) { drop.excluded.add(k); continue; }
+      if (rejected.has(k)) { drop.rejected.add(k); continue; }
       seen.set(k, x);
     }
   }
@@ -214,18 +223,20 @@ async function scan({ sources, items, rules = {}, healthChecks = [], prev, now =
     repos[k] = { stars: hist, weeks: 0, readme: was.readme || null };
     const hot = c.stars >= g.minStars || (grow != null && grow >= g.minGrowth28d);
     // 라이선스는 있기만 하면 됨 (NOASSERTION = 파일은 있으나 GitHub 이 종류를 못 알아봄)
-    if (hot && c.pushedDays <= g.maxDaysSincePush && c.license) pass1.push(c);
+    if (!hot) { drop.weak++; why[k] = `별 ${c.stars}·증가 부족`; } else if (c.pushedDays > g.maxDaysSincePush) { drop.stale++; why[k] = `커밋 ${c.pushedDays}일 전`; } else if (!c.license) { drop.noLicense++; why[k] = '라이선스 없음'; } else pass1.push(c);
   }
   pass1.sort((a, b) => (b.grow || 0) - (a.grow || 0) || b.stars - a.stars);
 
   // 3. 관문 1-b: README 에 설치 명령이 있는지 (상위 maxReadmeChecks 개만)
   const candidates = [];
+  drop.notChecked = Math.max(0, pass1.length - g.maxReadmeChecks);
+  for (const c of pass1.slice(g.maxReadmeChecks)) why[lc(c.full)] = 'README 확인 순위 밖';
   for (const c of pass1.slice(0, g.maxReadmeChecks)) {
     const res = await call(`/repos/${c.full}/readme`, { raw: true });
     const lines = res.status === 200 ? installLines(res.body) : [];
     const k = lc(c.full);
     repos[k].readme = hashLines(lines);
-    if (!lines.length) continue;
+    if (!lines.length) { drop.noInstall++; why[k] = 'README 에 설치 명령 없음'; continue; }
     const weeks = ((old.repos[k] && old.repos[k].weeks) || 0) + 1;
     repos[k].weeks = weeks;
     candidates.push({ ...c, weeks, install: commandFirst(lines).slice(0, 3) });
@@ -277,7 +288,7 @@ async function scan({ sources, items, rules = {}, healthChecks = [], prev, now =
       if (lc(r.full_name) !== k) reasons.push(`저장소가 옮겨짐 → ${r.full_name}`);
       if (r.archived) reasons.push('개발 종료(archived)');
       const idle = daysBetween(r.pushed_at, now);
-      const staleOk = list.every((x) => (sources.health.staleOk || []).includes(x.item.id));
+      const staleOk = list.every((x) => decisions.some((d) => d.kind === 'item' && d.target === x.item.id && (d.skip || []).includes('stale')));
       if (idle > sources.health.staleDays && !staleOk) reasons.push(`${idle}일째 커밋 없음`);
       const hist = pushStars((old.repos[k] || {}).stars, today, r.stargazers_count);
       repos[k] = { stars: hist, weeks: 0, readme: null };
@@ -331,11 +342,29 @@ async function scan({ sources, items, rules = {}, healthChecks = [], prev, now =
 
   const review = candidates.filter((c) => c.weeks >= g.weeksForReview);
   const fresh = candidates.filter((c) => c.weeks < g.weeksForReview);
-  const snapshot = { version: 1, date: today, repos, items: itemSnap, official: official || old.official || null, awesome };
+  const catalogNow = items.map((it) => ({ id: it.id, name: it.name }));
+  const scoreNow = Object.fromEntries(Object.entries(scores).map(([id, s]) => [id, s.score]));
+  const snapshot = { version: 1, date: today, repos, items: itemSnap, official: official || old.official || null, awesome, catalog: catalogNow, scores: scoreNow };
+  // 지난 점검 뒤 바뀐 것: 목록 넣음·뺌, 결정 기록, 지난주 후보 중 떨어진 것, 건강 점수 변화
+  const since = old.date || null;
+  const oldCat = old.catalog || null;
+  const changes = {
+    since,
+    added: oldCat ? catalogNow.filter((x) => !oldCat.some((o) => o.id === x.id)).map((x) => x.name) : [],
+    removed: oldCat ? oldCat.filter((o) => !catalogNow.some((x) => x.id === o.id)).map((o) => o.name) : [],
+    decisions: decisions.filter((d) => !since || d.date >= since), // 지난 이슈를 보고 정한 것 (같은 날 포함)
+    droppedOut: Object.entries(old.repos || {}).filter(([k, v]) => v.weeks > 0 && !candidates.some((c) => lc(c.full) === k))
+      .map(([k]) => ({ full: k, why: catalog.has(k) ? '목록에 들어감' : rejected.has(k) ? `탈락 결정: ${rejected.get(k).why}` : why[k] || '이번 검색에 안 나옴' })),
+    scoreMoves: old.scores ? Object.entries(scoreNow).filter(([id, s]) => old.scores[id] != null && old.scores[id] !== s)
+      .map(([id, s]) => ({ name: (items.find((it) => it.id === id) || {}).name || id, from: old.scores[id], to: s })) : [],
+  };
+  const sc = Object.values(scoreNow);
   // 웹 화면이 읽는 건강 점수 (watch-data 브랜치 health.json → GitHub Pages)
   const healthOut = { version: 1, date: today, checks: healthChecks.map((c) => c.id), items: scores };
   const report = { date: today, broken: searchOk === 0, first: !prev || !prev.repos, review, fresh, officialDiff, health, readmeChanged, awesomeNew, submissions, groups,
-    nonGithub, errors, counts: { searched: seen.size, pass1: pass1.length, catalog: items.length }, gate: g };
+    nonGithub, errors, counts: { searched: seen.size, pass1: pass1.length, catalog: items.length, candidates: candidates.length }, gate: g,
+    drop: { inList: drop.inList.size, archivedFork: drop.archivedFork.size, excluded: drop.excluded.size, rejected: drop.rejected.size, weak: drop.weak, stale: drop.stale, noLicense: drop.noLicense, noInstall: drop.noInstall, notChecked: drop.notChecked },
+    changes, healthChecks, healthCfg: sources.health, scoreStats: sc.length ? { n: sc.length, full: sc.filter((s) => s === healthChecks.length).length, low: sc.filter((s) => s <= healthChecks.length - 2).length } : null };
   return { snapshot, report, health: healthOut };
 }
 
@@ -351,9 +380,39 @@ function candLine(c, names = {}) {
 function renderIssue(r) {
   const max = r.gate.maxListed;
   const out = [];
-  out.push(`${r.date} 주간 점검입니다. 검색으로 ${r.counts.searched}개 저장소를 보고, 별·최근 커밋·라이선스·설치 명령 관문을 넘은 후보를 모았습니다. 목록(${r.counts.catalog}개)은 아직 바뀌지 않았습니다.`);
+  const g = r.gate, d = r.drop || {}, ch = r.changes || {};
+  out.push(`${r.date} 정기 점검입니다. 새 도구(넣기), 지금 항목(빼기·바꾸기), 설치 안내(고치기), 추천 묶음(조정)을 봤습니다. 목록 ${r.counts.catalog}개는 이 점검으로 바뀌지 않고, 사람이 고른 것만 반영합니다.`);
   if (r.first) out.push('\n> 첫 점검이라 비교할 지난 기록이 없습니다. 별 증가량, 공식 마켓·awesome 목록 변화, 설치 안내 변화는 다음 주부터 나옵니다.');
-  out.push('\n**반영하는 법**: 넣고 싶은 것에 체크하거나 댓글로 적어 두세요. 이슈가 올라온 날 에이전트가 후보를 검증해 이 이슈에 댓글로 보고하고, 체크한 것은 README 명령 확인과 실제 설치를 거쳐 PR 로 올립니다 (AGENTS.md 「주간 점검 반영」).');
+
+  out.push('\n## 한눈에');
+  const st = r.scoreStats;
+  out.push(`| 점검 | 결과 |\n| --- | --- |
+| 새 도구 | 검색 ${r.counts.searched} → 관문 통과 ${r.counts.pass1} → 설치 명령 확인 ${r.counts.candidates} → **검토 후보 ${r.review.length}** (${g.weeksForReview}주 연속) · 새로 걸림 ${r.fresh.length} |
+| 탈락 | 별·증가 부족 ${d.weak} · 커밋 오래됨 ${d.stale} · 라이선스 없음 ${d.noLicense} · 설치 명령 없음 ${d.noInstall}${d.notChecked ? ` · README 확인 순위 밖 ${d.notChecked}` : ''}${d.rejected ? ` · 지난 결정으로 탈락 ${d.rejected}` : ''} (이미 목록 ${d.inList} · 개발 종료·포크 ${d.archivedFork} · 이름 제외 ${d.excluded}) |
+| 지금 항목 | ${st ? `건강 점수 만점 ${st.full}/${st.n} · 2점 이상 깎임 ${st.low} · ` : ''}**정리 후보 ${r.health.length}** |
+| 설치 안내 | 바뀐 항목 ${r.readmeChanged.length} |
+| 추천 묶음 | 범위 밖 ${r.groups.sizes.filter((s) => s.note).length} · 새 묶음 후보 ${r.groups.newGroups.length} |`);
+
+  out.push(`\n## 지난 점검${ch.since ? `(${ch.since})` : ''} 뒤 결정과 변화`);
+  const cl = [];
+  if (ch.added && ch.added.length) cl.push(`- 목록에 넣음: ${ch.added.join(', ')}`);
+  if (ch.removed && ch.removed.length) cl.push(`- 목록에서 뺌: ${ch.removed.join(', ')}`);
+  for (const x of ch.decisions || []) cl.push(`- ${x.date} **${x.name || x.target}** ${x.verdict}: ${x.why}`);
+  if (ch.droppedOut && ch.droppedOut.length) cl.push(`- 지난주 후보 중 이번 주 빠짐: ${ch.droppedOut.slice(0, 15).map((x) => `${x.full} (${x.why})`).join(', ')}`);
+  if (ch.scoreMoves && ch.scoreMoves.length) cl.push(`- 건강 점수 바뀜: ${ch.scoreMoves.map((x) => `${x.name} ${x.from}→${x.to}`).join(', ')}`);
+  out.push(cl.length ? cl.join('\n') : '없음');
+  out.push('\n<sub>결정은 `installer/watch/decisions.json` 에 남습니다 (넣음·뺌·바꿈·유지·탈락과 이유). 탈락한 후보는 다음 주부터 후보에 다시 올리지 않습니다.</sub>');
+
+  const hc = r.healthChecks || [], hf = r.healthCfg || {};
+  out.push(`\n<details><summary><b>판단 기준</b></summary>
+
+**새 도구 관문** (모두 통과해야 후보): 별 ${g.minStars}개 이상 또는 4주 증가 ${g.minGrowth28d}개 이상 · ${g.maxDaysSincePush}일 안에 커밋 · 라이선스 있음 · README 에 설치 명령. ${g.weeksForReview}주 연속 통과하면 검토 후보. 이미 목록에 있는 것, 개발 종료·포크는 뺍니다.
+
+**정리 후보**: 저장소 없음·옮겨짐·개발 종료 · ${hf.staleDays}일 넘게 커밋 없음 (유지 결정한 항목은 뺌) · 별이 ${hf.starDropWeeks}주 연속 줄어듦 · 공식 마켓에서 빠짐 또는 새로 생김.
+${hc.length ? `\n**건강 점수** (${hc.length}점, 하나에 1점): ${hc.map((c) => `${c.label}(${c.rule})`).join(' · ')}.\n` : ''}
+**검증** (에이전트, 07:30): README 설치 명령 확인, 가능하면 실제 설치, 되는 에이전트·주의 배지·기존 항목과 겹침. 겹치면 추가가 아니라 교체를 제안합니다. 숫자는 \`installer/watch/sources.json\`.
+</details>`);
+  out.push('\n**반영하는 법**: 넣거나 뺄 것에 체크하거나 댓글로 적어 두세요. 07:30 에 에이전트가 후보를 검증해 이 이슈에 댓글로 보고하고, 고른 것만 PR 로 반영합니다 (AGENTS.md 「주간 점검 반영」).');
 
   out.push(`\n## 검토 후보 (${r.gate.weeksForReview}주 연속)`);
   out.push(r.review.length ? r.review.slice(0, max).map((c) => candLine(c, r.groups.names)).join('\n') : '없음');
@@ -423,7 +482,8 @@ async function main(argv) {
   const items = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'catalog', 'items.json'), 'utf8'));
   const rules = require('../yaml-lite.js').parse(fs.readFileSync(path.join(__dirname, '..', 'catalog', 'rules.yaml'), 'utf8'));
   const meta = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'catalog', 'meta.json'), 'utf8'));
-  const { snapshot, report, health } = await scan({ sources, items, rules, healthChecks: (meta.health || {}).checks || [], prev, api: githubApi(process.env.GITHUB_TOKEN || process.env.GH_TOKEN),
+  const decisions = JSON.parse(fs.readFileSync(path.join(__dirname, 'decisions.json'), 'utf8')).decisions;
+  const { snapshot, report, health } = await scan({ sources, items, rules, healthChecks: (meta.health || {}).checks || [], decisions, prev, api: githubApi(process.env.GITHUB_TOKEN || process.env.GH_TOKEN),
     repoSlug: process.env.GITHUB_REPOSITORY || 'LeoJung617/agent_toolkit' });
   fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
   fs.writeFileSync(out, JSON.stringify(snapshot) + '\n');

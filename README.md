@@ -97,9 +97,29 @@ AI 코딩 에이전트에 쓸 플러그인·스킬·MCP 목록(40여 개)과, �
 
 고친 뒤 `node installer/build.js` 를 실행하면 데이터를 검사하고(없는 항목을 가리키는 규칙, 중복 id, 모르는 작업 영역 등) `catalog.js` 를 다시 만듭니다. 테스트가 `catalog.js` 와 데이터가 어긋나면 실패하므로 빠뜨릴 수 없습니다. 웹 화면 아래쪽과 `recommend` 결과에 데이터 버전이 표시됩니다.
 
-### 새 도구 주간 점검
+### 정기 점검·개선 (매주)
 
-매주 일요일 05:30(한국 시간) GitHub Actions 가 새로 뜨는 도구 후보, 지금 목록 항목의 상태(개발 종료·이동·오래 멈춤·설치 안내 변화), 추천 묶음(작업 영역)을 점검해 「주간 점검」 이슈로 올립니다. 판정은 GitHub 숫자(별·증가·최근 커밋·라이선스·설치 명령)로 하고, SNS 에서 본 것은 「후보 제보」 이슈 양식으로 남깁니다. 목록은 자동으로 바뀌지 않습니다. 07:30 에 에이전트가 후보를 검증해 그 이슈에 댓글로 남기고, 사람이 고른 것만 PR 로 반영합니다 (주 단위). 같은 점검이 목록 항목마다 **건강 점수**(5점, 기준은 `catalog/meta.json` `health`)를 매겨 웹 화면에 기준과 함께 보여 줍니다. 웹 화면에서는 안내 페이지 「목록은 이렇게 관리합니다」와 설치 화면 맨 위 「마지막 점검 날짜」로 보입니다. 자세한 건 [`installer/watch/README.md`](installer/watch/README.md).
+목록은 매주 점검해 넣고, 빼고, 고칩니다. 자동으로 바뀌지 않고 사람이 고른 것만 반영합니다.
+
+무엇을 보나:
+
+| 점검 | 보는 것 | 이어지는 일 |
+| --- | --- | --- |
+| 새 도구 | 별·증가세·최근 커밋·라이선스·설치 명령 관문, 2주 연속 통과. SNS 에서 본 건 「후보 제보」 이슈 양식 | 넣기 (겹치면 교체) |
+| 지금 항목 | **건강 점수**(5점, 기준은 `catalog/meta.json` `health`), 개발 종료·저장소 이동·오래 멈춤, 공식 마켓 등장 | 빼기·설치 경로 바꾸기 |
+| 설치 안내 | 저장소 README 의 설치 명령 변화 | 설치 단계 고치기 |
+| 추천 묶음 | 묶음별 항목 수, 새 묶음 후보 | 묶음 조정 |
+
+한 주의 흐름 (일요일, 한국 시간):
+
+1. **05:30 점검**: GitHub Actions(`.github/workflows/watch.yml`)가 위 네 가지를 모아 「주간 점검」 이슈로 올립니다.
+2. **07:30 검증·보고**: 에이전트가 후보를 직접 확인하고 제안을 그 이슈에 댓글로 남깁니다 (AGENTS.md 「주간 점검 반영」).
+3. **결정**: 사람이 이슈에 체크하거나 답해서 고릅니다.
+4. **반영**: 고른 것만 PR 로 고치고 버전을 올립니다. CHANGELOG·릴리스에 남고 웹 화면도 다시 배포됩니다.
+
+이슈 맨 위에 **한눈에**(단계별 개수와 탈락 사유), **지난 점검 뒤 결정과 변화**(넣음·뺌·탈락과 이유, 점수 변화), 접힌 **판단 기준**이 있어 무엇이 왜 걸렸고 어떻게 정해졌는지 보입니다. 결정은 `installer/watch/decisions.json` 에 남습니다.
+
+기록은 [「주간 점검」 이슈](https://github.com/LeoJung617/agent_toolkit/issues?q=label%3A%22%EC%A3%BC%EA%B0%84+%EC%A0%90%EA%B2%80%22), 웹 화면에서는 안내 페이지 「정기 점검·개선」과 설치 화면 맨 위 「마지막 점검 날짜」. 저장소 밖에 있는 건 07:30 보고 예약 작업 하나이고, 일정과 프롬프트는 [`installer/watch/report-prompt.md`](installer/watch/report-prompt.md) 에 있어 다른 환경에서 그대로 다시 만들 수 있습니다. 문턱 숫자와 자세한 건 [`installer/watch/README.md`](installer/watch/README.md).
 
 ### 추천 순서
 
@@ -116,7 +136,7 @@ AI 코딩 에이전트에 쓸 플러그인·스킬·MCP 목록(40여 개)과, �
 - `installer/cli.js` — 명령줄 도구: `list`, `recommend`, `script`, `install`. `--json` 이면 기계가 읽는 JSON (`install --yes --json` 은 완료·실패·건너뜀·다음에 할 일).
 - `installer/skills/setup/SKILL.md`, `installer/.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` — 에이전트용 플러그인 `plugin-picker`.
 - `installer/yaml-lite.js` — `rules.yaml` 을 읽는 작은 YAML 해석기 (외부 패키지 없음).
-- `installer/watch/` — 주간 점검 스크립트와 설정 (`.github/workflows/watch.yml` 이 매주 실행).
+- `installer/watch/` — 정기 점검 스크립트와 설정 (`.github/workflows/watch.yml` 이 매주 실행).
 - `installer/test/` — `node --test installer/test/*.test.js`
 
 ### 알아 둘 점

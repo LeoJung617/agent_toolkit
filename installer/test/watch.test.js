@@ -6,6 +6,7 @@ const path = require('node:path');
 const { scan, scoreRepo, renderIssue, parseRepo, installLines, growth28, droppingWeeks, repoLinks } = require('../watch/scan.js');
 
 const NOW = new Date('2026-12-20T00:00:00Z');
+const iso = (d) => new Date(d).toISOString().slice(0, 10);
 const ago = (d) => new Date(NOW - d * 86400000).toISOString();
 const SOURCES = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'watch', 'sources.json'), 'utf8'));
 const CHECKS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'catalog', 'meta.json'), 'utf8')).health.checks;
@@ -182,8 +183,41 @@ test('점검 결과에 항목별 건강 점수가 나옴 (GitHub 밖 항목은 �
   assert.strictEqual(health.items.setup.repo, 'anthropics/claude-plugins-official');
 });
 
-test('sources.json staleOk 는 목록에 있는 항목 id 다', () => {
-  const src = require('../watch/sources.json');
+test('decisions.json: 형식이 맞고 item 결정은 목록에 있는 id 다', () => {
+  const { decisions } = require('../watch/decisions.json');
   const ids = new Set(require('../catalog.js').ITEMS.map((i) => i.id));
-  for (const id of src.health.staleOk || []) assert.ok(ids.has(id), id);
+  for (const d of decisions) {
+    assert.match(d.date, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(['candidate', 'item'].includes(d.kind), d.target);
+    assert.ok(['넣음', '탈락', '뺌', '바꿈', '유지'].includes(d.verdict), d.target);
+    assert.ok(d.why, d.target);
+    if (d.kind === 'item' && d.verdict !== '뺌') assert.ok(ids.has(d.target), d.target);
+    if (d.kind === 'candidate') assert.match(d.target, /^[\w.-]+\/[\w.-]+$/);
+  }
+});
+
+test('이슈에 한눈에·결정과 변화·판단 기준이 있고, 탈락 결정한 후보는 다시 안 나온다', async () => {
+  const w = baseWorld();
+  const first = await scan({ sources: SOURCES, items: ITEMS, rules: RULES, healthChecks: CHECKS, prev: null, now: new Date(NOW - 7 * 86400000), api: fakeApi(w) });
+  const cands = [...first.report.fresh, ...first.report.review];
+  assert.ok(cands.length > 0);
+  const out = cands[0].full;
+  const decisions = [{ date: iso(NOW), kind: 'candidate', target: out, verdict: '탈락', why: '시험' }];
+  const { report } = await scan({ sources: SOURCES, items: ITEMS, rules: RULES, healthChecks: CHECKS, decisions, prev: JSON.parse(JSON.stringify(first.snapshot)), now: NOW, api: fakeApi(w) });
+  assert.ok(![...report.fresh, ...report.review].some((c) => c.full === out), '탈락한 후보가 다시 나옴');
+  assert.strictEqual(report.drop.rejected, 1);
+  const md = renderIssue(report);
+  assert.match(md, /## 한눈에/);
+  assert.match(md, /검색 \d+ → 관문 통과 \d+/);
+  assert.match(md, /## 지난 점검\(.+\) 뒤 결정과 변화/);
+  assert.ok(md.includes(`${out}** 탈락: 시험`), '결정이 이슈에 보임');
+  assert.ok(md.includes(`${out.toLowerCase()} (탈락 결정: 시험)`), '지난주 후보가 빠진 이유가 보임');
+  assert.match(md, /<summary><b>판단 기준<\/b><\/summary>/);
+  assert.match(md, /건강 점수\*\* \(5점/);
+});
+
+test('07:30 보고 예약 작업의 일정·프롬프트가 저장소에 있다', () => {
+  const md = fs.readFileSync(path.join(__dirname, '..', 'watch', 'report-prompt.md'), 'utf8');
+  assert.match(md, /30 7 \* \* 0/);
+  assert.match(md, /```text\n[^]*AGENTS\.md[^]*decisions\.json[^]*```/);
 });
