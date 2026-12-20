@@ -247,8 +247,8 @@
       {
         "op": "plugin",
         "name": "hyperframes",
-        "src": "heygen-com/hyperframes",
-        "id": "hyperframes@hyperframes",
+        "src": "anthropics/claude-plugins-official",
+        "id": "hyperframes@claude-plugins-official",
         "gext": "https://github.com/heygen-com/hyperframes"
       }
     ]
