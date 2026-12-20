@@ -1,0 +1,77 @@
+/* 두 화면(설치 화면 index.html, 항목 안내 guide.html)이 함께 쓰는 모양.
+   색·글꼴·위쪽 메뉴·머리 띠·버튼·태그·꼬리말·복사 알림은 여기 한 곳에서만 고칩니다. 페이지마다 다른 것만 각 html 의 <style> 에 둡니다.
+   COLOUR stone ground, black ink, brick accent for what matters, white panels; light only (다크 모드 없음)
+   TYPE Schibsted Grotesk + Noto Sans KR */
+:root{color-scheme:light;--bg:#e7e4df;--ink:#141210;--mut:#5e5952;--pan:#fff;--line:#d3cec6;--acc:#c8371e;--accbg:#fbe9e5;--ok:#1f6b3a;--code:#141210;--codeink:#eeeae4;--navh:52px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:calc(var(--navh) + 12px)}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+a{color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance;word-break:keep-all}
+h2{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mut);font-size:14px;margin:0 0 12px}
+.note{font-size:13px;color:var(--mut)}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+
+/* 위쪽 메뉴: 두 화면 어디서나 같은 자리, 스크롤해도 붙어 있음 */
+.topnav{position:sticky;top:0;z-index:10;background:linear-gradient(90deg,#a92c17 0%,#7a1d0f 100%);color:#fff;border-bottom:1px solid rgba(255,255,255,.16)}
+.topnav .wrap{display:flex;align-items:center;gap:6px;min-height:var(--navh)}
+.topnav a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:8px;font-size:15px;font-weight:600;white-space:nowrap}
+.topnav a:focus-visible{outline-color:#fff}
+.topnav .brand{font-weight:700;font-size:16px;padding-left:0;margin-right:10px;letter-spacing:-.01em}
+.topnav .tab{color:rgba(255,255,255,.82)}
+.topnav .tab:hover{background:rgba(255,255,255,.12);color:#fff}
+.topnav .tab[aria-current=page]{background:#fff;color:#7a1d0f}
+.topnav .gh{margin-left:auto;font-weight:400;font-size:14px;color:rgba(255,255,255,.82)}
+.topnav .gh:hover{color:#fff;text-decoration:underline}
+@media(max-width:520px){.topnav .gh{display:none}.topnav .brand{margin-right:2px;font-size:15px}.topnav a{padding:6px 10px;font-size:14px}}
+
+/* 머리 띠: 벽돌색 그라데이션 */
+.hero{background:radial-gradient(900px 360px at 88% -30%,rgba(255,196,160,.38),transparent 62%),repeating-linear-gradient(0deg,rgba(255,255,255,.055) 0 1px,transparent 1px 30px),linear-gradient(135deg,#cf3b20 0%,#7a1d0f 100%);color:#fff;padding:30px 0 30px}
+.hero h1{color:#fff}
+.lead{margin:0;color:var(--mut);max-width:64ch}
+.hero .lead{color:rgba(255,255,255,.9)}
+.hero .lead a,.hero .rel a{color:#fff;text-decoration-color:rgba(255,255,255,.55);font-weight:600}
+.rel{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.hero .rel{color:rgba(255,255,255,.86)}
+.hero a:focus-visible{outline-color:#fff}
+
+/* 버튼: 주 버튼(.btn 벽돌), 복사(.cp 먹색, .cp.alt 테두리), 고르기(.seg button, .chip) */
+.btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border:0;border-radius:8px;background:var(--acc);color:#fff;text-decoration:none;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.cp{font:inherit;font-size:14px;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;flex:none}
+.cp.alt{background:transparent;color:var(--ink)}
+.dark .cp{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.chip{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--pan);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cmd{display:flex;gap:6px;align-items:stretch;margin:6px 0}
+.cmd code{flex:1;background:var(--bg);border-radius:6px;padding:8px 10px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.dark .cmd code{background:color-mix(in srgb,var(--bg) 14%,transparent);color:var(--bg)}
+
+/* 어두운 칸(설치 화면 방법 A, 안내 페이지 채팅 앱) */
+.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dark a{color:var(--bg)}
+
+/* 태그: 기본 장비 = 먹색, 추천 = 벽돌, 주의 배지 = 벽돌 테두리, 그 밖 = 회색 */
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:13px;line-height:1.2;padding:3px 7px;border-radius:5px;background:var(--bg);color:var(--mut);white-space:nowrap}
+.tag.core{background:var(--ink);color:var(--bg)}
+.tag.rec{background:var(--accbg);color:var(--acc);font-weight:600}
+.tag.flag{border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:help}
+.tag.o{border:1px solid var(--line);background:transparent}
+.tag.h{border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600;text-decoration:none}
+.tag.h.good{border-color:var(--ok);color:var(--ok)}.tag.h.low{border-color:var(--acc);color:var(--acc)}
+
+details summary{cursor:pointer}
+
+/* 복사 알림 (화면 아래 가운데) */
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:20;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:no-preference){.toast{transition:opacity .2s}}
+
+footer{color:var(--mut);font-size:13px;padding:14px 0 32px;border-top:1px solid var(--line);margin-top:12px}
+footer a{color:var(--mut)}

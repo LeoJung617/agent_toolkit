@@ -54,6 +54,7 @@ installer/
   generator.js  선택 → bash / PowerShell 설치 스크립트 (웹 화면과 CLI 공용)
   cli.js        명령줄 도구
   index.html    웹 선택 화면, guide.html 항목 안내 페이지 (catalog.js 를 그대로 읽음)
+  site.css      두 화면 공통 모양·위쪽 메뉴 (색·버튼·태그는 여기만 고침)
   skills/setup/SKILL.md   에이전트용 세팅 절차 (/plugin-picker:setup)
   watch/        정기 점검: scan.js (후보·항목 건강·묶음 점검 → 이슈 본문, 건강 점수 health.json), sources.json (검색어·문턱), decisions.json (사람이 정한 것), report-prompt.md (07:30 보고 예약 작업의 일정·프롬프트, 옮길 때 다시 만듦), README.md
   test/         node --test installer/test/*.test.js
