@@ -33,7 +33,7 @@
 | 배지 | `flags` | `flagTips`, 주의가 필요하면(`riskyFlags`) `flagWarns` 에 `{title, text}` | 항목 태그, 설치 요약 주의 |
 | 에이전트 | `engines` | `engineGuide` 에 `{attach, call, installNote}` | 2단계 체크 한 줄, 세팅 도구 탭 하나. 설치 방법은 `generator.js` AGENTS 와 `build.js` AGENT_IDS 에도 |
 
-`cat` 은 분류 체계가 아니라 항목 옆에 붙는 짧은 글자입니다. 걸러 보는 기준은 작업 영역·자원 종류·에이전트·기본 장비(`tier`)입니다.
+`cat` 은 분류 체계가 아니라 항목 옆에 붙는 짧은 글자입니다. 걸러 보는 기준은 작업 영역·자원 종류·에이전트·기본 세팅(`tier`)입니다.
 
 ## `items.json` 항목 필드
 
@@ -43,7 +43,7 @@
 | `id` | 예 | 소문자·숫자·하이픈. `cli.js --ids` 에 쓰는 이름 |
 | `name` | 예 | 표시 이름 |
 | `cat` | 예 | 분류 글자 (예: `개발 방법론`) |
-| `tier` | 예 | `core` (기본 장비, 기본 체크) 또는 `pick` |
+| `tier` | 예 | `core` (기본 세팅, 기본 체크) 또는 `pick` |
 | `type` | | `rules.yaml` 의 `resource_types` 중 하나. 없으면 단계로 추정 (plugin → mcp → skill → setting) |
 | `line` | 예 | 한 줄 설명 |
 | `what` | 예 | 무엇을 해 주는지 (초보자용 몇 문장) |

@@ -101,9 +101,15 @@ test('영역 구조가 분명하다: 설치 1~5단계는 같은 번호 카드, �
   const index = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   const nums = [...index.matchAll(/<h3[^>]*><span class="num">(\d)<\/span>/g)].map((m) => m[1]);
   assert.deepEqual(nums, ['1', '2', '3', '4', '5'], '설치 화면 1~5단계는 모두 .panel 안의 번호 제목');
-  for (const id of ['how', 'list', 'apps', 'upkeep']) assert.match(html, new RegExp(`<section class="sec" id="${id}"[^>]*>\\s*<div class="sec-head">`), `안내 페이지 ${id} 영역 머리말`);
+  for (const id of ['list', 'apps', 'upkeep']) assert.match(html, new RegExp(`<section class="sec" id="${id}"[^>]*>\\s*<div class="sec-head">`), `안내 페이지 ${id} 영역 머리말`);
   // 정기 점검 안의 하위 칸(무엇을 보나요·한 주의 흐름·건강 점수)은 같은 카드
   const up = html.slice(html.indexOf('id="upkeep"'), html.indexOf('</section>', html.indexOf('id="upkeep"')));
   assert.equal((up.match(/class="panel"/g) || []).length, 3);
   assert.match(up, /id="health"/);
+});
+
+test('안내 페이지는 설치하기와 겹치는 「쓰는 법」을 두지 않고, 설치 화면에는 건강 점수 태그를 두지 않는다', () => {
+  const index = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  assert.ok(!/id="how"|id="says"/.test(html));
+  assert.ok(!/class="tag h"|guide\.html#health/.test(index), '건강 점수는 안내 페이지에서만');
 });

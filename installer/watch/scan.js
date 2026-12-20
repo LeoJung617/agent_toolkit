@@ -6,7 +6,7 @@
  *
  *   node installer/watch/scan.js --prev snapshot.json --out snapshot.json --issue issue.md --health health.json
  *
- * health.json 은 목록 항목마다의 건강 점수(기준: catalog/meta.json health)로, 웹 화면(guide.html, index.html)이 보여 줍니다.
+ * health.json 은 목록 항목마다의 건강 점수(기준: catalog/meta.json health)로, 안내 페이지(guide.html)가 보여 줍니다 (설치 화면은 마지막 점검 날짜만).
  *
  * GITHUB_TOKEN(또는 GH_TOKEN)이 있으면 씁니다. GitHub Actions(.github/workflows/watch.yml)가 매주 돌립니다.
  * 설정은 installer/watch/sources.json, 설명은 installer/watch/README.md.

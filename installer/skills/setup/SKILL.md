@@ -37,7 +37,7 @@ node CLI list --json
 - 추천 순서는 **1) 프로젝트 파일 신호(signals) 2) 목표 키워드(keywords)** 입니다 (`catalog/rules.yaml` `recommend`). `recommend` 결과의 `profiles` 는 작업 영역, `modes` 는 겹쳐 켜는 방식(예: 비용 절약)입니다.
 - `recommend` 결과의 `needsReason` 에 작업 영역(예: reverse)이 있으면 그 영역 항목을 넣기 전에 사용자에게 이유를 묻고, 이유를 5번 보고에 남깁니다.
 - 판단 원칙
-  - 기본 장비(`tier: core`) 3개는 특별한 이유가 없으면 넣습니다.
+  - 기본 세팅(`tier: core`) 3개는 특별한 이유가 없으면 넣습니다.
   - 배지 중 `hooks`, `paid`, `terms`, `server`, `remote` 가 있는 항목은 목적에 분명히 필요할 때만 넣고, 넣으면 이유를 말합니다.
   - 역할이 겹치는 조합은 피합니다. 목록은 `recommend` 결과의 `overlaps` 에 있습니다.
   - 적게 시작합니다. 목적과 직접 관련 없는 항목은 넣지 않습니다.
@@ -46,7 +46,7 @@ node CLI list --json
 
 표로 보여 줍니다: 항목, 하는 일(한 줄), 왜 이 프로젝트에 필요한지, 주의 배지. 그리고 범위를 제안합니다.
 
-- 기본 장비 → `--scope user` (모든 프로젝트에 적용)
+- 기본 세팅 → `--scope user` (모든 프로젝트에 적용)
 - 이 프로젝트에만 필요한 것 → `--scope project` (프로젝트 폴더의 설정에 기록되어 협업자와 공유됨)
 - Codex 는 플러그인·MCP를 프로젝트별로 나누지 못해 항상 사용자 범위로 들어갑니다. Gemini CLI 확장, Grok Build 플러그인도 사용자 범위입니다. 스킬과 (Gemini·Grok 의) MCP 는 프로젝트 범위가 됩니다.
 
@@ -55,7 +55,7 @@ node CLI list --json
 ## 4. 설치
 
 ```
-node CLI install --ids <기본 장비 id들> --for ME --scope user --yes --json
+node CLI install --ids <기본 세팅 id들> --for ME --scope user --yes --json
 node CLI install --ids <프로젝트용 id들> --for ME --scope project --yes --json      # 프로젝트 폴더에서 실행
 ```
 
