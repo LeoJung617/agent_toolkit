@@ -412,7 +412,7 @@ function renderIssue(r) {
 ${hc.length ? `\n**건강 점수** (${hc.length}점, 하나에 1점): ${hc.map((c) => `${c.label}(${c.rule})`).join(' · ')}.\n` : ''}
 **검증** (에이전트, 07:30): README 설치 명령 확인, 가능하면 실제 설치, 되는 에이전트·주의 배지·기존 항목과 겹침. 겹치면 추가가 아니라 교체를 제안합니다. 숫자는 \`installer/watch/sources.json\`.
 </details>`);
-  out.push('\n**반영하는 법**: 넣거나 뺄 것에 체크하거나 댓글로 적어 두세요. 07:30 에 에이전트가 후보를 검증해 이 이슈에 댓글로 보고하고, 고른 것만 PR 로 반영합니다 (AGENTS.md 「주간 점검 반영」).');
+  out.push('\n**반영하는 법**: 넣거나 뺄 것에 체크하거나 댓글로 적어 두세요. 07:30 에 에이전트가 후보를 검증해 이 이슈에 댓글로 보고하고, 고른 것만 PR 로 반영합니다 (AGENTS.md 「Acting on the weekly check」).');
 
   out.push(`\n## 검토 후보 (${r.gate.weeksForReview}주 연속)`);
   out.push(r.review.length ? r.review.slice(0, max).map((c) => candLine(c, r.groups.names)).join('\n') : '없음');
