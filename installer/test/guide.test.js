@@ -96,3 +96,14 @@ test('관리 방식(주간 점검 순서)이 안내 페이지에 보이고 예�
   assert.match(html, /매주 일요일/);
   assert.match(index, /매주 일요일/);
 });
+
+test('영역 구조가 분명하다: 설치 1~5단계는 같은 번호 카드, 안내 페이지 큰 영역은 같은 머리말', () => {
+  const index = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const nums = [...index.matchAll(/<h3[^>]*><span class="num">(\d)<\/span>/g)].map((m) => m[1]);
+  assert.deepEqual(nums, ['1', '2', '3', '4', '5'], '설치 화면 1~5단계는 모두 .panel 안의 번호 제목');
+  for (const id of ['how', 'list', 'apps', 'upkeep']) assert.match(html, new RegExp(`<section class="sec" id="${id}"[^>]*>\\s*<div class="sec-head">`), `안내 페이지 ${id} 영역 머리말`);
+  // 정기 점검 안의 하위 칸(무엇을 보나요·한 주의 흐름·건강 점수)은 같은 카드
+  const up = html.slice(html.indexOf('id="upkeep"'), html.indexOf('</section>', html.indexOf('id="upkeep"')));
+  assert.equal((up.match(/class="panel"/g) || []).length, 3);
+  assert.match(up, /id="health"/);
+});
