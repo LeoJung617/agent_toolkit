@@ -181,3 +181,9 @@ test('점검 결과에 항목별 건강 점수가 나옴 (GitHub 밖 항목은 �
   assert.strictEqual(health.items.beta.pass.stars, false);
   assert.strictEqual(health.items.setup.repo, 'anthropics/claude-plugins-official');
 });
+
+test('sources.json staleOk 는 목록에 있는 항목 id 다', () => {
+  const src = require('../watch/sources.json');
+  const ids = new Set(require('../catalog.js').ITEMS.map((i) => i.id));
+  for (const id of src.health.staleOk || []) assert.ok(ids.has(id), id);
+});

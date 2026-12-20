@@ -1,6 +1,6 @@
 /* 자동 생성 파일입니다. 직접 고치지 마세요.
  * 원본: installer/catalog/ → node installer/build.js
- * 데이터 버전: c57c2ed5f5c6
+ * 데이터 버전: d2eff452e870
  */
 (function (root) {
   const CATALOG = {
@@ -385,8 +385,8 @@
           {
             "op": "plugin",
             "name": "hyperframes",
-            "src": "heygen-com/hyperframes",
-            "id": "hyperframes@hyperframes",
+            "src": "anthropics/claude-plugins-official",
+            "id": "hyperframes@claude-plugins-official",
             "gext": "https://github.com/heygen-com/hyperframes"
           }
         ],
@@ -1973,8 +1973,8 @@
       }
     }
   };
-  CATALOG.VERSION = 'c57c2ed5f5c6';
-  CATALOG.RELEASE = {"version":"3.5.1","date":"2026-12-20"};
+  CATALOG.VERSION = 'd2eff452e870';
+  CATALOG.RELEASE = {"version":"3.5.2","date":"2026-12-20"};
   if (typeof module === 'object' && module.exports) module.exports = CATALOG;
   else root.CATALOG = CATALOG;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
