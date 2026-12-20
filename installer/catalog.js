@@ -1,6 +1,6 @@
 /* 자동 생성 파일입니다. 직접 고치지 마세요.
  * 원본: installer/catalog/ → node installer/build.js
- * 데이터 버전: d2eff452e870
+ * 데이터 버전: 8afc351da31e
  */
 (function (root) {
   const CATALOG = {
@@ -1968,13 +1968,13 @@
       "standard": "agent_toolkit.rules",
       "version": 1,
       "tiers": {
-        "core": "기본 장비",
-        "pick": "골라 쓰는 장비"
+        "core": "기본 세팅",
+        "pick": "골라 쓰는 항목"
       }
     }
   };
-  CATALOG.VERSION = 'd2eff452e870';
-  CATALOG.RELEASE = {"version":"3.6.2","date":"2026-12-20"};
+  CATALOG.VERSION = '8afc351da31e';
+  CATALOG.RELEASE = {"version":"3.6.3","date":"2026-12-20"};
   if (typeof module === 'object' && module.exports) module.exports = CATALOG;
   else root.CATALOG = CATALOG;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

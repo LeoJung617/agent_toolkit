@@ -151,7 +151,7 @@ test('에이전트 CLI 가 없으면 그 에이전트 항목만 건너뜀 (실�
   assert.match(fs.readFileSync(log, 'utf8'), /codex plugin add ponytail@ponytail/);
 });
 
-test('recommend --for codex: Codex 에서 못 쓰는 기본 장비는 빼고 알림', () => {
+test('recommend --for codex: Codex 에서 못 쓰는 기본 세팅는 빼고 알림', () => {
   const { recommend } = require('../cli.js');
   const r = recommend(fs.mkdtempSync(path.join(os.tmpdir(), 'ag-empty-')), '', ['codex']);
   assert.ok(!r.items.some((x) => x.id === 'claude-code-setup'));

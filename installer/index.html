@@ -38,7 +38,7 @@ details.area[open]{padding-bottom:4px}
 .nm{font-weight:700}
 .nm .no{color:var(--mut);font-weight:400;font-size:13px;margin-right:6px}
 .ln{color:var(--mut);font-size:14px}
-.row .tags{margin-top:6px}
+.row .tags{margin-top:6px}.row .tags:empty{display:none}
 details.more{padding:0 14px 12px 48px;font-size:15px}
 details.more summary{color:var(--acc);font-size:14px;min-height:28px}
 details.more p{margin:6px 0}
@@ -79,10 +79,7 @@ details.self ol{margin:8px 0 0;padding-left:20px}details.self li{margin:6px 0}
 .scope{border:1px solid var(--line);border-radius:8px;padding:4px 12px 6px;margin:10px 0}
 .scope legend{font-size:14px;font-weight:600;padding:0 4px}
 .scope label.opt{font-size:15px}
-.legend .tag{margin-right:2px}
-.legend .tag+.tag,.legend .tag.rec,.legend .tag.h{margin-left:8px}
-.legend .tag.rec{box-shadow:inset 3px 0 0 var(--acc)}
-.legend a,.needs a{color:var(--ink)}
+.needs a{color:var(--ink)}
 .panel .sub a{color:var(--ink)}
 .panel details.area{background:var(--bg)}
 @media(max-width:860px){.paths{grid-template-columns:minmax(0,1fr)}}
@@ -155,9 +152,8 @@ details.self ol{margin:8px 0 0;padding-left:20px}details.self li{margin:6px 0}
 <div class="main">
   <div class="panel" role="group" aria-labelledby="listTitle">
     <h3 id="listTitle"><span class="num">4</span>설치할 항목을 확인하세요</h3>
-    <p class="sub legend"><span class="tag core" id="coreLg">기본 장비</span> 누구에게나 기본으로 체크 <span class="tag rec">추천</span> 3단계에서 고른 일에 맞춘 것. <span class="tag h" id="hLg">건강 점수</span> 저장소 관리 상태(<a href="guide.html#health">기준</a>). 항목을 눌러 체크를 바꾸고, 「무엇을 해 주나요」를 펼쳐 설명을 봅니다.</p>
     <div class="tools">
-      <button class="cp alt" id="bRec">추천대로 다시 체크</button><button class="cp alt" id="bCore">기본 장비만</button><button class="cp alt" id="bNone">모두 해제</button><button class="cp alt" id="bOpen">설명 모두 펼치기</button>
+      <button class="cp alt" id="bRec">추천대로 다시 체크</button><button class="cp alt" id="bCore">기본 세팅만</button><button class="cp alt" id="bNone">모두 해제</button><button class="cp alt" id="bOpen">설명 모두 펼치기</button>
     </div>
     <div id="groups"></div>
   </div>
@@ -196,7 +192,6 @@ details.self ol{margin:8px 0 0;padding-left:20px}details.self li{margin:6px 0}
 const C = window.CATALOG, G = window.AgentToolkitGen;
 document.getElementById('ver').textContent = C.VERSION;
 document.getElementById('itemCount').textContent = C.ITEMS.length;
-document.getElementById('coreLg').textContent = C.STANDARD.tiers.core;
 // 버전 줄 끝에 점검 주기: health.json 이 오면 마지막 점검 날짜를 붙임 (관리 방식은 guide.html#upkeep)
 const relLine = (date) => { if (C.RELEASE) document.getElementById('rel').innerHTML = `v${C.RELEASE.version} · ${C.RELEASE.date} 업데이트 · <a href="https://github.com/LeoJung617/agent_toolkit/blob/main/CHANGELOG.md" target="_blank" rel="noopener">변경 내역</a> · <a href="guide.html#upkeep">${date ? `${String(date).replace(/[^\d-]/g, '')} 점검` : '점검'} (매주 일요일)</a>`; };
 relLine();
@@ -245,16 +240,6 @@ function availability(it) {
   return '';
 }
 
-// 건강 점수: 매주 주간 점검이 만드는 health.json (GitHub Pages 에 함께 배포). 기준 글은 catalog/meta.json health, 풀이는 guide.html#health
-let H = null;
-const HC = (C.HEALTH && C.HEALTH.checks) || [];
-document.getElementById('hLg').textContent = `건강 n/${HC.length}`;
-function hTag(it) {
-  const h = H && H.items && H.items[it.id];
-  if (!h) return '';
-  const tip = `${H.date} 점검. ` + HC.map((c) => `${c.label} ${h.pass[c.id] ? '통과' : '미통과'}`).join(', ') + '. 누르면 기준을 봅니다.';
-  return `<a class="tag h" href="guide.html#health" title="${esc(tip)}">건강 ${h.score}/${h.of}</a>`;
-}
 
 function itemHTML(it) {
   const on = S.sel.includes(it.id), rec = it.tier === 'pick' && isRec(it), av = availability(it);
@@ -266,7 +251,7 @@ function itemHTML(it) {
     <label class="row"><input type="checkbox" id="c-${esc(it.id)}" ${on ? 'checked' : ''}>
       <span><span class="nm"><span class="no">${String(it.no).padStart(2, '0')}</span>${esc(it.name)}</span>
       <span class="ln"> · ${esc(it.line)}</span>
-      <span class="tags">${it.tier === 'core' ? '<span class="tag core">' + esc(C.STANDARD.tiers.core) + '</span>' : ''}${rec ? '<span class="tag rec">추천</span>' : ''}<span class="tag">${esc(it.cat)}</span>${hTag(it)}${flags}${needs}${av ? `<span class="tag o">${esc(av)}</span>` : ''}</span></span>
+      <span class="tags">${flags}${needs}${av ? `<span class="tag o">${esc(av)}</span>` : ''}</span></span>
     </label>
     <details class="more"><summary>무엇을 해 주나요</summary>
       <p>${esc(it.what)}</p><p><span class="k">쓰는 법</span> ${esc(it.use)}</p>
@@ -277,7 +262,7 @@ function itemHTML(it) {
     </details></div>`;
 }
 
-// 목록 모양: 기본 장비 → 고른 일에 맞춘 추천 → 나머지는 작업 영역별 접힌 묶음.
+// 목록 모양: 기본 세팅 → 고른 일에 맞춘 추천 → 나머지는 작업 영역별 접힌 묶음.
 // 항목이나 작업 영역이 늘어도 처음 보이는 길이는 그대로입니다 (묶음 줄만 늘어남).
 function restGroups(rest) {
   const areas = [...C.PROFILES, ...(C.MODES || [])];
@@ -403,7 +388,7 @@ $('#bDl').addEventListener('click', () => {
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = last.filename; a.click(); URL.revokeObjectURL(a.href);
 });
 all();
-fetch('health.json').then((r) => (r.ok ? r.json() : null)).then((h) => { if (h && h.items) { H = h; renderGroups(); relLine(h.date); } }).catch(() => {});
+fetch('health.json').then((r) => (r.ok ? r.json() : null)).then((h) => { if (h && h.date) relLine(h.date); }).catch(() => {});
 }
 </script>
 </body>
