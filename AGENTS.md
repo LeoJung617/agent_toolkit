@@ -6,6 +6,20 @@ All it needs is Node.js. There are no external packages, so `npm install` is not
 
 Changes are listed in [`CHANGELOG.md`](CHANGELOG.md).
 
+## 1-3-9 Principle (v1, 2026-12-20) (draft)
+For agents that change this repository. If you only use the tool to set up another project, skip this section.
+Why: Whoever uses whichever AI agent for whatever work gets the tools that fit that work right away, so finding, choosing and installing tools never holds back the start of the work.
+W1 Recommendations that fit the work
+- W1.1 Put the path where the agent judges for itself before the path where a person picks · W1.2 Only what fits rather than much; show the reasons and install after confirmation · W1.3 Write for a first-time reader: short, no repetition
+W2 One-step install in any agent
+- W2.1 Do not tailor to one AI; carry each item over in each agent's own way · W2.2 Stand alone on this repository, with no other service or account · W2.3 Where things change often and break easily, guide instead of automating
+W3 A list that stays alive and trustworthy
+- W3.1 Judge by public numbers anyone can check; buzz is only a hint · W3.2 Machines check and propose; a person decides what goes in or out · W3.3 Keep the operating rules in this repository so the repository alone runs the same system
+
+Rule: Silently check plans, decisions, scope changes and deliverables against this 1-3-9. Say nothing when they fit.
+If work goes against a How, trades away a What, serves no What at real cost, or would need a 4th What or 10th How: stop, quote the lines involved, state the conflict in one sentence, and offer: keep the principle (a concrete way to adjust the work) / change the principle (swap one element) / one-time exception.
+The shape stays 1-3-9: swap or merge, never add. Change this block only with the user's yes, using the 139-principle skill. The owner keeps the Korean original and its history outside this repository.
+
 ## If you were only given this address (no install needed)
 
 If the user, working in another project, gave you only this repository's address, e.g. "look at https://github.com/LeoJung617/agent_toolkit and set this project up", do this without attaching plugin-picker.
