@@ -61,10 +61,28 @@ function guide() { return html; }
 
 test('웹 화면은 밝은 화면 하나만 쓴다 (다크 모드 없음)', () => {
   const index = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  for (const page of [index, html]) {
-    assert.ok(!/light-dark\(|prefers-color-scheme|color-scheme:\s*light dark/.test(page));
-    assert.match(page, /color-scheme:light/);
+  const css = fs.readFileSync(path.join(__dirname, '..', 'site.css'), 'utf8');
+  for (const page of [index, html, css]) assert.ok(!/light-dark\(|prefers-color-scheme|color-scheme:\s*light dark/.test(page));
+  assert.match(css, /color-scheme:light/);
+});
+
+test('두 화면은 같은 공통 모양(site.css)과 같은 위쪽 메뉴로 서로 오간다', () => {
+  const index = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const wf = fs.readFileSync(path.join(__dirname, '..', '..', '.github', 'workflows', 'pages.yml'), 'utf8');
+  assert.match(wf, /cp [^\n]*installer\/site\.css/, 'GitHub Pages 에 site.css 도 올림');
+  const nav = (page) => (page.match(/<nav class="topnav"[^]*?<\/nav>/) || [''])[0];
+  for (const [page, here] of [[index, 'index.html'], [html, 'guide.html']]) {
+    assert.match(page, /<link rel="stylesheet" href="site\.css">/);
+    // 색·글꼴 값은 site.css 한 곳에만 (페이지마다 다시 적으면 어긋남)
+    assert.ok(!/:root\{/.test(page), '색 값은 site.css :root 에만');
+    const n = nav(page);
+    assert.match(n, /href="index\.html"/); assert.match(n, /href="guide\.html"/);
+    assert.match(n, new RegExp(`href="${here.replace('.', '\\.')}" aria-current="page"`));
   }
+  // 메뉴 글은 두 화면이 같음 (지금 화면 표시만 다름)
+  assert.equal(nav(index).replace(/ aria-current="page"/g, ''), nav(html).replace(/ aria-current="page"/g, ''));
+  // 두 화면 사이 링크는 새 탭으로 열지 않음 (뒤로 가기 없이 오가게)
+  for (const page of [index, html]) assert.ok(!/href="(index|guide)\.html[^"]*"[^>]*target="_blank"/.test(page));
 });
 
 test('관리 방식(주간 점검 순서)이 안내 페이지에 보이고 예약 요일과 맞다', () => {

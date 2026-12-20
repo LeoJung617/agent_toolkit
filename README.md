@@ -131,8 +131,9 @@ AI 코딩 에이전트에 쓸 플러그인·스킬·MCP 목록(40여 개)과, �
 
 - `installer/catalog/` — 원본 데이터. `installer/build.js` 가 검사 후 `installer/catalog.js` 로 만듭니다 (직접 고치지 않음).
 - `installer/generator.js` — 선택 → bash / PowerShell 스크립트 생성.
-- `installer/index.html` — 선택 화면.
-- `installer/guide.html` — 안내 페이지: 들어 있는 항목 전체와 에이전트에게 요청하는 법 (catalog.js 를 그대로 읽음).
+- `installer/index.html` — 선택 화면(「설치하기」).
+- `installer/guide.html` — 안내 페이지(「항목 둘러보기」): 들어 있는 항목 전체와 에이전트에게 요청하는 법 (catalog.js 를 그대로 읽음).
+- `installer/site.css` — 두 화면이 함께 쓰는 모양(색·글꼴·위쪽 메뉴·머리 띠·버튼·태그·꼬리말). 두 화면은 맨 위 메뉴로 오갑니다.
 - `installer/cli.js` — 명령줄 도구: `list`, `recommend`, `script`, `install`. `--json` 이면 기계가 읽는 JSON (`install --yes --json` 은 완료·실패·건너뜀·다음에 할 일).
 - `installer/skills/setup/SKILL.md`, `installer/.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` — 에이전트용 플러그인 `plugin-picker`.
 - `installer/yaml-lite.js` — `rules.yaml` 을 읽는 작은 YAML 해석기 (외부 패키지 없음).
