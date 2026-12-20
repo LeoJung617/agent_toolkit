@@ -156,8 +156,8 @@ footer{color:var(--mut);font-size:13px;padding:10px 0 32px;border-top:1px solid 
   <h2 id="upkeepTitle">목록은 이렇게 관리합니다</h2>
   <p class="sub">매주 한 번 같은 순서로 돌고, 사람이 고르지 않으면 목록은 바뀌지 않습니다.</p>
   <ol class="cycle">
-    <li><b>점검</b>매주 일요일 아침 GitHub Actions가 새 도구 후보, 항목 상태, 건강 점수를 모아 이슈로 올립니다.</li>
-    <li><b>검증·보고</b>같은 날 AI가 후보를 직접 확인하고 결과를 그 이슈에 댓글로 남깁니다.</li>
+    <li><b>점검</b>매주 일요일 05:30 GitHub Actions가 새 도구 후보, 항목 상태, 건강 점수를 모아 이슈로 올립니다.</li>
+    <li><b>검증·보고</b>07:30 AI가 후보를 직접 확인하고 결과를 그 이슈에 댓글로 남깁니다.</li>
     <li><b>결정</b>넣을 것과 뺄 것은 사람이 고릅니다.</li>
     <li><b>반영</b>고른 것만 고치고 버전을 올립니다. 변경 내역과 릴리스에 남습니다.</li>
   </ol>
@@ -271,7 +271,7 @@ function healthInfo() {
   const code = '<a href="https://github.com/LeoJung617/agent_toolkit/blob/main/installer/watch/scan.js" target="_blank" rel="noopener">계산 코드</a>';
   const log = '<a href="https://github.com/LeoJung617/agent_toolkit/issues?q=label%3A%22%EC%A3%BC%EA%B0%84+%EC%A0%90%EA%B2%80%22" target="_blank" rel="noopener">주간 점검 기록</a>';
   $('#hWhen').innerHTML = H ? `${esc(H.date)} 점검 · 매주 일요일 자동 갱신 · ${code}`
-    : `첫 점검(일요일 아침) 뒤 카드에 점수가 붙습니다 · ${code}`;
+    : `첫 점검(일요일 05:30) 뒤 카드에 점수가 붙습니다 · ${code}`;
   const tip = `<a href="${REPO}/issues/new?template=candidate.yml" target="_blank" rel="noopener">후보 제보</a>`;
   const chg = `<a href="${REPO}/blob/main/CHANGELOG.md" target="_blank" rel="noopener">변경 내역</a>`;
   $('#uWhen').innerHTML = `${H ? `마지막 점검 ${esc(H.date)} · ` : ''}${log} · ${tip} · ${chg}`;
