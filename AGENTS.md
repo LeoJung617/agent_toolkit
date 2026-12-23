@@ -6,6 +6,28 @@ All it needs is Node.js. There are no external packages, so `npm install` is not
 
 Changes are listed in [`CHANGELOG.md`](CHANGELOG.md).
 
+## 1-3-9 Principle (v1, 2026-12-23) (draft)
+For agents that change this repository. If you only use the tool to set up another project, skip this section. What each line stands on, and its history: [`PRINCIPLE-LOG.md`](PRINCIPLE-LOG.md).
+
+Why: So anyone, with any AI agent, can start the work with fitting tools at once.
+
+What 1: Recommendations that fit the work
+- How 1.1: The agent judges first; manual picking is the fallback
+- How 1.2: Fewer fitting items; show reasons, confirm before installing
+- How 1.3: Plain and short for a first-time reader
+
+What 2: One-step install in any agent
+- How 2.1: Fit each agent's own way, favor none
+- How 2.2: Stand alone: no other service or account
+- How 2.3: Guide, not automate, where things break often
+
+What 3: A living, trustworthy list
+- How 3.1: Judge by public numbers; buzz only hints
+- How 3.2: Machines check and propose; people decide changes
+- How 3.3: Keep all operating rules inside this repository
+
+Rule: Check work against this. On conflict (breaks a How, drops a What, or costly work serving no What): stop, quote the lines, offer keep (adjust work) / change (swap one) / one-time exception, and recommend one by whether the line's reason still holds (see `PRINCIPLE-LOG.md` Grounds). Edit only on the user's yes (139-principle skill).
+
 ## If you were only given this address (no install needed)
 
 If the user, working in another project, gave you only this repository's address, e.g. "look at https://github.com/LeoJung617/agent_toolkit and set this project up", do this without attaching plugin-picker.
@@ -60,6 +82,7 @@ installer/
   test/         node --test installer/test/*.test.js
 .claude-plugin/marketplace.json, installer/.claude-plugin/plugin.json   plugin definitions (version is the toolkit version)
 CHANGELOG.md   changes per version (top entry = plugin.json version)
+PRINCIPLE-LOG.md   grounds (facts and assumptions) and change history of the 1-3-9 above; read it on a conflict or a change
 .github/workflows/release.yml   creates release v<version> automatically when a version lands on main
 .github/workflows/watch.yml     every Sunday 05:30 KST the 「주간 점검」 (weekly check) issue, 07:30 agent report (history and health.json live on the watch-data branch)
 .github/workflows/pages.yml     deploys the web pages to GitHub Pages (when page files change on main, and with health.json after each weekly check)
