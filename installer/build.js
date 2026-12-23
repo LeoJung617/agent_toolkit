@@ -126,7 +126,7 @@ function validate({ items, profiles, modes = [], meta, rules, std }) {
   const ref = (where, id) => ids.has(id) || errs.push(`추천 규칙 ${where}: 없는 항목 ${id}`);
   (rules.overlaps || []).forEach((o, i) => o.items.forEach((id) => ref(`overlaps[${i}]`, id)));
   (rules.signals || []).forEach((s, i) => {
-    s.items.forEach((id) => ref(`signals[${i}] "${s.why}"`, id));
+    [...s.items, ...(s.more || [])].forEach((id) => ref(`signals[${i}] "${s.why}"`, id));
     (s.profiles || []).forEach((p) => pids.has(p) || errs.push(`추천 규칙 signals[${i}]: 모르는 작업 영역 ${p}`));
   });
   (rules.keywords || []).forEach((k, i) => {

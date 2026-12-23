@@ -1,6 +1,6 @@
 /* 자동 생성 파일입니다. 직접 고치지 마세요.
  * 원본: installer/catalog/ → node installer/build.js
- * 데이터 버전: 8afc351da31e
+ * 데이터 버전: 6614bbaed32c
  */
 (function (root) {
   const CATALOG = {
@@ -1527,9 +1527,9 @@
           "profiles": [
             "dev"
           ],
-          "items": [
-            "ponytail",
-            "security-audit"
+          "items": [],
+          "more": [
+            "ponytail"
           ],
           "if": {
             "any": [
@@ -1566,11 +1566,19 @@
             "dev"
           ],
           "items": [
-            "playwright-mcp",
-            "unslop"
+            "playwright-mcp"
+          ],
+          "more": [
+            "unslop",
+            "ui-ux-pro-max"
           ],
           "if": {
             "any": [
+              {
+                "names": [
+                  "vercel.json"
+                ]
+              },
               {
                 "deps": "^(react|next|vue|nuxt|svelte|@sveltejs/kit|vite|astro|@angular/core|solid-js)$"
               },
@@ -1589,8 +1597,38 @@
           }
         },
         {
-          "why": "TypeScript 프로젝트",
+          "why": "웹에 공개되는 서버 코드가 있음",
+          "profiles": [
+            "dev"
+          ],
           "items": [
+            "security-audit"
+          ],
+          "if": {
+            "any": [
+              {
+                "names": [
+                  "vercel.json"
+                ]
+              },
+              {
+                "names": [
+                  "supabase/"
+                ]
+              },
+              {
+                "deps": "^(next|nuxt|express|fastify|koa|hono|@nestjs/core|@supabase/supabase-js)$"
+              },
+              {
+                "pydeps": "^(django|flask|fastapi)\\b"
+              }
+            ]
+          }
+        },
+        {
+          "why": "TypeScript 프로젝트",
+          "items": [],
+          "more": [
             "mattpocock-skills"
           ],
           "if": {
@@ -1711,7 +1749,8 @@
         },
         {
           "why": "파일이 많음",
-          "items": [
+          "items": [],
+          "more": [
             "graphify",
             "claude-mem"
           ],
@@ -1721,10 +1760,8 @@
         },
         {
           "why": "문서 위주 폴더",
-          "profiles": [
-            "plan"
-          ],
-          "items": [
+          "items": [],
+          "more": [
             "egm",
             "graphify"
           ],
@@ -1750,9 +1787,25 @@
           ]
         },
         {
-          "pattern": "영상|비디오|video|애니메이션|animation|모션|3d|블렌더|blender|효과음|sound",
+          "pattern": "영상|비디오|video|애니메이션|animation|모션",
           "profile": "creative",
-          "items": []
+          "items": [
+            "hyperframes"
+          ]
+        },
+        {
+          "pattern": "3d|블렌더|blender",
+          "profile": "creative",
+          "items": [
+            "blender-mcp"
+          ]
+        },
+        {
+          "pattern": "효과음|sound",
+          "profile": "creative",
+          "items": [
+            "earshot"
+          ]
         },
         {
           "pattern": "seo|검색 최적화|마케팅|marketing|블로그|blog|랜딩",
@@ -1793,6 +1846,13 @@
           "pattern": "게임|game|godot|bevy|스프라이트|sprite|픽셀아트|pixel art",
           "profile": "game",
           "items": []
+        },
+        {
+          "pattern": "픽셀아트|pixel art|도트",
+          "profile": "game",
+          "items": [
+            "pixelcore"
+          ]
         },
         {
           "pattern": "godot",
@@ -1973,8 +2033,8 @@
       }
     }
   };
-  CATALOG.VERSION = '8afc351da31e';
-  CATALOG.RELEASE = {"version":"3.6.4","date":"2026-12-20"};
+  CATALOG.VERSION = '6614bbaed32c';
+  CATALOG.RELEASE = {"version":"3.7.0","date":"2026-12-24"};
   if (typeof module === 'object' && module.exports) module.exports = CATALOG;
   else root.CATALOG = CATALOG;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

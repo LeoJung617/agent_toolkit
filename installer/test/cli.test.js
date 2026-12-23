@@ -23,7 +23,8 @@ test('웹 TS + Supabase 프로젝트', () => {
     'tsconfig.json': '{}', 'app/page.tsx': '', 'app/layout.tsx': '', 'app/x.tsx': '', 'README.md': '# 쇼핑몰',
   });
   const r = recommend(d);
-  for (const id of ['superpowers', 'playwright-mcp', 'unslop', 'mattpocock-skills', 'supabase-mcp', 'ponytail']) assert.ok(ids(r).includes(id), id);
+  for (const id of ['superpowers', 'playwright-mcp', 'security-audit', 'supabase-mcp']) assert.ok(ids(r).includes(id), id);
+  for (const id of ['unslop', 'mattpocock-skills', 'ponytail']) { assert.ok(!ids(r).includes(id), id); assert.ok(r.more.some((x) => x.id === id && x.why.length), `${id} 는 참고로만`); }
   assert.ok(r.profiles.includes('dev'));
   assert.ok(!ids(r).includes('ecc'), '훅 많은 올인원은 근거 없이 넣지 않음');
   assert.ok(r.items.every((x) => x.why.length > 0), '모든 추천에 근거');
@@ -36,6 +37,37 @@ test('블렌더 폴더 + 목표 문장', () => {
   assert.ok(ids(r).includes('instagram'));
   assert.ok(r.profiles.includes('creative') && r.profiles.includes('marketing'));
   assert.ok(!ids(r).includes('higgsfield'), '유료 항목은 근거 없이 넣지 않음');
+});
+
+test('문서에만 나온 말은 추천하지 않고 참고로만', () => {
+  const r = recommend(fixture({ 'README.md': '# 백테스트\n`--cost 5` 거래 비용. 설계 문서는 docs. https://blog.example.com/trend 참고. reverse 옵션.' }));
+  assert.deepStrictEqual(ids(r).sort(), CAT.ITEMS.filter((i) => i.tier === 'core').map((i) => i.id).sort());
+  assert.deepStrictEqual(r.profiles, []);
+  assert.deepStrictEqual(r.modes, []);
+  assert.deepStrictEqual(r.needsReason, []);
+  for (const id of ['caveman', 'egm', 'claude-seo', 'last30days']) assert.ok(r.more.some((x) => x.id === id && /문서에/.test(x.why[0])), id);
+});
+
+test('목표의 작업 영역이 맞아도 그 영역 항목을 통째로 넣지 않음', () => {
+  const r = recommend(fixture({}), '블로그 검색 최적화');
+  assert.ok(ids(r).includes('claude-seo'));
+  for (const id of ['instagram', 'agency-agents', 'last30days']) assert.ok(!ids(r).includes(id), id);
+});
+
+test('영어 낱말은 다른 낱말의 일부면 맞지 않음', () => {
+  assert.deepStrictEqual(recommend(fixture({}), 'a happy notebook').profiles, []);
+  assert.deepStrictEqual(recommend(fixture({}), 'an app for notes').profiles, ['dev']);
+});
+
+test('파일이 많아도 훅을 설치하는 항목은 참고로만', () => {
+  const files = {}; for (let i = 0; i < 300; i++) files[`src/f${i}.py`] = '';
+  const r = recommend(fixture(files));
+  assert.ok(!ids(r).includes('claude-mem') && r.more.some((x) => x.id === 'claude-mem'));
+  assert.ok(!ids(r).includes('security-audit'), '웹에 공개되는 코드가 없으면 보안 감사도 넣지 않음');
+});
+
+test('파이썬 웹 서버는 보안 감사를 추천', () => {
+  assert.ok(ids(recommend(fixture({ 'requirements.txt': 'pandas\nfastapi>=0.1\n' }))).includes('security-audit'));
 });
 
 test('빈 폴더는 공통 필수만', () => {

@@ -18,7 +18,7 @@ Candidates come from the weekly 「주간 점검」 issue (`installer/watch/READ
 1. **Confirm the command.** Do not trust announcements or blog posts; confirm the install command in the tool's own repository README. Run it for real if you can.
 2. **Add the item to `items.json`.** Fill in the fields below. `no` is the last number + 1.
 3. **Agent scope.** If it installs to a Claude-only path (`~/.claude` etc.) or does not work in some agent, set `agents`. If the connect command differs per agent, split the steps with step-level `agents`.
-4. **Recommendation rules (optional).** To recommend it from file signals or goal keywords, add the id to `recommend.signals`·`keywords` in `rules.yaml`. If roles overlap, add it to `overlaps`.
+4. **Recommendation rules (optional).** To recommend it from file signals or goal keywords, add the id to `recommend.signals`·`keywords` in `rules.yaml`. In a signal, `items` are recommended outright and `more` is only shown as worth a look; use `more` when the role overlaps a base setup item, the item installs hooks, or the signal alone does not show the need. If roles overlap, add it to `overlaps`.
 5. **Bump the plugin version.** Raise `version` in `installer/.claude-plugin/plugin.json` and add that version to `CHANGELOG.md` at the repository root (in Korean). Existing users only get the new list when the version goes up.
 6. **Build and test.** `node installer/build.js` → `node --test installer/test/*.test.js`. Tests fail if the version was not bumped.
 7. **PR, merge.** The web pages (GitHub Pages) update automatically after the merge. GitHub Actions also creates the GitHub release `v<version>` after the merge.
@@ -51,7 +51,7 @@ Both web pages read categories and agents from `catalog.js`. Fill in only the pa
 | `what` | yes | what it does (a few sentences for beginners) |
 | `use` | yes | how to use it after installing |
 | `repo` | yes | source repository URL |
-| `profiles` | yes | array of work area ids (`rules.yaml` `profiles`). Checked automatically when that area is picked. `[]` for items added only by signals or keywords |
+| `profiles` | yes | array of work area ids (`rules.yaml` `profiles`). Checked automatically when that area is picked on the web page; `recommend` in the CLI does not add a whole area. `[]` for items added only by signals or keywords |
 | `modes` | | array of mode ids (e.g. `saver`) |
 | `needs` | yes | prerequisites: `node`, `uv`, `git`, `python`, `docker` |
 | `flags` | yes | badges: `hooks`, `paid`, `login`, `terms`, `remote`, `server`, `manual`. Items with `hooks`·`paid`·`terms`·`server`·`remote` are recommended only with a clear reason |
