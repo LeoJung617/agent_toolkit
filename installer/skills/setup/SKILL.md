@@ -31,10 +31,11 @@ node CLI recommend --dir <project folder> --goal "<one-sentence goal>" --for ME 
 node CLI list --json
 ```
 
-- `recommend` gives a baseline recommendation, with reasons, from the file layout and keywords.
+- `recommend` gives a short baseline (`items`), with reasons, from the file layout and the goal sentence. Words found only in README, CLAUDE.md or AGENTS.md do not select items, so always pass `--goal`.
+- `more` lists items that are **not** recommended, only worth a look (overlapping role, installs hooks, or a word that appeared only in the docs). Add one only when you can say why this project needs it.
 - Read `what`, `flags` and `profiles` in `list` and **use your own judgment** to add or remove items. The recommender is a simple rule set and does not fully understand the goal.
 - If an item has `agents`, it works only in those agents. `unsupported` in `recommend` lists items dropped because `ME` cannot use them. Tell the user in one line.
-- Recommendation order is **1) project file signals (signals) 2) goal keywords (keywords)** (`catalog/rules.yaml` `recommend`). In the `recommend` result, `profiles` are work areas and `modes` are add-on modes (e.g. cost saving).
+- Recommendation order is **1) project file signals (signals) 2) keywords in the goal sentence (keywords)** (`catalog/rules.yaml` `recommend`). In the `recommend` result, `profiles` are work areas and `modes` are add-on modes (e.g. cost saving).
 - If `needsReason` in the `recommend` result names a work area (e.g. reverse), ask the user why before adding that area's items, and include the reason in the step 5 report.
 - Principles
   - Include the 3 base setup items (`tier: core`) unless there is a specific reason not to.

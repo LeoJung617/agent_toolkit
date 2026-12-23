@@ -145,7 +145,7 @@ function checkGroups({ sources, items, rules, candidates, health }) {
       if (!it) continue;
       const where = [
         ...(it.profiles || []).map((p) => `묶음 ${name(p)}`),
-        ...sig.filter((s) => (s.items || []).includes(it.id)).map((s) => `파일 신호 「${s.why}」`),
+        ...sig.filter((s) => [...(s.items || []), ...(s.more || [])].includes(it.id)).map((s) => `파일 신호 「${s.why}」`),
         ...kwAll.filter((k) => (k.items || []).includes(it.id)).map((k) => `목표 키워드 ${k.profile ? name(k.profile) : k.mode || ''}`),
       ];
       if (where.length) affected.push({ name: nm, where: [...new Set(where)] });

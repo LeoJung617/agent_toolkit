@@ -38,13 +38,15 @@ modes:
 
 recommend:
   # 우선순위: 1) 아래 signals (프로젝트 파일) 2) keywords (목표 문장). 에이전트가 목적을 보고 더하거나 뺀다.
-  # items는 도구 목록(catalog/items.json)의 id. 목록에 없는 id는 무시한다.
+  # items = 바로 추천. more = 추천하지 않고 "참고"로만 보여 줌 (역할이 겹치거나, 훅이 있거나, 이 신호만으로는 필요한지 모르는 것).
+  # 둘 다 도구 목록(catalog/items.json)의 id. 적게 고르는 것이 기준이라, 프로젝트 대부분에 필요하다고 볼 근거가 있을 때만 items에 둔다.
   # if 형식: 적힌 키를 모두 만족, any는 하나만 만족. 키: deps(package.json 의존성 이름 정규식), exts+min(확장자 파일 수),
-  #   names(있어야 할 파일·폴더, 폴더는 끝에 /), python(requirements/pyproject 존재), minFiles(전체 파일 수), docsHeavy(문서가 코드보다 많고 10개 이상).
+  #   names(있어야 할 파일·폴더, 폴더는 끝에 /), python(requirements/pyproject 존재), pydeps(requirements.txt 줄 정규식), minFiles(전체 파일 수), docsHeavy(문서가 코드보다 많고 10개 이상).
   signals:
-    - {"why": "소스 코드가 있음", "profiles": ["dev"], "items": ["ponytail", "security-audit"], "if": {"any": [{"deps": "."}, {"python": true}, {"exts": [".js", ".ts", ".tsx", ".jsx", ".py", ".go", ".rs", ".java", ".kt", ".swift", ".rb", ".php", ".cs"], "min": 5}]}}
-    - {"why": "웹 화면 코드가 있음", "profiles": ["dev"], "items": ["playwright-mcp", "unslop"], "if": {"any": [{"deps": "^(react|next|vue|nuxt|svelte|@sveltejs/kit|vite|astro|@angular/core|solid-js)$"}, {"exts": [".html", ".css", ".tsx", ".jsx", ".vue", ".svelte"], "min": 3}]}}
-    - {"why": "TypeScript 프로젝트", "items": ["mattpocock-skills"], "if": {"any": [{"names": ["tsconfig.json"]}, {"deps": "^typescript$"}]}}
+    - {"why": "소스 코드가 있음", "profiles": ["dev"], "items": [], "more": ["ponytail"], "if": {"any": [{"deps": "."}, {"python": true}, {"exts": [".js", ".ts", ".tsx", ".jsx", ".py", ".go", ".rs", ".java", ".kt", ".swift", ".rb", ".php", ".cs"], "min": 5}]}}
+    - {"why": "웹 화면 코드가 있음", "profiles": ["dev"], "items": ["playwright-mcp"], "more": ["unslop", "ui-ux-pro-max"], "if": {"any": [{"names": ["vercel.json"]}, {"deps": "^(react|next|vue|nuxt|svelte|@sveltejs/kit|vite|astro|@angular/core|solid-js)$"}, {"exts": [".html", ".css", ".tsx", ".jsx", ".vue", ".svelte"], "min": 3}]}}
+    - {"why": "웹에 공개되는 서버 코드가 있음", "profiles": ["dev"], "items": ["security-audit"], "if": {"any": [{"names": ["vercel.json"]}, {"names": ["supabase/"]}, {"deps": "^(next|nuxt|express|fastify|koa|hono|@nestjs/core|@supabase/supabase-js)$"}, {"pydeps": "^(django|flask|fastapi)\\b"}]}}
+    - {"why": "TypeScript 프로젝트", "items": [], "more": ["mattpocock-skills"], "if": {"any": [{"names": ["tsconfig.json"]}, {"deps": "^typescript$"}]}}
     - {"why": "Playwright를 이미 씀", "items": ["playwright-mcp"], "if": {"deps": "playwright"}}
     - {"why": "Supabase를 씀", "items": ["supabase-mcp"], "if": {"any": [{"deps": "supabase"}, {"names": ["supabase/"]}]}}
     - {"why": "Remotion 영상 프로젝트", "profiles": ["creative"], "items": ["remotion"], "if": {"deps": "remotion"}}
@@ -52,19 +54,24 @@ recommend:
     - {"why": "영상 파일이 있음", "profiles": ["creative"], "items": ["hyperframes"], "if": {"exts": [".mp4", ".mov", ".webm", ".mkv"], "min": 1}}
     - {"why": "오디오 파일이 여러 개 있음", "profiles": ["creative"], "items": ["earshot"], "if": {"exts": [".wav", ".mp3", ".ogg"], "min": 3}}
     - {"why": "Godot 프로젝트", "profiles": ["game"], "items": ["gdas-godot"], "if": {"names": ["project.godot"]}}
-    - {"why": "파일이 많음", "items": ["graphify", "claude-mem"], "if": {"minFiles": 300}}
-    - {"why": "문서 위주 폴더", "profiles": ["plan"], "items": ["egm", "graphify"], "if": {"docsHeavy": true}}
-  # keywords: 목표 문장에 맞으면 profile(또는 mode)과 items를 제안. 위에서부터 처음 맞는 것 모두.
+    - {"why": "파일이 많음", "items": [], "more": ["graphify", "claude-mem"], "if": {"minFiles": 300}}
+    - {"why": "문서 위주 폴더", "items": [], "more": ["egm", "graphify"], "if": {"docsHeavy": true}}
+  # keywords: 목표 문장에 맞으면 profile(또는 mode)과 items를 추천. 맞는 것 모두.
+  #   README 같은 문서에만 나온 말은 추천 근거로 쓰지 않고 items를 "참고"로만 보여 준다 (예: 코드 옵션 cost, 주소 blog 가 잘못 걸림).
+  #   영어 낱말은 앞이 다른 영어 글자면 맞지 않는 것으로 본다 (예: happy 의 app).
   keywords:
     - {"pattern": "설계|기획|명세|스펙|spec|design doc|prd", "profile": "plan", "items": ["egm"]}
     - {"pattern": "리서치|조사|트렌드|research|trend|뉴스", "profile": "research", "items": ["last30days", "agent-reach"]}
-    - {"pattern": "영상|비디오|video|애니메이션|animation|모션|3d|블렌더|blender|효과음|sound", "profile": "creative", "items": []}
+    - {"pattern": "영상|비디오|video|애니메이션|animation|모션", "profile": "creative", "items": ["hyperframes"]}
+    - {"pattern": "3d|블렌더|blender", "profile": "creative", "items": ["blender-mcp"]}
+    - {"pattern": "효과음|sound", "profile": "creative", "items": ["earshot"]}
     - {"pattern": "seo|검색 최적화|마케팅|marketing|블로그|blog|랜딩", "profile": "marketing", "items": ["claude-seo"]}
     - {"pattern": "인스타|instagram|릴스|reels|sns", "profile": "marketing", "items": ["instagram"]}
     - {"pattern": "창업|스타트업|startup|사업|비즈니스|business|아이디어 검증", "profile": "biz", "items": ["founder-skill"]}
     - {"pattern": "이력서|구직|채용|취업|resume|job", "profile": "biz", "items": ["career-ops"]}
     - {"pattern": "토큰|비용|cost|token|절약", "items": ["caveman"], "mode": "saver"}
     - {"pattern": "게임|game|godot|bevy|스프라이트|sprite|픽셀아트|pixel art", "profile": "game", "items": []}
+    - {"pattern": "픽셀아트|pixel art|도트", "profile": "game", "items": ["pixelcore"]}
     - {"pattern": "godot", "profile": "game", "items": ["gdas-godot"]}
     - {"pattern": "bevy", "profile": "game", "items": ["gdas-bevy"]}
     - {"pattern": "리버스|reverse|바이너리|binary|분석해서 재현|clone", "profile": "reverse", "items": []}

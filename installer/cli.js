@@ -99,38 +99,43 @@ function holds(s, c) {
   if (c.exts && count(s, c.exts) < (c.min || 1)) return false;
   if (c.names && !c.names.every((n) => s.names.has(n))) return false;
   if (c.python && !s.py) return false;
+  if (c.pydeps && !s.py.split(/\r?\n/).some((l) => new RegExp(c.pydeps, 'i').test(l.trim()))) return false;
   if (c.minFiles && s.files < c.minFiles) return false;
   if (c.docsHeavy && !(count(s, DOCS) >= 10 && count(s, DOCS) > count(s, CODE))) return false;
   return true;
 }
 
+// 키워드 찾기. 영어 낱말은 앞에 영어 글자가 붙어 있으면 다른 낱말의 일부라 건너뜁니다 (happy 의 app)
+function mention(text, pattern) {
+  for (const m of String(text || '').matchAll(new RegExp(pattern, 'gi'))) {
+    if (!(/^[a-z]/i.test(m[0]) && m.index > 0 && /[a-z]/i.test(text[m.index - 1]))) return m[0];
+  }
+  return null;
+}
+
 function recommend(dir, goal, agents) {
   const s = scan(dir);
-  const reasons = {}; const profiles = new Set(); const modes = new Set();
-  const add = (id, why) => { (reasons[id] = reasons[id] || []).includes(why) || reasons[id].push(why); };
+  const reasons = {}; const hints = {}; const profiles = new Set(); const modes = new Set();
+  const put = (to, id, why) => { (to[id] = to[id] || []).includes(why) || to[id].push(why); };
+  const add = (id, why) => put(reasons, id, why);
   CAT.ITEMS.filter((it) => it.tier === 'core').forEach((it) => add(it.id, CAT.STANDARD.tiers.core));
   const R = CAT.RULES;
   for (const r of R.signals) {
     if (!holds(s, r.if)) continue;
     (r.profiles || []).forEach((p) => profiles.add(p));
     r.items.forEach((id) => add(id, r.why));
+    (r.more || []).forEach((id) => put(hints, id, r.why));
   }
   for (const k of R.keywords) {
-    const re = new RegExp(k.pattern, 'i');
-    const m = (goal && (goal.match(re) || null)) || null;
-    const hit = m ? ['목표', m[0]] : (s.text.match(re) ? ['README', s.text.match(re)[0]] : null);
-    if (!hit) continue;
-    if (k.profile) profiles.add(k.profile); else if (k.mode) modes.add(k.mode);
-    k.items.forEach((id) => add(id, `${hit[0]}에 “${hit[1]}” 언급`));
-  }
-  // 고른 작업 영역의 대표 항목도 넣되, 위험 배지가 있는 것은 근거가 따로 있을 때만
-  const risky = (it) => it.flags.some((f) => R.riskyFlags.includes(f));
-  for (const it of CAT.ITEMS) {
-    if (it.tier !== 'pick' || reasons[it.id] || risky(it)) continue;
-    const hit = it.profiles.find((p) => profiles.has(p));
-    const mhit = (it.modes || []).find((m) => modes.has(m));
-    if (hit) add(it.id, `작업 영역: ${CAT.PROFILES.find((p) => p.id === hit).name}`);
-    else if (mhit) add(it.id, `모드: ${CAT.MODES.find((m) => m.id === mhit).name}`);
+    const inGoal = mention(goal, k.pattern);
+    if (inGoal) {
+      if (k.profile) profiles.add(k.profile); else if (k.mode) modes.add(k.mode);
+      k.items.forEach((id) => add(id, `목표에 “${inGoal}” 언급`));
+      continue;
+    }
+    // 문서에만 나온 말은 우연히 걸리는 일이 많아 추천하지 않고 참고(more)로만 알림
+    const inDocs = mention(s.text, k.pattern);
+    if (inDocs) k.items.forEach((id) => put(hints, id, `프로젝트 문서에 “${inDocs}” 언급`));
   }
   // 고른 에이전트에서 쓸 수 없는 항목은 추천에서 빼고 따로 알림 (설치 가능 여부)
   const works = (it) => !agents || !agents.length || !it.agents || agents.some((x) => it.agents.includes(x));
@@ -138,11 +143,12 @@ function recommend(dir, goal, agents) {
   unsupported.forEach((x) => delete reasons[x.id]);
   const ids = CAT.ITEMS.filter((it) => reasons[it.id]).map((it) => it.id);
   const chosen = new Set(Object.keys(reasons));
+  const more = CAT.ITEMS.filter((it) => hints[it.id] && !chosen.has(it.id) && works(it)).map((it) => ({ id: it.id, name: it.name, why: hints[it.id] }));
   const overlaps = R.overlaps.filter((o) => o.items.every((id) => chosen.has(id))).map((o) => o.note);
   // needs_reason 인 작업 영역은 사용자에게 이유를 받아 결과 보고에 남겨야 함
   const needsReason = CAT.PROFILES.filter((p) => p.needs_reason && profiles.has(p.id)).map((p) => p.id);
   const profile = [...profiles][0] || null;
-  return { dir: path.resolve(dir), agents: agents || null, unsupported, catalogVersion: CAT.VERSION, standard: `${CAT.STANDARD.standard} v${CAT.STANDARD.version}`, scanned: s.files, profiles: [...profiles], modes: [...modes], profile, needsReason, overlaps, items: ids.map((id) => ({ id, name: CAT.ITEMS.find((x) => x.id === id).name, why: reasons[id] })) };
+  return { dir: path.resolve(dir), agents: agents || null, unsupported, catalogVersion: CAT.VERSION, standard: `${CAT.STANDARD.standard} v${CAT.STANDARD.version}`, scanned: s.files, profiles: [...profiles], modes: [...modes], profile, needsReason, overlaps, items: ids.map((id) => ({ id, name: CAT.ITEMS.find((x) => x.id === id).name, why: reasons[id] })), more };
 }
 
 /* ---------- 출력 ---------- */
@@ -192,6 +198,7 @@ function main() {
     console.log(`${r.dir} (파일 ${r.scanned}개 확인)`);
     console.log(`작업 영역: ${r.profiles.map((p) => CAT.PROFILES.find((x) => x.id === p).name).join(', ') || '판단 근거 없음'}`);
     r.items.forEach((x) => console.log(`  ${x.id.padEnd(20)} ${x.name} — ${x.why.join(', ')}`));
+    if (r.more.length) console.log(`  참고 (추천 아님, 필요하면 직접 추가): ${r.more.map((x) => x.id).join(', ')}`);
     r.unsupported.forEach((x) => console.log(`  (제외) ${x.name} — ${r.agents.map((k) => AGENTS[k].name).join(', ')} 에서 못 씀`));
     console.log(`\n설치: node ${path.relative(process.cwd(), __filename)} install --ids ${r.items.map((x) => x.id).join(',')}${r.agents ? ' --for ' + r.agents.join(',') : ''} --yes`);
     return;
