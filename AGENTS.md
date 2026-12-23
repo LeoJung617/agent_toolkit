@@ -6,19 +6,27 @@ All it needs is Node.js. There are no external packages, so `npm install` is not
 
 Changes are listed in [`CHANGELOG.md`](CHANGELOG.md).
 
-## 1-3-9 Principle (v1, 2026-12-20) (draft)
-For agents that change this repository. If you only use the tool to set up another project, skip this section.
-Why: Whoever uses whichever AI agent for whatever work gets the tools that fit that work right away, so finding, choosing and installing tools never holds back the start of the work.
-W1 Recommendations that fit the work
-- W1.1 Put the path where the agent judges for itself before the path where a person picks · W1.2 Only what fits rather than much; show the reasons and install after confirmation · W1.3 Write for a first-time reader: short, no repetition
-W2 One-step install in any agent
-- W2.1 Do not tailor to one AI; carry each item over in each agent's own way · W2.2 Stand alone on this repository, with no other service or account · W2.3 Where things change often and break easily, guide instead of automating
-W3 A list that stays alive and trustworthy
-- W3.1 Judge by public numbers anyone can check; buzz is only a hint · W3.2 Machines check and propose; a person decides what goes in or out · W3.3 Keep the operating rules in this repository so the repository alone runs the same system
+## 1-3-9 Principle (v1, 2026-12-23) (draft)
+For agents that change this repository. If you only use the tool to set up another project, skip this section. What each line stands on, and its history: [`PRINCIPLE-LOG.md`](PRINCIPLE-LOG.md).
 
-Rule: Silently check plans, decisions, scope changes and deliverables against this 1-3-9. Say nothing when they fit.
-If work goes against a How, trades away a What, serves no What at real cost, or would need a 4th What or 10th How: stop, quote the lines involved, state the conflict in one sentence, and offer: keep the principle (a concrete way to adjust the work) / change the principle (swap one element) / one-time exception.
-The shape stays 1-3-9: swap or merge, never add. Change this block only with the user's yes, using the 139-principle skill. The owner keeps the Korean original and its history outside this repository.
+Why: So anyone, with any AI agent, can start the work with fitting tools at once.
+
+What 1: Recommendations that fit the work
+- How 1.1: The agent judges first; manual picking is the fallback
+- How 1.2: Fewer fitting items; show reasons, confirm before installing
+- How 1.3: Plain and short for a first-time reader
+
+What 2: One-step install in any agent
+- How 2.1: Fit each agent's own way, favor none
+- How 2.2: Stand alone: no other service or account
+- How 2.3: Guide, not automate, where things break often
+
+What 3: A living, trustworthy list
+- How 3.1: Judge by public numbers; buzz only hints
+- How 3.2: Machines check and propose; people decide changes
+- How 3.3: Keep all operating rules inside this repository
+
+Rule: Check work against this. On conflict (breaks a How, drops a What, or costly work serving no What): stop, quote the lines, offer keep (adjust work) / change (swap one) / one-time exception, and recommend one by whether the line's reason still holds (see `PRINCIPLE-LOG.md` Grounds). Edit only on the user's yes (139-principle skill).
 
 ## If you were only given this address (no install needed)
 
@@ -74,6 +82,7 @@ installer/
   test/         node --test installer/test/*.test.js
 .claude-plugin/marketplace.json, installer/.claude-plugin/plugin.json   plugin definitions (version is the toolkit version)
 CHANGELOG.md   changes per version (top entry = plugin.json version)
+PRINCIPLE-LOG.md   grounds (facts and assumptions) and change history of the 1-3-9 above; read it on a conflict or a change
 .github/workflows/release.yml   creates release v<version> automatically when a version lands on main
 .github/workflows/watch.yml     every Sunday 05:30 KST the 「주간 점검」 (weekly check) issue, 07:30 agent report (history and health.json live on the watch-data branch)
 .github/workflows/pages.yml     deploys the web pages to GitHub Pages (when page files change on main, and with health.json after each weekly check)
