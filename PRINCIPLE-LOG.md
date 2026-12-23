@@ -18,3 +18,4 @@
 <!-- One line per change, exception or ground result, newest last. -->
 - v1 2026-12-20 set up (draft). Why: whoever uses whichever AI agent for whatever work gets the tools that fit that work right away.
 - v1 2026-12-23 rewritten in the updated 139-principle format (one line per What and How, grounds kept here), still a draft until the owner confirms. Why: So anyone, with any AI agent, can start the work with fitting tools at once.
+- v1 2026-12-23 confirmed by the owner with no line changed ("why는 좋아", then "이대로 진행"); draft mark removed. Grounds are unchanged: What 1 is still the weakest and its small test has not been run.
