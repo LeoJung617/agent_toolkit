@@ -124,6 +124,7 @@ function validate({ items, profiles, modes = [], meta, rules, std }) {
     if (!Array.isArray(it.steps)) errs.push(`${at}: steps 배열 없음`);
   }
   const ref = (where, id) => ids.has(id) || errs.push(`추천 규칙 ${where}: 없는 항목 ${id}`);
+  if ((rules.signals || []).some((s) => s.more) && !(Number.isInteger(rules.moreMax) && rules.moreMax > 0)) errs.push('추천 규칙 moreMax: 1 이상의 정수가 필요');
   (rules.overlaps || []).forEach((o, i) => o.items.forEach((id) => ref(`overlaps[${i}]`, id)));
   (rules.signals || []).forEach((s, i) => {
     [...s.items, ...(s.more || [])].forEach((id) => ref(`signals[${i}] "${s.why}"`, id));

@@ -38,10 +38,12 @@ modes:
 
 recommend:
   # 우선순위: 1) 아래 signals (프로젝트 파일) 2) keywords (목표 문장). 에이전트가 목적을 보고 더하거나 뺀다.
-  # items = 바로 추천. more = 추천하지 않고 "참고"로만 보여 줌 (역할이 겹치거나, 훅이 있거나, 이 신호만으로는 필요한지 모르는 것).
+  # items = 꼭 필요한 것 (바로 추천). more = 있으면 좋은 것 (이유와 함께 보여 주고 사용자가 원하는 것만 추가).
+  #   more 에는 역할이 겹치거나, 훅이 있거나, 이 신호만으로는 꼭 필요한지 모르는 것을 둔다.
   # 둘 다 도구 목록(catalog/items.json)의 id. 적게 고르는 것이 기준이라, 프로젝트 대부분에 필요하다고 볼 근거가 있을 때만 items에 둔다.
   # if 형식: 적힌 키를 모두 만족, any는 하나만 만족. 키: deps(package.json 의존성 이름 정규식), exts+min(확장자 파일 수),
   #   names(있어야 할 파일·폴더, 폴더는 끝에 /), python(requirements/pyproject 존재), pydeps(requirements.txt 줄 정규식), minFiles(전체 파일 수), docsHeavy(문서가 코드보다 많고 10개 이상).
+  moreMax: 5   # 있으면 좋은 것은 많아도 이만큼만. 위에 적힌 신호부터 채우고, 적으면 억지로 채우지 않는다
   signals:
     - {"why": "소스 코드가 있음", "profiles": ["dev"], "items": [], "more": ["ponytail"], "if": {"any": [{"deps": "."}, {"python": true}, {"exts": [".js", ".ts", ".tsx", ".jsx", ".py", ".go", ".rs", ".java", ".kt", ".swift", ".rb", ".php", ".cs"], "min": 5}]}}
     - {"why": "웹 화면 코드가 있음", "profiles": ["dev"], "items": ["playwright-mcp"], "more": ["unslop", "ui-ux-pro-max"], "if": {"any": [{"names": ["vercel.json"]}, {"deps": "^(react|next|vue|nuxt|svelte|@sveltejs/kit|vite|astro|@angular/core|solid-js)$"}, {"exts": [".html", ".css", ".tsx", ".jsx", ".vue", ".svelte"], "min": 3}]}}
@@ -57,7 +59,7 @@ recommend:
     - {"why": "파일이 많음", "items": [], "more": ["graphify", "claude-mem"], "if": {"minFiles": 300}}
     - {"why": "문서 위주 폴더", "items": [], "more": ["egm", "graphify"], "if": {"docsHeavy": true}}
   # keywords: 목표 문장에 맞으면 profile(또는 mode)과 items를 추천. 맞는 것 모두.
-  #   README 같은 문서에만 나온 말은 추천 근거로 쓰지 않고 items를 "참고"로만 보여 준다 (예: 코드 옵션 cost, 주소 blog 가 잘못 걸림).
+  #   README 같은 문서에만 나온 말은 추천 근거로 쓰지 않는다 (예: 코드 옵션 cost, 주소 blog 가 잘못 걸림).
   #   영어 낱말은 앞이 다른 영어 글자면 맞지 않는 것으로 본다 (예: happy 의 app).
   keywords:
     - {"pattern": "설계|기획|명세|스펙|spec|design doc|prd", "profile": "plan", "items": ["egm"]}

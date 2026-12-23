@@ -83,8 +83,7 @@ function scan(dir, limit = 4000) {
   let deps = {};
   try { const pj = JSON.parse(read('package.json') || '{}'); deps = Object.assign({}, pj.dependencies, pj.devDependencies); } catch (e) {}
   const py = read('requirements.txt') + read('pyproject.toml');
-  const docs = ['README.md', 'readme.md', 'README', 'CLAUDE.md', 'AGENTS.md'].map(read).join('\n');
-  return { files, exts, names, deps, py, text: docs };
+  return { files, exts, names, deps, py };
 }
 
 const count = (s, list) => list.reduce((n, x) => n + (s.exts[x] || 0), 0);
@@ -131,11 +130,7 @@ function recommend(dir, goal, agents) {
     if (inGoal) {
       if (k.profile) profiles.add(k.profile); else if (k.mode) modes.add(k.mode);
       k.items.forEach((id) => add(id, `목표에 “${inGoal}” 언급`));
-      continue;
     }
-    // 문서에만 나온 말은 우연히 걸리는 일이 많아 추천하지 않고 참고(more)로만 알림
-    const inDocs = mention(s.text, k.pattern);
-    if (inDocs) k.items.forEach((id) => put(hints, id, `프로젝트 문서에 “${inDocs}” 언급`));
   }
   // 고른 에이전트에서 쓸 수 없는 항목은 추천에서 빼고 따로 알림 (설치 가능 여부)
   const works = (it) => !agents || !agents.length || !it.agents || agents.some((x) => it.agents.includes(x));
@@ -143,7 +138,10 @@ function recommend(dir, goal, agents) {
   unsupported.forEach((x) => delete reasons[x.id]);
   const ids = CAT.ITEMS.filter((it) => reasons[it.id]).map((it) => it.id);
   const chosen = new Set(Object.keys(reasons));
-  const more = CAT.ITEMS.filter((it) => hints[it.id] && !chosen.has(it.id) && works(it)).map((it) => ({ id: it.id, name: it.name, why: hints[it.id] }));
+  // 있으면 좋은 것: 신호가 적힌 순서대로 moreMax 개까지
+  const byId = new Map(CAT.ITEMS.map((it) => [it.id, it]));
+  const more = Object.keys(hints).map((id) => byId.get(id)).filter((it) => it && !chosen.has(it.id) && works(it)).slice(0, R.moreMax)
+    .map((it) => ({ id: it.id, name: it.name, line: it.line, flags: it.flags, why: hints[it.id] }));
   const overlaps = R.overlaps.filter((o) => o.items.every((id) => chosen.has(id))).map((o) => o.note);
   // needs_reason 인 작업 영역은 사용자에게 이유를 받아 결과 보고에 남겨야 함
   const needsReason = CAT.PROFILES.filter((p) => p.needs_reason && profiles.has(p.id)).map((p) => p.id);
@@ -197,8 +195,10 @@ function main() {
     if (a.json) return console.log(JSON.stringify(r, null, 2));
     console.log(`${r.dir} (파일 ${r.scanned}개 확인)`);
     console.log(`작업 영역: ${r.profiles.map((p) => CAT.PROFILES.find((x) => x.id === p).name).join(', ') || '판단 근거 없음'}`);
+    console.log('\n꼭 필요한 것');
     r.items.forEach((x) => console.log(`  ${x.id.padEnd(20)} ${x.name} — ${x.why.join(', ')}`));
-    if (r.more.length) console.log(`  참고 (추천 아님, 필요하면 직접 추가): ${r.more.map((x) => x.id).join(', ')}`);
+    if (r.more.length) console.log('\n있으면 좋은 것 (원하는 것만 --ids 에 추가)');
+    r.more.forEach((x) => console.log(`  ${x.id.padEnd(20)} ${x.name} — ${x.line} (${x.why.join(', ')})`));
     r.unsupported.forEach((x) => console.log(`  (제외) ${x.name} — ${r.agents.map((k) => AGENTS[k].name).join(', ')} 에서 못 씀`));
     console.log(`\n설치: node ${path.relative(process.cwd(), __filename)} install --ids ${r.items.map((x) => x.id).join(',')}${r.agents ? ' --for ' + r.agents.join(',') : ''} --yes`);
     return;
