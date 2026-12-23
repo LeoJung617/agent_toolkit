@@ -31,8 +31,11 @@ node CLI recommend --dir <project folder> --goal "<one-sentence goal>" --for ME 
 node CLI list --json
 ```
 
-- `recommend` gives a short baseline (`items`), with reasons, from the file layout and the goal sentence. Words found only in README, CLAUDE.md or AGENTS.md do not select items, so always pass `--goal`.
-- `more` lists items that are **not** recommended, only worth a look (overlapping role, installs hooks, or a word that appeared only in the docs). Add one only when you can say why this project needs it.
+- `recommend` gives a short baseline (`items`), with reasons, from the file layout and the goal sentence. Text in README or CLAUDE.md does not select items, so always pass `--goal`.
+- `more` is the baseline for the second group, "nice to have": items that would help but are not essential (at most 5).
+- Sort your picks into two groups.
+  - **Must have**: directly needed for the goal. Keep it small.
+  - **Nice to have**: 3 to 5 items that would clearly help this project but that it can start without. Begin with `more`, drop what does not fit, and add from `list` if something fits better. An item whose role partly overlaps a must-have item is fine here if you say so. If fewer than 3 really fit, show fewer; never pad.
 - Read `what`, `flags` and `profiles` in `list` and **use your own judgment** to add or remove items. The recommender is a simple rule set and does not fully understand the goal.
 - If an item has `agents`, it works only in those agents. `unsupported` in `recommend` lists items dropped because `ME` cannot use them. Tell the user in one line.
 - Recommendation order is **1) project file signals (signals) 2) keywords in the goal sentence (keywords)** (`catalog/rules.yaml` `recommend`). In the `recommend` result, `profiles` are work areas and `modes` are add-on modes (e.g. cost saving).
@@ -41,17 +44,17 @@ node CLI list --json
   - Include the 3 base setup items (`tier: core`) unless there is a specific reason not to.
   - Add items with the badges `hooks`, `paid`, `terms`, `server` or `remote` only when the goal clearly needs them, and say why when you do.
   - Avoid combinations whose roles overlap. They are listed in `overlaps` in the `recommend` result.
-  - Start small. Leave out items not directly related to the goal.
+  - Start small in must have. An item that helps but is not essential goes to nice to have instead of being dropped silently; leave out only what is unrelated to the goal.
 
 ## 3. Confirm
 
-Show a table: item, what it does (one line), why this project needs it, warning badges. Then propose a scope.
+Show two tables, must have and nice to have (in Korean: 「꼭 필요한 것」, 「있으면 좋은 것」), each with: item, what it does (one line), why it is needed or how it would help in this project, warning badges. Say that only the must-have items will be installed unless the user names items to add from the second table. Then propose a scope.
 
 - Base setup → `--scope user` (applies to all projects)
 - Needed only for this project → `--scope project` (written to the project folder's settings and shared with collaborators)
 - Codex cannot split plugins and MCP per project, so they always go to user scope. Gemini CLI extensions and Grok Build plugins are user scope too. Skills and (for Gemini and Grok) MCP servers go to project scope.
 
-If the user said something like "just do it all", go ahead without confirming, but include the table in the final report.
+If the user said something like "just do it all", go ahead without confirming, but install only the must-have items and include both tables in the final report.
 
 ## 4. Install
 

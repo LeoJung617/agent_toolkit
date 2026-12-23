@@ -55,7 +55,7 @@ With `--json`, every command prints exactly one JSON object to stdout. Invalid i
 node installer/cli.js list --json
     → { profiles, modes, items[] }  items: id, name, tier, type, line, what, use, profiles, flags, agents, needs, connector ...
 node installer/cli.js recommend --dir <folder> --goal "<one-sentence goal>" --for <agent> --json
-    → { items[{id,name,why[]}], more[{id,name,why[]}] (not recommended, only worth a look), profiles, needsReason, overlaps, unsupported, catalogVersion }
+    → { items[{id,name,why[]}], more[{id,name,line,flags,why[]}] (nice to have, at most 5; the user picks), profiles, needsReason, overlaps, unsupported, catalogVersion }
 node installer/cli.js install --ids a,b --for <agent> --scope user|project --json
     → plan only, nothing runs: { dryRun: true, items, notAutomatic, next }
 node installer/cli.js install --ids a,b --for <agent> --scope user|project --yes --json

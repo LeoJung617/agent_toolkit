@@ -1,6 +1,6 @@
 /* 자동 생성 파일입니다. 직접 고치지 마세요.
  * 원본: installer/catalog/ → node installer/build.js
- * 데이터 버전: 6614bbaed32c
+ * 데이터 버전: e79e3e822c94
  */
 (function (root) {
   const CATALOG = {
@@ -1521,6 +1521,7 @@
       }
     ],
     "RULES": {
+      "moreMax": 5,
       "signals": [
         {
           "why": "소스 코드가 있음",
@@ -2033,8 +2034,8 @@
       }
     }
   };
-  CATALOG.VERSION = '6614bbaed32c';
-  CATALOG.RELEASE = {"version":"3.7.0","date":"2026-12-24"};
+  CATALOG.VERSION = 'e79e3e822c94';
+  CATALOG.RELEASE = {"version":"3.8.0","date":"2026-12-24"};
   if (typeof module === 'object' && module.exports) module.exports = CATALOG;
   else root.CATALOG = CATALOG;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
