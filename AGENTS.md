@@ -6,7 +6,7 @@ All it needs is Node.js. There are no external packages, so `npm install` is not
 
 Changes are listed in [`CHANGELOG.md`](CHANGELOG.md).
 
-## 1-3-9 Principle (v1, 2026-12-23) (draft)
+## 1-3-9 Principle (v1, 2026-12-23)
 For agents that change this repository. If you only use the tool to set up another project, skip this section. What each line stands on, and its history: [`PRINCIPLE-LOG.md`](PRINCIPLE-LOG.md).
 
 Why: So anyone, with any AI agent, can start the work with fitting tools at once.
