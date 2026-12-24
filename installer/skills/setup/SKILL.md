@@ -1,11 +1,11 @@
 ---
 name: setup
-description: Looks at the current project's goal and code, picks plugins, skills and MCP servers from the catalog, and installs them into the AI agent in use (Claude Code, Codex, Gemini CLI, Grok Build, Antigravity CLI). Use for requests like "set up this project", "install the plugins I need", "agent setup", "one-click setup", "what's in the setup tool?", "install <item name>" (also in Korean, e.g. "이 프로젝트에 맞게 세팅해줘", "필요한 플러그인 깔아줘", "「항목 이름」 설치해줘").
+description: Looks at the current project's goal and code, picks plugins, skills and MCP servers from the catalog, and installs them into the AI agent in use (Claude Code, Codex, Antigravity CLI, Gemini CLI, Grok Build). Use for requests like "set up this project", "install the plugins I need", "agent setup", "one-click setup", "what's in the setup tool?", "install <item name>" (also in Korean, e.g. "이 프로젝트에 맞게 세팅해줘", "필요한 플러그인 깔아줘", "「항목 이름」 설치해줘").
 ---
 
 # Project-specific agent setup
 
-Follow the same steps whether you run in Claude Code, Codex (OpenAI), Gemini CLI (Google), Grok Build (xAI) or Antigravity CLI (Google, the `agy` command). Talk to the user in the user's own language. Catalog descriptions and CLI messages are in Korean; translate them when the user writes in another language.
+Follow the same steps whether you run in Claude Code, Codex (OpenAI), Antigravity CLI (Google, the `agy` command), Gemini CLI (Google) or Grok Build (xAI). Talk to the user in the user's own language. Catalog descriptions and CLI messages are in Korean; translate them when the user writes in another language.
 
 ## 0. Find the tool and identify yourself
 
@@ -13,7 +13,7 @@ Follow the same steps whether you run in Claude Code, Codex (OpenAI), Gemini CLI
   - If `../../cli.js` exists relative to this skill folder, use it (installed as a plugin in Claude Code, Codex, Grok Build or Antigravity CLI).
   - If not (only the skill was installed, as with Gemini CLI), get the tool, or update it if it is already there:
     `git clone --depth 1 https://github.com/LeoJung617/agent_toolkit ~/.agent-toolkit` (if it exists: `git -C ~/.agent-toolkit pull --ff-only`). Then `CLI` is `~/.agent-toolkit/installer/cli.js`.
-- `ME` is the agent running this skill: `claude` for Claude Code, `codex` for Codex, `gemini` for Gemini CLI, `grok` for Grok Build, `antigravity` for Antigravity CLI. If the user also wants other agents set up, add them with commas (e.g. `--for codex,claude`). Always pass `--for ME` to the commands below.
+- `ME` is the agent running this skill: `claude` for Claude Code, `codex` for Codex, `antigravity` for Antigravity CLI, `gemini` for Gemini CLI, `grok` for Grok Build. If the user also wants other agents set up, add them with commas (e.g. `--for codex,claude`). Always pass `--for ME` to the commands below.
 
 ## Skipping steps depending on the request
 
@@ -76,5 +76,5 @@ node CLI install --ids <project ids> --for ME --scope project --yes --json      
 ## 5. Report
 
 - What was installed, what failed and why, what was skipped.
-- What the user must do: login commands, restarting the agent (Claude Code can also use `/reload-plugins`; Codex, Gemini CLI, Grok Build and Antigravity CLI need a new session). Pass on `next` from the result JSON.
+- What the user must do: login commands, restarting the agent (Claude Code can also use `/reload-plugins`; Codex, Antigravity CLI, Gemini CLI and Grok Build need a new session). Pass on `next` from the result JSON.
 - One line per item on how to use it (`use` in `list`).

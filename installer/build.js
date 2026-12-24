@@ -60,7 +60,7 @@ const OPS = new Set(['plugin', 'mcp', 'mcphttp', 'skills', 'clone', 'run']);
 const ITEM_KEYS = new Set(['no', 'id', 'name', 'cat', 'tier', 'type', 'line', 'what', 'use', 'repo', 'profiles', 'modes', 'needs', 'flags', 'agents', 'steps', 'after', 'connector']);
 const STEP_KEYS = new Set(['op', 'agents', 'name', 'src', 'id', 'gext', 'label', 'sh', 'ps', 'interactive', 'why', 'args', 'cmd', 'url', 'repo', 'from', 'match', 'to']);
 // 설치 대상 에이전트. generator.js 의 AGENTS 와 같아야 합니다 (테스트가 확인). 이름·회사는 rules.yaml engines 에서 읽습니다.
-const AGENT_IDS = ['claude', 'codex', 'gemini', 'grok', 'antigravity'];
+const AGENT_IDS = ['claude', 'codex', 'antigravity', 'gemini', 'grok'];
 
 // 데이터가 서로, 그리고 기준(rules.yaml)과 맞는지 검사합니다. 문제 목록을 돌려줍니다.
 function validate({ items, profiles, modes = [], requirements = [], meta, rules, std }) {

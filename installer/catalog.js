@@ -1,6 +1,6 @@
 /* 자동 생성 파일입니다. 직접 고치지 마세요.
  * 원본: installer/catalog/ → node installer/build.js
- * 데이터 버전: 2fa74e7eba31
+ * 데이터 버전: f5dd12944643
  */
 (function (root) {
   const CATALOG = {
@@ -866,8 +866,8 @@
         "agents": [
           "claude",
           "codex",
-          "grok",
-          "antigravity"
+          "antigravity",
+          "grok"
         ],
         "steps": [
           {
@@ -1179,8 +1179,8 @@
         "agents": [
           "claude",
           "codex",
-          "gemini",
-          "antigravity"
+          "antigravity",
+          "gemini"
         ],
         "steps": [
           {
@@ -2224,6 +2224,15 @@
         "installNote": "Claude 플러그인을 Codex 플러그인으로 그대로 설치합니다. 플러그인·MCP는 내 모든 프로젝트에 적용"
       },
       {
+        "id": "antigravity",
+        "label": "Google Antigravity",
+        "product": "Antigravity CLI",
+        "company": "Google",
+        "attach": "agy plugin install https://github.com/LeoJung617/agent_toolkit",
+        "call": "프로젝트 폴더에서 Antigravity CLI(agy)를 새로 열고 “이 프로젝트에 맞게 세팅해줘”",
+        "installNote": "다른 AI용 플러그인도 바꿔서 설치합니다 (훅 일부는 빠질 수 있음). 플러그인·MCP는 내 모든 프로젝트에 적용"
+      },
+      {
         "id": "gemini",
         "label": "Google Gemini",
         "product": "Gemini CLI",
@@ -2240,15 +2249,6 @@
         "attach": "grok plugin marketplace add LeoJung617/agent_toolkit; grok plugin install plugin-picker --trust",
         "call": "프로젝트 폴더에서 Grok Build를 새로 열고 `/plugin-picker:setup` 또는 “이 프로젝트에 맞게 세팅해줘”",
         "installNote": "Claude 플러그인 형식을 그대로 읽습니다. Claude Code 설정도 함께 읽습니다"
-      },
-      {
-        "id": "antigravity",
-        "label": "Google Antigravity",
-        "product": "Antigravity CLI",
-        "company": "Google",
-        "attach": "agy plugin install https://github.com/LeoJung617/agent_toolkit",
-        "call": "프로젝트 폴더에서 Antigravity CLI(agy)를 새로 열고 “이 프로젝트에 맞게 세팅해줘”",
-        "installNote": "다른 AI용 플러그인도 바꿔서 설치합니다 (훅 일부는 빠질 수 있음). 플러그인·MCP는 내 모든 프로젝트에 적용"
       }
     ],
     "HEALTH": {
@@ -2295,8 +2295,8 @@
       }
     }
   };
-  CATALOG.VERSION = '2fa74e7eba31';
-  CATALOG.RELEASE = {"version":"3.11.0","date":"2026-12-24"};
+  CATALOG.VERSION = 'f5dd12944643';
+  CATALOG.RELEASE = {"version":"3.11.1","date":"2026-12-24"};
   if (typeof module === 'object' && module.exports) module.exports = CATALOG;
   else root.CATALOG = CATALOG;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

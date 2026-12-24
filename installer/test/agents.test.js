@@ -10,7 +10,7 @@ const { generate, AGENTS } = require('../generator.js');
 const { load, validate, AGENT_IDS } = require('../build.js');
 
 const all = CAT.ITEMS.map((i) => i.id);
-const EVERY = ['claude', 'codex', 'gemini', 'grok', 'antigravity'];
+const EVERY = ['claude', 'codex', 'antigravity', 'gemini', 'grok'];
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-'));
 const real = (n) => execFileSync('bash', ['-c', `command -v ${n}`]).toString().trim();
 
@@ -148,7 +148,7 @@ test('가짜 명령으로 에이전트 5개 설치를 끝까지 실행', () => {
   assert.doesNotMatch(calls, /agy mcp add blender/);
   assert.match(calls, /npx -y claude-mem install --ide antigravity\n/);
   // 공용: 스킬은 한 번에, 에이전트별 연결 명령
-  assert.match(calls, /npx -y skills add mvanhorn\/last30days-skill -g -a claude-code -a codex -a gemini-cli -a grok -a antigravity-cli -y/);
+  assert.match(calls, /npx -y skills add mvanhorn\/last30days-skill -g -a claude-code -a codex -a antigravity-cli -a gemini-cli -a grok -y/);
   for (const p of ['graphify install\n', 'graphify install --platform codex', 'graphify install --platform gemini', 'graphify install --platform agents']) assert.ok(calls.includes(p), p);
   assert.match(calls, /npx -y claude-mem install --ide codex-cli\n/);
   for (const d of ['.claude/skills/ig-a', '.agents/skills/ig-a', '.grok/skills/ig-a']) assert.ok(fs.existsSync(path.join(home, d)), d);

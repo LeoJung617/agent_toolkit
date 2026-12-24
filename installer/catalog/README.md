@@ -65,7 +65,7 @@ Both web pages read categories and agents from `catalog.js`. Fill in only the pa
 | `modes` | | array of mode ids (e.g. `saver`) |
 | `needs` | yes | prerequisites: `node`, `uv`, `git`, `python`, `docker` |
 | `flags` | yes | badges: `hooks`, `paid`, `login`, `terms`, `remote`, `server`, `manual`. Items with `hooks`·`paid`·`terms`·`server`·`remote` are recommended only with a clear reason |
-| `agents` | | only the agents it works in: `claude`, `codex`, `gemini`, `grok`, `antigravity`. If missing, all |
+| `agents` | | only the agents it works in: `claude`, `codex`, `antigravity`, `gemini`, `grok`. If missing, all |
 | `steps` | yes | install steps (below) |
 | `after` | | sentences shown under "next steps" after installing |
 | `connector` | | remote MCP URL (https) to add as a chat app connector |

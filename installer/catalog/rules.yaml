@@ -17,9 +17,9 @@ flags:            # 고를 때 알아야 할 주의 표시. core·pick 은 기�
 engines:
   - {id: claude, label: "Claude",        product: "Claude Code", company: Anthropic}
   - {id: codex,  label: "OpenAI",        product: "Codex CLI",   company: OpenAI}
+  - {id: antigravity, label: "Google Antigravity", product: "Antigravity CLI", company: Google}
   - {id: gemini, label: "Google Gemini", product: "Gemini CLI",  company: Google}
   - {id: grok,   label: "xAI Grok",      product: "Grok Build",  company: xAI}
-  - {id: antigravity, label: "Google Antigravity", product: "Antigravity CLI", company: Google}
 
 # ------------------------------------------------------------ 작업 영역과 추천 규칙
 # profiles = 작업 영역. 프로젝트 목적을 이 중 하나 이상으로 본다.

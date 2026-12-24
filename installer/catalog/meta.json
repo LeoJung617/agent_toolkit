@@ -78,6 +78,11 @@
       "call": "프로젝트 폴더에서 Codex를 새로 열고 “이 프로젝트에 맞게 세팅해줘”",
       "installNote": "Claude 플러그인을 Codex 플러그인으로 그대로 설치합니다. 플러그인·MCP는 내 모든 프로젝트에 적용"
     },
+    "antigravity": {
+      "attach": "agy plugin install https://github.com/LeoJung617/agent_toolkit",
+      "call": "프로젝트 폴더에서 Antigravity CLI(agy)를 새로 열고 “이 프로젝트에 맞게 세팅해줘”",
+      "installNote": "다른 AI용 플러그인도 바꿔서 설치합니다 (훅 일부는 빠질 수 있음). 플러그인·MCP는 내 모든 프로젝트에 적용"
+    },
     "gemini": {
       "attach": "gemini skills install https://github.com/LeoJung617/agent_toolkit --path installer/skills/setup --consent",
       "call": "프로젝트 폴더에서 Gemini CLI를 새로 열고 “이 프로젝트에 맞게 세팅해줘” (처음 한 번 이 도구를 내려받습니다)",
@@ -87,11 +92,6 @@
       "attach": "grok plugin marketplace add LeoJung617/agent_toolkit; grok plugin install plugin-picker --trust",
       "call": "프로젝트 폴더에서 Grok Build를 새로 열고 `/plugin-picker:setup` 또는 “이 프로젝트에 맞게 세팅해줘”",
       "installNote": "Claude 플러그인 형식을 그대로 읽습니다. Claude Code 설정도 함께 읽습니다"
-    },
-    "antigravity": {
-      "attach": "agy plugin install https://github.com/LeoJung617/agent_toolkit",
-      "call": "프로젝트 폴더에서 Antigravity CLI(agy)를 새로 열고 “이 프로젝트에 맞게 세팅해줘”",
-      "installNote": "다른 AI용 플러그인도 바꿔서 설치합니다 (훅 일부는 빠질 수 있음). 플러그인·MCP는 내 모든 프로젝트에 적용"
     }
   },
   "needs": {
