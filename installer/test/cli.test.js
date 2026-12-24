@@ -74,6 +74,15 @@ test('있으면 좋은 것: moreMax 개까지, 추천과 겹치지 않고 설명
   assert.ok(r.more.every((x) => !ids(r).includes(x.id) && x.line && Array.isArray(x.flags) && x.why.length));
 });
 
+test('빈 폴더라도 목표의 작업 영역에서 있으면 좋은 것을 채움 (주의 배지·리버스 제외)', () => {
+  const r = recommend(fixture({}), '영상 만들기');
+  assert.ok(ids(r).includes('hyperframes') && r.more.some((x) => x.id === 'remotion'));
+  assert.ok(!recommend(fixture({}), '브라우저 게임 만들기').more.some((x) => x.id === 'game-studios'));
+  assert.deepStrictEqual(recommend(fixture({}), '리버스').more, []);
+  const py = recommend(fixture({ 'a.py': '', 'requirements.txt': 'pandas', 'web/a.html': '', 'web/b.html': '', 'web/c.css': '' }), '웹 화면 고치기');
+  assert.ok(!py.more.some((x) => x.id === 'mattpocock-skills'), '파일 신호로 충분하면 영역에서 더 채우지 않음');
+});
+
 test('파이썬 웹 서버는 보안 감사를 추천', () => {
   assert.ok(ids(recommend(fixture({ 'requirements.txt': 'pandas\nfastapi>=0.1\n' }))).includes('security-audit'));
 });

@@ -114,7 +114,7 @@ function mention(text, pattern) {
 
 function recommend(dir, goal, agents) {
   const s = scan(dir);
-  const reasons = {}; const hints = {}; const profiles = new Set(); const modes = new Set();
+  const reasons = {}; const hints = {}; const profiles = new Set(); const modes = new Set(); const fromGoal = new Set();
   const put = (to, id, why) => { (to[id] = to[id] || []).includes(why) || to[id].push(why); };
   const add = (id, why) => put(reasons, id, why);
   CAT.ITEMS.filter((it) => it.tier === 'core').forEach((it) => add(it.id, CAT.STANDARD.tiers.core));
@@ -128,6 +128,7 @@ function recommend(dir, goal, agents) {
   for (const k of R.keywords) {
     const inGoal = mention(goal, k.pattern);
     if (inGoal) {
+      fromGoal.add(k.profile || k.mode);
       if (k.profile) profiles.add(k.profile); else if (k.mode) modes.add(k.mode);
       k.items.forEach((id) => add(id, `목표에 “${inGoal}” 언급`));
     }
@@ -138,8 +139,13 @@ function recommend(dir, goal, agents) {
   unsupported.forEach((x) => delete reasons[x.id]);
   const ids = CAT.ITEMS.filter((it) => reasons[it.id]).map((it) => it.id);
   const chosen = new Set(Object.keys(reasons));
-  // 있으면 좋은 것: 신호가 적힌 순서대로 moreMax 개까지
+  // 있으면 좋은 것: moreMax 개까지. 파일 신호로 3개가 안 되면 목표에 걸린 작업 영역·모드에서 채움 (주의 배지가 없는 것만)
   const byId = new Map(CAT.ITEMS.map((it) => [it.id, it]));
+  const few = Object.keys(hints).filter((id) => !chosen.has(id) && works(byId.get(id))).length < 3;
+  for (const p of few ? [...CAT.PROFILES, ...CAT.MODES] : []) {
+    if (p.needs_reason || !fromGoal.has(p.id)) continue;
+    p.more.filter((id) => !byId.get(id).flags.some((f) => R.riskyFlags.includes(f))).forEach((id) => put(hints, id, `${modes.has(p.id) ? '모드' : '작업 영역'}: ${p.name}`));
+  }
   const more = Object.keys(hints).map((id) => byId.get(id)).filter((it) => it && !chosen.has(it.id) && works(it)).slice(0, R.moreMax)
     .map((it) => ({ id: it.id, name: it.name, line: it.line, flags: it.flags, why: hints[it.id] }));
   const overlaps = R.overlaps.filter((o) => o.items.every((id) => chosen.has(id))).map((o) => o.note);

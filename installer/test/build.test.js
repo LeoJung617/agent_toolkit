@@ -83,7 +83,7 @@ test('게임 작업 영역: Godot 프로젝트 신호, 엔진 스킬 둘은 겹�
   for (const id of ['game-studios', 'sprite-gen', 'pixelcore']) assert.ok(d.items.find((it) => it.id === id).profiles.includes('game'), id);
   // 엔진 스킬은 작업 영역만으로는 넣지 않고, 엔진 신호·키워드가 있을 때만
   for (const id of ['gdas-godot', 'gdas-bevy']) assert.ok(!d.items.find((it) => it.id === id).profiles.includes('game'), id);
-  // 웹·앱 개발을 고른 사람에게 게임 도구가 체크되지 않게
+  // 웹·앱 개발을 고른 사람에게 게임 도구가 나오지 않게
   for (const id of ['gdas-godot', 'gdas-bevy', 'game-studios']) assert.ok(!d.items.find((it) => it.id === id).profiles.includes('dev'), id);
 });
 
@@ -144,4 +144,15 @@ test('건강 점수 기준: 다섯 기준이 다 있고, 채점 숫자가 화면
   const html = require('fs').readFileSync(require('path').join(__dirname, '..', 'guide.html'), 'utf8');
   for (const c of C.HEALTH.checks) assert.ok(!html.includes(c.rule), `기준 글을 guide.html 에 직접 적지 않음 (meta.json health): ${c.id}`);
   assert.match(html, /fetch\('health\.json'\)/);
+});
+
+test('작업 영역·모드의 두 칸: 없는 항목, 양쪽 중복, 주의 배지, 개수를 검사', () => {
+  const d = load();
+  assert.deepStrictEqual(validate(d), []);
+  const withDev = (x) => { const profiles = d.profiles.map((p) => (p.id === 'dev' ? { ...p, ...x } : p)); return validate({ ...d, profiles }).join('\n'); };
+  assert.match(withDev({ items: ['nope'] }), /dev: 없는 항목 nope/);
+  assert.match(withDev({ items: ['egm'], more: ['egm'] }), /양쪽에 있음/);
+  assert.match(withDev({ items: ['claude-mem'] }), /주의 배지\(hooks\)/);
+  assert.match(withDev({ more: ['ponytail', 'unslop', 'egm', 'graphify', 'caveman', 'remotion'] }), /많아도 5개/);
+  assert.match(withDev({ items: undefined }), /목록이 필요/);
 });

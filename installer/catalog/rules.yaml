@@ -22,19 +22,21 @@ engines:
 
 # ------------------------------------------------------------ 작업 영역과 추천 규칙
 # profiles = 작업 영역. 프로젝트 목적을 이 중 하나 이상으로 본다.
+#   items = 그 일을 하면 꼭 필요한 것 (웹 화면에서 자동 체크). more = 있으면 좋은 것 (보여 주기만, 많아도 recommend.moreMax 개).
+#   둘 다 아닌 항목은 「그 밖의 항목」에 둔다. 모드도 같다.
 profiles:
-  - {id: dev,       name: "웹·앱 개발",        hint: "코드를 짜고 고치고 테스트하는 일"}
-  - {id: plan,      name: "기획·설계",          hint: "명세서, 설계 리뷰, 문서 정리"}
-  - {id: research,  name: "리서치",             hint: "웹·SNS 정보 수집과 요약"}
-  - {id: creative,  name: "영상·3D·사운드",      hint: "영상, 이미지, 3D, 효과음 제작"}
-  - {id: marketing, name: "마케팅·SNS",          hint: "검색 최적화, 인스타 운영"}
-  - {id: biz,       name: "창업·커리어",         hint: "사업 검증, 구직, 직군별 에이전트"}
-  - {id: game,      name: "게임 개발",          hint: "게임 엔진, 게임 아트, 스프라이트"}
-  - {id: reverse,   name: "분석·리버스 (고급)",  hint: "남의 앱·바이너리 분석. 약관 주의", flags: [terms], needs_reason: true}
+  - {id: dev,       name: "웹·앱 개발",        hint: "코드를 짜고 고치고 테스트하는 일", items: [playwright-mcp, security-audit], more: [ponytail, unslop, ui-ux-pro-max, mattpocock-skills, egm]}
+  - {id: plan,      name: "기획·설계",          hint: "명세서, 설계 리뷰, 문서 정리", items: [egm], more: [graphify, founder-skill]}
+  - {id: research,  name: "리서치",             hint: "웹·SNS 정보 수집과 요약", items: [last30days, agent-reach], more: [playwright-mcp, graphify]}
+  - {id: creative,  name: "영상·3D·사운드",      hint: "영상, 이미지, 3D, 효과음 제작", items: [hyperframes], more: [remotion, blender-mcp, earshot, lemo-opuscar]}
+  - {id: marketing, name: "마케팅·SNS",          hint: "검색 최적화, 인스타 운영", items: [claude-seo, instagram], more: [last30days, agent-reach, agency-agents]}
+  - {id: biz,       name: "창업·커리어",         hint: "사업 검증, 구직, 직군별 에이전트", items: [founder-skill], more: [career-ops, agency-agents]}
+  - {id: game,      name: "게임 개발",          hint: "게임 엔진, 게임 아트, 스프라이트", items: [], more: [gdas-godot, gdas-bevy, pixelcore, sprite-gen, game-studios]}
+  - {id: reverse,   name: "분석·리버스 (고급)",  hint: "남의 앱·바이너리 분석. 약관 주의", items: [], more: [cli-anything, rea, replica], flags: [terms], needs_reason: true}
 
 # 모드 = 어떤 작업 영역에도 겹쳐 켜는 방식. 작업의 종류가 아니라 제약이라 profiles와 분리했다.
 modes:
-  - {id: saver, name: "비용·토큰 절약", hint: "답변과 코드를 줄여 비용 절감"}
+  - {id: saver, name: "비용·토큰 절약", hint: "답변과 코드를 줄여 비용 절감", items: [caveman], more: [ponytail, headroom]}
 
 recommend:
   # 우선순위: 1) 아래 signals (프로젝트 파일) 2) keywords (목표 문장). 에이전트가 목적을 보고 더하거나 뺀다.
@@ -43,7 +45,7 @@ recommend:
   # 둘 다 도구 목록(catalog/items.json)의 id. 적게 고르는 것이 기준이라, 프로젝트 대부분에 필요하다고 볼 근거가 있을 때만 items에 둔다.
   # if 형식: 적힌 키를 모두 만족, any는 하나만 만족. 키: deps(package.json 의존성 이름 정규식), exts+min(확장자 파일 수),
   #   names(있어야 할 파일·폴더, 폴더는 끝에 /), python(requirements/pyproject 존재), pydeps(requirements.txt 줄 정규식), minFiles(전체 파일 수), docsHeavy(문서가 코드보다 많고 10개 이상).
-  moreMax: 5   # 있으면 좋은 것은 많아도 이만큼만. 위에 적힌 신호부터 채우고, 적으면 억지로 채우지 않는다
+  moreMax: 5   # 있으면 좋은 것은 많아도 이만큼만. 파일 신호의 more 를 쓰고, 3개가 안 되면 목표에 걸린 작업 영역의 more 로 채운다. 적으면 억지로 채우지 않는다
   signals:
     - {"why": "소스 코드가 있음", "profiles": ["dev"], "items": [], "more": ["ponytail"], "if": {"any": [{"deps": "."}, {"python": true}, {"exts": [".js", ".ts", ".tsx", ".jsx", ".py", ".go", ".rs", ".java", ".kt", ".swift", ".rb", ".php", ".cs"], "min": 5}]}}
     - {"why": "웹 화면 코드가 있음", "profiles": ["dev"], "items": ["playwright-mcp"], "more": ["unslop", "ui-ux-pro-max"], "if": {"any": [{"names": ["vercel.json"]}, {"deps": "^(react|next|vue|nuxt|svelte|@sveltejs/kit|vite|astro|@angular/core|solid-js)$"}, {"exts": [".html", ".css", ".tsx", ".jsx", ".vue", ".svelte"], "min": 3}]}}

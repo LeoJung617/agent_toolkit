@@ -131,7 +131,7 @@ function checkGroups({ sources, items, rules, candidates, health }) {
   const kw = ((rules.recommend || {}).keywords || []).filter((k) => k.profile);
   const sizes = profiles.map((p) => {
     const n = items.filter((it) => (it.profiles || []).includes(p.id)).length;
-    return { id: p.id, name: p.name, n, note: n < cfg.minItems ? '얇음' : n > cfg.maxItems ? '너무 많음' : '' };
+    return { id: p.id, name: p.name, n, must: (p.items || []).length, more: (p.more || []).length, note: n < cfg.minItems ? '얇음' : n > cfg.maxItems ? '너무 많음' : '' };
   });
 
   // 정리 후보 항목이 쓰이는 곳
@@ -145,6 +145,10 @@ function checkGroups({ sources, items, rules, candidates, health }) {
       if (!it) continue;
       const where = [
         ...(it.profiles || []).map((p) => `묶음 ${name(p)}`),
+        ...[...profiles, ...(rules.modes || [])].flatMap((p) => [
+          ...((p.items || []).includes(it.id) ? [`${p.name} 꼭 필요한 것`] : []),
+          ...((p.more || []).includes(it.id) ? [`${p.name} 있으면 좋은 것`] : []),
+        ]),
         ...sig.filter((s) => [...(s.items || []), ...(s.more || [])].includes(it.id)).map((s) => `파일 신호 「${s.why}」`),
         ...kwAll.filter((k) => (k.items || []).includes(it.id)).map((k) => `목표 키워드 ${k.profile ? name(k.profile) : k.mode || ''}`),
       ];
@@ -429,7 +433,7 @@ ${hc.length ? `\n**건강 점수** (${hc.length}점, 하나에 1점): ${hc.map((
 
   const gr = r.groups;
   out.push('\n## 추천 묶음 점검');
-  out.push(`| 묶음 | 항목 수 | 표시 |\n| --- | --- | --- |\n${gr.sizes.map((s) => `| ${s.name} (\`${s.id}\`) | ${s.n} | ${s.note} |`).join('\n')}`);
+  out.push(`| 묶음 | 항목 수 | 꼭 필요한 것 | 있으면 좋은 것 | 표시 |\n| --- | --- | --- | --- | --- |\n${gr.sizes.map((s) => `| ${s.name} (\`${s.id}\`) | ${s.n} | ${s.must} | ${s.more} | ${s.note} |`).join('\n')}`);
   if (gr.affected.length) out.push(`\n정리 후보가 걸린 곳:\n${gr.affected.map((a) => `- ${a.name}: ${a.where.join(', ')}`).join('\n')}`);
   out.push(gr.newGroups.length
     ? `\n새 묶음 후보 (어느 묶음에도 안 맞는 후보가 같은 주제로 모임):\n${gr.newGroups.map((x) => `- [ ] \`${x.topic}\` ${x.repos.length}개: ${x.repos.slice(0, 5).join(', ')}`).join('\n')}`
