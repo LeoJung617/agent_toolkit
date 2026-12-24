@@ -73,7 +73,7 @@ AI 코딩 에이전트에 쓸 플러그인·스킬·MCP 목록(40여 개)과, �
 
 - 확인한 것 (2026-12-07): Codex CLI 0.174.0, Gemini CLI 0.72.1 을 실제로 설치해 플러그인 항목 14개 전부와 MCP·스킬을 깔아 봤습니다 (두 번 돌려도 실패 없음). Grok Build 는 설치 파일을 받을 수 없어 공식 문서(xai-org/grok-build) 기준 명령이고 실제 실행은 못 해 봤습니다.
 - 확인한 것 (2026-12-24): Antigravity CLI 1.6.4 를 Linux 에 설치해 지원하는 플러그인 항목 14개와 MCP·스킬을 깔고 목록에 뜨는 것까지 봤습니다. 로그인하지 않아 대화 중에 스킬·훅이 실제로 도는지는 못 봤고, macOS·Windows 에서도 돌려 보지 않았습니다.
-- 한 에이전트에서만 되는 항목은 항목의 `agents` 로 적습니다 (예: Claude Code Setup 은 Claude 전용, ECC 는 Gemini 제외, Agency Agents 는 Grok 제외). 연결 명령이 에이전트마다 다른 단계는 단계의 `agents` 로 나눕니다 (예: Graphify `--platform codex`, Claude-Mem `--ide codex`).
+- 한 에이전트에서만 되는 항목은 항목의 `agents` 로 적습니다 (예: Claude Code Setup 은 Claude 전용, ECC 는 Gemini 제외, Agency Agents 는 Grok 제외). 연결 명령이 에이전트마다 다른 단계는 단계의 `agents` 로 나눕니다 (예: Graphify `--platform codex`, Claude-Mem `--ide codex-cli`).
 - 채팅 앱(Claude Desktop 채팅, claude.ai, ChatGPT, Gemini)은 설치 대상이 아닙니다. 앱 화면이 자주 바뀌어 자동 설정이 쉽게 깨지므로, 앱 설정의 커넥터 화면에 MCP 서버 주소를 넣는 공통 방법을 `installer/guide.html` 「채팅 앱에서 쓰려면」에서 안내합니다. 커넥터로 붙는 항목은 `items.json` 의 `connector` 주소가 있는 것입니다.
 
 ### 설치 스크립트가 하는 일

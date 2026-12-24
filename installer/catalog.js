@@ -1,6 +1,6 @@
 /* 자동 생성 파일입니다. 직접 고치지 마세요.
  * 원본: installer/catalog/ → node installer/build.js
- * 데이터 버전: 15e784d0ad99
+ * 데이터 버전: 2fa74e7eba31
  */
 (function (root) {
   const CATALOG = {
@@ -1089,8 +1089,8 @@
           {
             "op": "run",
             "label": "Claude-Mem 설치 (Codex)",
-            "sh": "npx -y claude-mem install --ide codex",
-            "ps": "npx -y claude-mem install --ide codex",
+            "sh": "npx -y claude-mem install --ide codex-cli",
+            "ps": "npx -y claude-mem install --ide codex-cli",
             "agents": [
               "codex"
             ]
@@ -1098,8 +1098,8 @@
           {
             "op": "run",
             "label": "Claude-Mem 기록 훅 (Gemini CLI)",
-            "sh": "npx -y claude-mem gemini install",
-            "ps": "npx -y claude-mem gemini install",
+            "sh": "npx -y claude-mem gemini install || { npx -y claude-mem install && npx -y claude-mem gemini install; }",
+            "ps": "npx -y claude-mem gemini install; if ($LASTEXITCODE -ne 0) { npx -y claude-mem install; npx -y claude-mem gemini install }",
             "agents": [
               "gemini"
             ]
@@ -1125,7 +1125,9 @@
         ],
         "after": [
           "통계 끄기: npx claude-mem telemetry disable",
-          "npm install -g claude-mem 은 SDK만 설치하니 쓰지 마세요."
+          "npm install -g claude-mem 은 SDK만 설치하니 쓰지 마세요.",
+          "Codex: 처음 열 때 훅을 믿을지 물으면 허용하세요. 지나쳤다면 Codex 안에서 /hooks 로 허용합니다.",
+          "Gemini CLI에만 설치했다면 http://127.0.0.1:37700 을 열어 첫 설정을 마치세요."
         ]
       },
       {
@@ -2293,7 +2295,7 @@
       }
     }
   };
-  CATALOG.VERSION = '15e784d0ad99';
+  CATALOG.VERSION = '2fa74e7eba31';
   CATALOG.RELEASE = {"version":"3.11.0","date":"2026-12-24"};
   if (typeof module === 'object' && module.exports) module.exports = CATALOG;
   else root.CATALOG = CATALOG;

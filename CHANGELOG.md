@@ -9,6 +9,7 @@ Agent Toolkit(plugin-picker)의 버전마다 무엇이 달라졌는지 적습니
 ## 3.11.0 — 2026-12-24
 - 추가: Antigravity CLI(구글, `agy` 명령) 지원. 설치 화면·안내 페이지·`--for antigravity` 에서 고를 수 있고, 플러그인은 `agy plugin install`, MCP는 `agy mcp add`, 스킬은 `npx skills` 로 설치. 플러그인·MCP는 프로젝트별로 나눌 수 없어 내 모든 프로젝트에 적용됨.
 - 추가: Graphify, Claude-Mem, Agency Agents 에 Antigravity 연결 단계. ECC 도 Antigravity 에서 설치됨.
+- 고침: Claude-Mem 이 새 버전(17.20.1)에서 설치 이름과 순서를 바꿔 Codex·Gemini CLI 설치가 실패하던 것. Codex 는 `--ide codex-cli` 로, Gemini CLI 는 본체가 없으면 먼저 설치한 뒤 연결.
 - 확인 범위: Antigravity CLI 1.6.4 (Linux)에서 설치와 목록까지. 로그인한 대화에서 쓰는 것과 macOS·Windows 는 확인하지 못함.
 
 ## 3.10.0 — 2026-12-24
