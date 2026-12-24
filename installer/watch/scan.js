@@ -33,13 +33,13 @@ function parseRepo(url) {
 }
 
 // README 에서 설치 명령으로 보이는 줄. 이 줄들이 바뀌면 설치 단계를 다시 확인해야 합니다.
-const INSTALL = /(\/plugin (marketplace add|install)|npx (-y )?skills add|npx -y |claude mcp add|codex mcp add|gemini (mcp add|extensions install)|grok mcp add|uvx |pipx? install |npm (i|install) |git clone |curl [^|]*\| *(ba|z)?sh|irm [^|]*\| *iex|brew install )/i;
+const INSTALL = /(\/plugin (marketplace add|install)|npx (-y )?skills add|npx -y |claude mcp add|codex mcp add|gemini (mcp add|extensions install)|grok mcp add|agy (mcp add|plugin install)|uvx |pipx? install |npm (i|install) |git clone |curl [^|]*\| *(ba|z)?sh|irm [^|]*\| *iex|brew install )/i;
 function installLines(readme) {
   const lines = String(readme || '').split(/\r?\n/).map((l) => l.trim().replace(/^[$>]\s*/, '')).filter((l) => l.length < 300 && INSTALL.test(l));
   return [...new Set(lines)].sort();
 }
 // 명령으로 시작하는 줄을 앞으로 (설명 문장 속 명령보다 보기 좋게)
-const CMD_START = /^(\/plugin|npx|npm|pnpm|bunx|claude|codex|gemini|grok|curl|irm|git|uvx|uv|pipx?|brew)\b/i;
+const CMD_START = /^(\/plugin|npx|npm|pnpm|bunx|claude|codex|gemini|grok|agy|curl|irm|git|uvx|uv|pipx?|brew)\b/i;
 const commandFirst = (lines) => [...lines.filter((l) => CMD_START.test(l)), ...lines.filter((l) => !CMD_START.test(l))];
 const hashLines = (lines) => (lines.length ? crypto.createHash('sha1').update(lines.join('\n')).digest('hex').slice(0, 12) : null);
 
@@ -379,7 +379,7 @@ const num = (n) => n.toLocaleString('en-US');
 const starTxt = (c) => `★${num(c.stars)}${!c.history && c.age <= 28 ? ` (생긴 지 ${c.age}일)` : c.grow != null ? ` (4주 +${num(c.grow)})` : ''}`;
 function candLine(c, names = {}) {
   const grp = (c.groups || []).map((id) => names[id] || id).join('·');
-  const tags = c.topics.filter((t) => /claude|codex|gemini|grok|mcp|skill|agent/.test(t)).slice(0, 4).join(', ');
+  const tags = c.topics.filter((t) => /claude|codex|gemini|grok|antigravity|mcp|skill|agent/.test(t)).slice(0, 4).join(', ');
   return `- [ ] [${c.full}](${c.url}) ${starTxt(c)} · 커밋 ${c.pushedDays}일 전 · ${c.license}${tags ? ` · ${tags}` : ''} · 묶음: ${grp || '맞는 것 없음'}\n  ${c.desc || '(설명 없음)'}\n  설치 예: \`${c.install[0].replace(/`/g, "'").slice(0, 160)}\``;
 }
 

@@ -1,4 +1,4 @@
-// Claude 밖 에이전트(Codex, Gemini CLI, Grok Build) 설치. 실행: node --test installer/test
+// Claude 밖 에이전트(Codex, Gemini CLI, Grok Build, Antigravity CLI) 설치. 실행: node --test installer/test
 const test = require('node:test');
 const assert = require('node:assert');
 const { execFileSync } = require('node:child_process');
@@ -10,7 +10,7 @@ const { generate, AGENTS } = require('../generator.js');
 const { load, validate, AGENT_IDS } = require('../build.js');
 
 const all = CAT.ITEMS.map((i) => i.id);
-const FOUR = ['claude', 'codex', 'gemini', 'grok'];
+const EVERY = ['claude', 'codex', 'gemini', 'grok', 'antigravity'];
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-'));
 const real = (n) => execFileSync('bash', ['-c', `command -v ${n}`]).toString().trim();
 
@@ -28,8 +28,8 @@ test('모르는 에이전트·잘못된 gext 는 빌드가 막음', () => {
 
 for (const osName of ['mac', 'linux', 'wsl']) {
   for (const scope of ['user', 'project']) {
-    test(`bash 문법 (에이전트 4개): ${osName}/${scope}`, () => {
-      const g = generate({ os: osName, agents: FOUR, scope, ids: all }, CAT);
+    test(`bash 문법 (에이전트 5개): ${osName}/${scope}`, () => {
+      const g = generate({ os: osName, agents: EVERY, scope, ids: all }, CAT);
       const f = path.join(tmp, `s-${osName}-${scope}.sh`);
       fs.writeFileSync(f, g.script);
       execFileSync('bash', ['-n', f]);
@@ -37,9 +37,9 @@ for (const osName of ['mac', 'linux', 'wsl']) {
   }
 }
 
-test('PowerShell (에이전트 4개): 스플래팅 실수 없음, npx MCP 는 cmd /c', () => {
+test('PowerShell (에이전트 5개): 스플래팅 실수 없음, npx MCP 는 cmd /c', () => {
   for (const scope of ['user', 'project']) {
-    const g = generate({ os: 'windows', agents: FOUR, scope, ids: all }, CAT);
+    const g = generate({ os: 'windows', agents: EVERY, scope, ids: all }, CAT);
     assert.ok(g.script.includes("CodexMcp 'playwright' @('--','cmd','/c','npx'"));
     assert.ok(g.script.includes("GeminiMcp 'playwright' @('cmd','/c','npx'"));
     const bad = g.script.split(/\r\n/).filter((l) => !l.trim().startsWith('#')).map((l) => l.replace(/'[^']*'|"[^"]*"/g, '')).filter((l) => /(^|\s)@[A-Za-z]/.test(l) && !/@rest/.test(l));
@@ -73,8 +73,23 @@ test('Gemini: 확장이 있는 플러그인은 extensions install, 없으면 스
   assert.ok(g.notes.some((n) => n.includes('/mcp auth supabase')));
 });
 
+test('Antigravity: 플러그인 항목은 저장소 맨 위 주소로 설치, MCP 는 사용자 범위라고 알림', () => {
+  for (const it of CAT.ITEMS) if (it.steps.some((s) => s.op === 'plugin') && (!it.agents || it.agents.includes('antigravity'))) assert.match(it.repo, /^https:\/\/github\.com\/[^/]+\/[^/]+$/, it.id);
+  const ids = ['unslop', 'playwright-mcp', 'supabase-mcp', 'claude-code-setup'];
+  const g = generate({ os: 'linux', agents: ['antigravity'], scope: 'project', ids }, CAT);
+  assert.match(g.script, /agy_plugin 'https:\/\/github.com\/heydamir\/unslop'/);
+  assert.ok(g.notes.some((n) => n.startsWith('Antigravity CLI의 설치 명령은 프로젝트별로')));
+  assert.ok(g.notes.some((n) => n.includes('/mcp 를 열고 supabase')));
+  assert.deepStrictEqual(g.skipped.map((s) => s.id), ['claude-code-setup']);
+  const w = generate({ os: 'windows', agents: ['antigravity'], scope: 'user', ids }, CAT).script;
+  assert.ok(w.includes("AgyPlugin 'https://github.com/heydamir/unslop'"));
+  assert.ok(w.includes("AgyMcp 'playwright' @('playwright','--','cmd','/c','npx','@playwright/mcp@latest')"));
+  assert.ok(w.includes("AgyMcp 'supabase' @('supabase','https://mcp.supabase.com/mcp')"));
+  assert.ok(w.includes("'(?m)^' + [regex]::Escape($name) + '\\s'"));
+});
+
 test('프로젝트 범위: 에이전트마다 되는 것과 안 되는 것을 알림', () => {
-  const g = generate({ os: 'linux', agents: FOUR, scope: 'project', ids: ['ponytail', 'playwright-mcp', 'superpowers', 'instagram'] }, CAT);
+  const g = generate({ os: 'linux', agents: EVERY, scope: 'project', ids: ['ponytail', 'playwright-mcp', 'superpowers', 'instagram'] }, CAT);
   assert.match(g.script, /gemini mcp add -s "\$SCOPE"/);
   assert.match(g.script, /grok mcp add --scope project/);
   assert.match(g.script, /"\$PWD\/\.grok\/skills"/);
@@ -91,18 +106,19 @@ function stubs(dir, log, present) {
   if (has('codex')) stub('codex', 'case "$*" in "--version") echo "codex-cli 0.174.0";; "mcp get"*) exit 1;; esac');
   if (has('gemini')) stub('gemini', 'case "$*" in "--version") echo "0.72.1";; "mcp list"*) echo "Configured MCP servers:";; "extensions install https://github.com/obra/superpowers"*) echo "Extension \\"superpowers\\" is already installed. Please uninstall it first."; exit 1;; esac');
   if (has('grok')) stub('grok', 'case "$*" in "--version") echo "grok 0.2.120";; "mcp list"*) echo "no servers";; esac');
+  if (has('antigravity')) stub('agy', 'case "$*" in "--version") echo "1.6.4";; "mcp list") printf "NAME TYPE STATUS COMMAND/URL\\nblender  stdio  enabled  uvx mine\\n";; esac');
   stub('npx'); stub('uv'); stub('git', 'd="${@: -1}"; mkdir -p "$d/skills/ig-a" "$d/skills/other" "$d/scripts"; printf "#!/bin/bash\\nexit 0\\n" > "$d/scripts/install.sh"; chmod +x "$d/scripts/install.sh"');
   stub('agent-reach'); stub('graphify'); stub('npm'); stub('higgsfield'); stub('python3', 'if [ "$1 $2" = "-m venv" ]; then mkdir -p "$3/bin"; printf "#!/bin/bash\\nexit 0\\n" > "$3/bin/pip"; chmod +x "$3/bin/pip"; fi'); stub('docker'); stub('curl');
   for (const n of ['bash', 'node', 'mkdir', 'cp', 'mktemp', 'grep', 'head', 'tail', 'sort', 'dirname', 'basename', 'cat', 'sh', 'chmod', 'printf', 'tr', 'paste']) fs.symlinkSync(real(n), path.join(dir, n));
 }
 
-test('가짜 명령으로 에이전트 4개 설치를 끝까지 실행', () => {
+test('가짜 명령으로 에이전트 5개 설치를 끝까지 실행', () => {
   const bin = path.join(tmp, 'bin');
   const home = path.join(tmp, 'home');
   const log = path.join(tmp, 'calls.log');
   fs.mkdirSync(home, { recursive: true });
-  stubs(bin, log, FOUR);
-  const g = generate({ os: 'linux', agents: FOUR, scope: 'user', ids: all }, CAT);
+  stubs(bin, log, EVERY);
+  const g = generate({ os: 'linux', agents: EVERY, scope: 'user', ids: all }, CAT);
   const f = path.join(tmp, 'run.sh');
   fs.writeFileSync(f, g.script);
   const out = execFileSync(path.join(bin, 'bash'), [f], { env: { PATH: bin, HOME: home }, input: '' }).toString();
@@ -125,10 +141,16 @@ test('가짜 명령으로 에이전트 4개 설치를 끝까지 실행', () => {
   assert.match(calls, /grok plugin marketplace add DietrichGebert\/ponytail\ngrok plugin install ponytail --trust\ngrok plugin enable ponytail/);
   assert.match(calls, /grok mcp add playwright -- npx @playwright\/mcp@latest/);
   assert.match(calls, /grok mcp add supabase --transport http https:\/\/mcp.supabase.com\/mcp/);
+  // Antigravity: 항목 저장소 주소로 플러그인, 이미 있는 MCP 는 덮어쓰지 않음
+  assert.match(calls, /agy plugin install https:\/\/github.com\/DietrichGebert\/ponytail\n/);
+  assert.match(calls, /agy mcp add playwright -- npx @playwright\/mcp@latest/);
+  assert.match(calls, /agy mcp add supabase https:\/\/mcp.supabase.com\/mcp/);
+  assert.doesNotMatch(calls, /agy mcp add blender/);
+  assert.match(calls, /npx -y claude-mem install --ide antigravity\n/);
   // 공용: 스킬은 한 번에, 에이전트별 연결 명령
-  assert.match(calls, /npx -y skills add mvanhorn\/last30days-skill -g -a claude-code -a codex -a gemini-cli -a grok -y/);
+  assert.match(calls, /npx -y skills add mvanhorn\/last30days-skill -g -a claude-code -a codex -a gemini-cli -a grok -a antigravity-cli -y/);
   for (const p of ['graphify install\n', 'graphify install --platform codex', 'graphify install --platform gemini', 'graphify install --platform agents']) assert.ok(calls.includes(p), p);
-  assert.match(calls, /npx -y claude-mem install --ide codex/);
+  assert.match(calls, /npx -y claude-mem install --ide codex-cli\n/);
   for (const d of ['.claude/skills/ig-a', '.agents/skills/ig-a', '.grok/skills/ig-a']) assert.ok(fs.existsSync(path.join(home, d)), d);
   assert.strictEqual((calls.match(/agent-reach setup/g) || []).length, 1, '공용 단계는 한 번만');
   assert.doesNotMatch(out, /실패/);

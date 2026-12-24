@@ -1,6 +1,6 @@
 /* 자동 생성 파일입니다. 직접 고치지 마세요.
  * 원본: installer/catalog/ → node installer/build.js
- * 데이터 버전: 9711bd3e98fe
+ * 데이터 버전: 2fa74e7eba31
  */
 (function (root) {
   const CATALOG = {
@@ -742,6 +742,15 @@
             "agents": [
               "grok"
             ]
+          },
+          {
+            "op": "run",
+            "label": "Graphify를 Antigravity CLI에 연결",
+            "sh": "graphify install --platform antigravity",
+            "ps": "graphify install --platform antigravity-windows",
+            "agents": [
+              "antigravity"
+            ]
           }
         ],
         "after": [
@@ -857,7 +866,8 @@
         "agents": [
           "claude",
           "codex",
-          "grok"
+          "grok",
+          "antigravity"
         ],
         "steps": [
           {
@@ -1079,8 +1089,8 @@
           {
             "op": "run",
             "label": "Claude-Mem 설치 (Codex)",
-            "sh": "npx -y claude-mem install --ide codex",
-            "ps": "npx -y claude-mem install --ide codex",
+            "sh": "npx -y claude-mem install --ide codex-cli",
+            "ps": "npx -y claude-mem install --ide codex-cli",
             "agents": [
               "codex"
             ]
@@ -1088,8 +1098,8 @@
           {
             "op": "run",
             "label": "Claude-Mem 기록 훅 (Gemini CLI)",
-            "sh": "npx -y claude-mem gemini install",
-            "ps": "npx -y claude-mem gemini install",
+            "sh": "npx -y claude-mem gemini install || { npx -y claude-mem install && npx -y claude-mem gemini install; }",
+            "ps": "npx -y claude-mem gemini install; if ($LASTEXITCODE -ne 0) { npx -y claude-mem install; npx -y claude-mem gemini install }",
             "agents": [
               "gemini"
             ]
@@ -1102,11 +1112,22 @@
             "agents": [
               "grok"
             ]
+          },
+          {
+            "op": "run",
+            "label": "Claude-Mem 설치 (Antigravity)",
+            "sh": "npx -y claude-mem install --ide antigravity",
+            "ps": "npx -y claude-mem install --ide antigravity",
+            "agents": [
+              "antigravity"
+            ]
           }
         ],
         "after": [
           "통계 끄기: npx claude-mem telemetry disable",
-          "npm install -g claude-mem 은 SDK만 설치하니 쓰지 마세요."
+          "npm install -g claude-mem 은 SDK만 설치하니 쓰지 마세요.",
+          "Codex: 처음 열 때 훅을 믿을지 물으면 허용하세요. 지나쳤다면 Codex 안에서 /hooks 로 허용합니다.",
+          "Gemini CLI에만 설치했다면 http://127.0.0.1:37700 을 열어 첫 설정을 마치세요."
         ]
       },
       {
@@ -1158,7 +1179,8 @@
         "agents": [
           "claude",
           "codex",
-          "gemini"
+          "gemini",
+          "antigravity"
         ],
         "steps": [
           {
@@ -1189,6 +1211,16 @@
             "why": "설치 스크립트가 bash 전용입니다. Windows에서는 Agency Agents 앱(Windows·macOS·Linux)으로 클릭 설치하거나 WSL에서 설치하세요.",
             "agents": [
               "gemini"
+            ]
+          },
+          {
+            "op": "run",
+            "label": "Agency Agents 설치 (Antigravity CLI)",
+            "sh": "tmp=\"$(mktemp -d)\" && git clone --depth 1 https://github.com/msitarzewski/agency-agents \"$tmp/agency-agents\" && (cd \"$tmp/agency-agents\" && ./scripts/install.sh --tool antigravity)",
+            "ps": null,
+            "why": "설치 스크립트가 bash 전용입니다. Windows에서는 Agency Agents 앱(Windows·macOS·Linux)으로 클릭 설치하거나 WSL에서 설치하세요.",
+            "agents": [
+              "antigravity"
             ]
           }
         ],
@@ -2208,6 +2240,15 @@
         "attach": "grok plugin marketplace add LeoJung617/agent_toolkit; grok plugin install plugin-picker --trust",
         "call": "프로젝트 폴더에서 Grok Build를 새로 열고 `/plugin-picker:setup` 또는 “이 프로젝트에 맞게 세팅해줘”",
         "installNote": "Claude 플러그인 형식을 그대로 읽습니다. Claude Code 설정도 함께 읽습니다"
+      },
+      {
+        "id": "antigravity",
+        "label": "Google Antigravity",
+        "product": "Antigravity CLI",
+        "company": "Google",
+        "attach": "agy plugin install https://github.com/LeoJung617/agent_toolkit",
+        "call": "프로젝트 폴더에서 Antigravity CLI(agy)를 새로 열고 “이 프로젝트에 맞게 세팅해줘”",
+        "installNote": "다른 AI용 플러그인도 바꿔서 설치합니다 (훅 일부는 빠질 수 있음). 플러그인·MCP는 내 모든 프로젝트에 적용"
       }
     ],
     "HEALTH": {
@@ -2254,8 +2295,8 @@
       }
     }
   };
-  CATALOG.VERSION = '9711bd3e98fe';
-  CATALOG.RELEASE = {"version":"3.10.0","date":"2026-12-24"};
+  CATALOG.VERSION = '2fa74e7eba31';
+  CATALOG.RELEASE = {"version":"3.11.0","date":"2026-12-24"};
   if (typeof module === 'object' && module.exports) module.exports = CATALOG;
   else root.CATALOG = CATALOG;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

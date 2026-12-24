@@ -99,7 +99,7 @@ test('구버전 Claude Code 는 마켓플레이스 추가 후 이름@마켓으�
   assert.match(calls, /claude plugin install ponytail@ponytail --scope project/);
 });
 
-test('채팅 앱(Claude Desktop 채팅) 설정은 만들지 않음: CLI 4종만 대상', () => {
+test('채팅 앱(Claude Desktop 채팅) 설정은 만들지 않음: 터미널 AI만 대상', () => {
   for (const osName of ['windows', 'mac', 'wsl']) {
     const g = generate({ os: osName, agents: ['claude'], desktop: true, scope: 'user', ids: all }, CAT);
     assert.ok(!g.script.includes('claude_desktop_config'), osName);
