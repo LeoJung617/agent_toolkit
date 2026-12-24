@@ -8,7 +8,7 @@
     {
       "name": "plugin-picker",
       "source": "./installer",
-      "description": "Analyzes a project and installs the matching plugins, skills and MCP servers from the list into Claude Code, Codex, Gemini CLI, Grok Build and Antigravity CLI (one-click setup)"
+      "description": "Analyzes a project and installs the matching plugins, skills and MCP servers from the list into Claude Code, Codex, Antigravity CLI, Gemini CLI and Grok Build (one-click setup)"
     }
   ]
 }

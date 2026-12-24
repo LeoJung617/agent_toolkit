@@ -523,8 +523,8 @@
     "agents": [
       "claude",
       "codex",
-      "grok",
-      "antigravity"
+      "antigravity",
+      "grok"
     ],
     "steps": [
       {
@@ -831,8 +831,8 @@
     "agents": [
       "claude",
       "codex",
-      "gemini",
-      "antigravity"
+      "antigravity",
+      "gemini"
     ],
     "steps": [
       {

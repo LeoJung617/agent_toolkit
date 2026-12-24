@@ -1,8 +1,8 @@
 /*
- * 선택한 항목으로 설치 스크립트를 만듭니다. Claude 뿐 아니라 Codex(OpenAI), Gemini CLI(Google), Grok Build(xAI), Antigravity CLI(Google) 에도 설치합니다.
+ * 선택한 항목으로 설치 스크립트를 만듭니다. Claude 뿐 아니라 Codex(OpenAI), Antigravity CLI(Google), Gemini CLI(Google), Grok Build(xAI) 에도 설치합니다.
  *   generate({ os, agents, scope, ids }, CATALOG)
  *     os      'windows' | 'mac' | 'linux' | 'wsl'
- *     agents  설치할 에이전트 목록: 'claude' | 'codex' | 'gemini' | 'grok' | 'antigravity' (예전 code: true 는 ['claude'] 와 같음)
+ *     agents  설치할 에이전트 목록: 'claude' | 'codex' | 'antigravity' | 'gemini' | 'grok' (예전 code: true 는 ['claude'] 와 같음)
  *     Claude Desktop·claude.ai 같은 채팅 앱은 설치 대상이 아닙니다 (앱 화면이 자주 바뀜).
  *     앱에서는 커넥터를 직접 연결하도록 안내 페이지(guide.html)에서 공통 방법을 보여 줍니다.
  *     scope   'user'(내 모든 프로젝트) | 'project'(지금 폴더만)
@@ -15,8 +15,8 @@
  *            Grok: grok plugin marketplace add + grok plugin install --trust · Gemini: 단계의 gext(확장 저장소)가 있으면
  *            gemini extensions install, 없으면 항목 저장소의 스킬만 npx skills add 로 (훅·명령은 빠짐)
  *            Antigravity: agy plugin install <항목 저장소 주소> (Claude·Gemini 형식 플러그인도 agy 가 바꿔서 설치)
- *   mcp      claude / codex / gemini / grok / agy 각자의 mcp add
- *   skills   npx skills add … -a claude-code -a codex -a gemini-cli -a grok -a antigravity-cli (한 번에)
+ *   mcp      claude / codex / agy / gemini / grok 각자의 mcp add
+ *   skills   npx skills add … -a claude-code -a codex -a antigravity-cli -a gemini-cli -a grok (한 번에)
  *   clone    에이전트별 스킬 폴더로 복사
  *   run      agents 가 없으면 한 번만 실행, 있으면 그 에이전트를 골랐을 때만 실행
  *   항목의 agents 가 있으면 그 에이전트만 지원합니다 (없으면 전부).
@@ -32,15 +32,15 @@
     codex: { cli: 'codex', skills: 'codex', skillDir: '.agents/skills', node: true,
       install: { sh: 'npm i -g @openai/codex', ps: "npm i -g '@openai/codex'" },
       reload: '{name}를 새로 시작하세요. 플러그인은 /plugins, MCP는 /mcp 에서 확인합니다.' },
+    antigravity: { cli: 'agy', skills: 'antigravity-cli', skillDir: '.agents/skills', node: false,
+      install: { sh: 'curl -fsSL https://antigravity.google/cli/install.sh | bash', ps: 'irm https://antigravity.google/cli/install.ps1 | iex' },
+      reload: '{name}(agy)를 새로 시작하세요. agy plugin list, agy mcp list 로 확인합니다.' },
     gemini: { cli: 'gemini', skills: 'gemini-cli', skillDir: '.agents/skills', node: true,
       install: { sh: 'npm i -g @google/gemini-cli', ps: "npm i -g '@google/gemini-cli'" },
       reload: '{name}를 새로 시작하세요. /extensions list, /skills list, /mcp 로 확인합니다.' },
     grok: { cli: 'grok', skills: 'grok', skillDir: '.grok/skills', node: false,
       install: { sh: 'curl -fsSL https://x.ai/cli/install.sh | bash', ps: 'irm https://x.ai/cli/install.ps1 | iex' },
       reload: '{name}를 새로 시작하세요. grok inspect 로 불러온 플러그인·스킬·MCP를 확인합니다.' },
-    antigravity: { cli: 'agy', skills: 'antigravity-cli', skillDir: '.agents/skills', node: false,
-      install: { sh: 'curl -fsSL https://antigravity.google/cli/install.sh | bash', ps: 'irm https://antigravity.google/cli/install.ps1 | iex' },
-      reload: '{name}(agy)를 새로 시작하세요. agy plugin list, agy mcp list 로 확인합니다.' },
   };
   // 이름(name)과 회사(vendor)는 rules.yaml engines 가 정합니다 (catalog.js ENGINES). 여기는 설치 방법만 둡니다.
   const CAT = root.CATALOG || (typeof require === 'function' ? require('./catalog.js') : null);

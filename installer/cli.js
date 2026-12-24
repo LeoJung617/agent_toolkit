@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /*
  * Agent Toolkit · AI 에이전트 원클릭 세팅 · 명령줄 도구 (사람과 에이전트 공용, 의존성 없음)
- * Claude Code, Codex(OpenAI), Gemini CLI(Google), Grok Build(xAI), Antigravity CLI(Google) 에 설치합니다.
+ * Claude Code, Codex(OpenAI), Antigravity CLI(Google), Gemini CLI(Google), Grok Build(xAI) 에 설치합니다.
  *
  *   node cli.js list [--json]
  *       카탈로그 항목과 작업 영역 목록
  *   node cli.js recommend [--dir 폴더] [--goal "하려는 일"] [--for ...] [--json]
  *       폴더를 훑어보고 작업 영역과 설치 항목을 근거와 함께 추천
- *   node cli.js script --ids a,b [--for auto|claude,codex,gemini,grok,antigravity] [--os auto|windows|mac|linux|wsl] [--scope user|project] [--agent]
+ *   node cli.js script --ids a,b [--for auto|claude,codex,antigravity,gemini,grok] [--os auto|windows|mac|linux|wsl] [--scope user|project] [--agent]
  *       설치 스크립트를 출력 (실행하지 않음)
  *   node cli.js install --ids a,b [--for ...] [--os ...] [--scope ...] [--yes] [--json]
  *       설치 스크립트를 만들어 바로 실행. 에이전트 모드(묻는 단계 제외)로 실행됩니다.
@@ -16,7 +16,7 @@
  *       설치 로그는 stderr 로 갑니다.
  *
  *   --ids 대신 --recommended 를 주면 recommend 결과를 그대로 씁니다.
- *   --for 는 설치할 에이전트입니다. auto(기본)는 이 컴퓨터에 있는 claude·codex·gemini·grok·agy 명령을 찾고, 없으면 claude.
+ *   --for 는 설치할 에이전트입니다. auto(기본)는 이 컴퓨터에 있는 claude·codex·agy·gemini·grok 명령을 찾고, 없으면 claude.
  *   Claude Desktop·claude.ai 같은 채팅 앱은 설치 대상이 아닙니다. 앱에서는 커넥터를 직접 연결하세요 (guide.html).
  */
 'use strict';
