@@ -1,8 +1,8 @@
 # Agent Toolkit
 
-> **In English.** A one-click setup tool for AI coding agents. It keeps a curated list (the catalog) of about 40 plugins, skills and MCP servers, recommends the ones that fit your project from its files and your goal, and installs them into **Claude Code, Codex CLI, Gemini CLI and Grok Build**, each in the way that agent expects. It installs only to these four terminal agents; for chat apps (claude.ai, ChatGPT, Gemini) the guide page only explains how to connect a connector. The list is re-checked every week (new candidates, item health, install changes) and changed only by a human decision. It needs nothing but Node.js: no packages, services or accounts. Agent-facing instructions ([AGENTS.md](AGENTS.md), the setup skill) are in English and agents reply in your language; this README, the [web page](https://leojung617.github.io/agent_toolkit/) and the item descriptions are in Korean.
+> **In English.** A one-click setup tool for AI coding agents. It keeps a curated list (the catalog) of about 40 plugins, skills and MCP servers, recommends the ones that fit your project from its files and your goal, and installs them into **Claude Code, Codex CLI, Gemini CLI, Grok Build and Antigravity CLI**, each in the way that agent expects. It installs only to these five terminal agents; for chat apps (claude.ai, ChatGPT, Gemini) the guide page only explains how to connect a connector. The list is re-checked every week (new candidates, item health, install changes) and changed only by a human decision. It needs nothing but Node.js: no packages, services or accounts. Agent-facing instructions ([AGENTS.md](AGENTS.md), the setup skill) are in English and agents reply in your language; this README, the [web page](https://leojung617.github.io/agent_toolkit/) and the item descriptions are in Korean.
 >
-> Start: give any agent this repository's address and ask it to "read AGENTS.md and set up this project" (no install needed) · or attach the setup tool: Claude Code `claude plugin install plugin-picker --marketplace LeoJung617/agent_toolkit`, then `/plugin-picker:setup` (Codex, Gemini CLI and Grok Build commands are in the table below) · or pick items by hand on the [web page](https://leojung617.github.io/agent_toolkit/) and paste the generated command into a terminal · or script it: `node installer/cli.js recommend --dir . --goal "<goal>" --for codex`. The agent shows you the plan in a table before anything is installed. Changes per version: [CHANGELOG.md](CHANGELOG.md).
+> Start: give any agent this repository's address and ask it to "read AGENTS.md and set up this project" (no install needed) · or attach the setup tool: Claude Code `claude plugin install plugin-picker --marketplace LeoJung617/agent_toolkit`, then `/plugin-picker:setup` (Codex, Gemini CLI, Grok Build and Antigravity CLI commands are in the table below) · or pick items by hand on the [web page](https://leojung617.github.io/agent_toolkit/) and paste the generated command into a terminal · or script it: `node installer/cli.js recommend --dir . --goal "<goal>" --for codex`. The agent shows you the plan in a table before anything is installed. Changes per version: [CHANGELOG.md](CHANGELOG.md).
 
 > 2026-12-18 agent_settings에서 이름을 바꿨습니다(담긴 것이 설정이 아니라 도구 목록과 설치기라서). 옛 주소는 GitHub가 새 주소로 넘겨 줍니다. 옛 마켓플레이스 이름(agent-settings)으로 붙인 에이전트는 아래 표의 명령으로 다시 붙입니다.
 
@@ -12,7 +12,7 @@
 고를 AI와 항목을 체크하면 설치 명령이 만들어집니다. 바뀐 내역은 [CHANGELOG.md](CHANGELOG.md) 에 있습니다. 화면의 「어떤 항목이 있는지 먼저 둘러보기」가 전체 항목 안내입니다.
 
 AI 코딩 에이전트에 쓸 플러그인·스킬·MCP 목록(40여 개)과, 그중 프로젝트에 맞는 것을 골라 **한 번에 설치하는** 도구(`plugin-picker`)입니다.
-**Claude Code, Codex(OpenAI), Gemini CLI(Google), Grok Build(xAI)** 4종에 고른 에이전트마다 맞는 방식으로 설치합니다. 처음 목록은 「클로드 코드 플러그인 34개」 설치 가이드(2026-11-28)에서 가져왔습니다.
+**Claude Code, Codex(OpenAI), Gemini CLI(Google), Grok Build(xAI), Antigravity CLI(Google)** 5종에 고른 에이전트마다 맞는 방식으로 설치합니다. 처음 목록은 「클로드 코드 플러그인 34개」 설치 가이드(2026-11-28)에서 가져왔습니다.
 
 ### 시작하는 5가지 방법
 
@@ -30,8 +30,9 @@ AI 코딩 에이전트에 쓸 플러그인·스킬·MCP 목록(40여 개)과, �
 | Codex | `codex plugin marketplace add LeoJung617/agent_toolkit` 후 `codex plugin add plugin-picker@agent-toolkit` | “이 프로젝트에 맞게 세팅해줘” |
 | Gemini CLI | `gemini skills install https://github.com/LeoJung617/agent_toolkit --path installer/skills/setup --consent` | “이 프로젝트에 맞게 세팅해줘” (처음에 `~/.agent-toolkit` 로 도구를 받음) |
 | Grok Build | `grok plugin marketplace add LeoJung617/agent_toolkit` 후 `grok plugin install plugin-picker --trust` | `/plugin-picker:setup` |
+| Antigravity CLI | `agy plugin install https://github.com/LeoJung617/agent_toolkit` | “이 프로젝트에 맞게 세팅해줘” |
 
-`--for` 는 설치할 에이전트입니다 (`claude,codex,gemini,grok` 중 쉼표로, 기본 `auto` 는 이 컴퓨터에 있는 것).
+`--for` 는 설치할 에이전트입니다 (`claude,codex,gemini,grok,antigravity` 중 쉼표로, 기본 `auto` 는 이 컴퓨터에 있는 것).
 
 ### 에이전트 모드가 하는 일 (`installer/skills/setup/SKILL.md`)
 
@@ -45,7 +46,7 @@ AI 코딩 에이전트에 쓸 플러그인·스킬·MCP 목록(40여 개)과, �
 화면 맨 위에 두 길이 있습니다. **방법 A**는 문장 하나를 복사해 프로젝트 폴더의 AI에게 보내는 것(위 표의 「에이전트에게 주소만 주기」), **방법 B**는 직접 고르는 것입니다. 방법 B 순서:
 
 1. 환경(Windows / macOS / Linux / WSL)을 고릅니다.
-2. 설치할 AI(Claude Code / Codex / Gemini CLI / Grok Build, 여러 개 가능)를 고릅니다.
+2. 설치할 AI(Claude Code / Codex / Gemini CLI / Grok Build / Antigravity CLI, 여러 개 가능)를 고릅니다.
 3. 주로 하는 일(웹·앱 개발, 영상, 마케팅 등)을 고르면 「꼭 필요한 것」이 체크되고, 「있으면 좋은 것」은 체크 없이 따로 나옵니다.
 4. 항목 목록에서 「무엇을 해 주나요」를 펼쳐 보고 직접 더하거나 뺍니다.
 5. 적용 범위(내 모든 프로젝트 / 지금 폴더)를 고르고 **설치 명령 만들기** → **명령 복사** → 터미널(Windows는 PowerShell)에 붙여넣고 엔터.
@@ -63,20 +64,21 @@ AI 코딩 에이전트에 쓸 플러그인·스킬·MCP 목록(40여 개)과, �
 
 도구 목록의 설치 단계는 Claude 기준으로 적혀 있고, 생성기(`installer/generator.js`)가 에이전트마다 옮깁니다.
 
-| 단계 | Claude Code | Codex | Gemini CLI | Grok Build |
-| --- | --- | --- | --- | --- |
-| 플러그인 | `claude plugin install` | `codex plugin marketplace add` + `codex plugin add 이름@마켓` (Claude 마켓플레이스를 그대로 읽음) | Gemini 확장이 있으면 `gemini extensions install`, 없으면 그 저장소의 스킬만 `npx skills add` (훅·명령은 빠짐) | `grok plugin marketplace add` + `grok plugin install --trust` |
-| MCP | `claude mcp add` | `codex mcp add` (`--url` 로 원격) | `gemini mcp add -s user\|project` | `grok mcp add` |
-| 스킬 | `npx skills add … -a claude-code` | `-a codex` (`~/.agents/skills`) | `-a gemini-cli` (`~/.agents/skills`) | `-a grok` (`~/.grok/skills`) |
-| 프로젝트 범위 | 됨 | 스킬만 (플러그인·MCP는 사용자 범위) | MCP·스킬 (확장은 사용자 범위) | MCP·스킬 (플러그인은 사용자 범위) |
+| 단계 | Claude Code | Codex | Gemini CLI | Grok Build | Antigravity CLI |
+| --- | --- | --- | --- | --- | --- |
+| 플러그인 | `claude plugin install` | `codex plugin marketplace add` + `codex plugin add 이름@마켓` (Claude 마켓플레이스를 그대로 읽음) | Gemini 확장이 있으면 `gemini extensions install`, 없으면 그 저장소의 스킬만 `npx skills add` (훅·명령은 빠짐) | `grok plugin marketplace add` + `grok plugin install --trust` | `agy plugin install 저장소 주소` (다른 AI용 플러그인을 바꿔서 설치, 훅 일부는 빠질 수 있음) |
+| MCP | `claude mcp add` | `codex mcp add` (`--url` 로 원격) | `gemini mcp add -s user\|project` | `grok mcp add` | `agy mcp add` |
+| 스킬 | `npx skills add … -a claude-code` | `-a codex` (`~/.agents/skills`) | `-a gemini-cli` (`~/.agents/skills`) | `-a grok` (`~/.grok/skills`) | `-a antigravity-cli` (`~/.agents/skills`) |
+| 프로젝트 범위 | 됨 | 스킬만 (플러그인·MCP는 사용자 범위) | MCP·스킬 (확장은 사용자 범위) | MCP·스킬 (플러그인은 사용자 범위) | 스킬만 (플러그인·MCP는 사용자 범위) |
 
 - 확인한 것 (2026-12-07): Codex CLI 0.174.0, Gemini CLI 0.72.1 을 실제로 설치해 플러그인 항목 14개 전부와 MCP·스킬을 깔아 봤습니다 (두 번 돌려도 실패 없음). Grok Build 는 설치 파일을 받을 수 없어 공식 문서(xai-org/grok-build) 기준 명령이고 실제 실행은 못 해 봤습니다.
+- 확인한 것 (2026-12-24): Antigravity CLI 1.6.4 를 Linux 에 설치해 지원하는 플러그인 항목 14개와 MCP·스킬을 깔고 목록에 뜨는 것까지 봤습니다. 로그인하지 않아 대화 중에 스킬·훅이 실제로 도는지는 못 봤고, macOS·Windows 에서도 돌려 보지 않았습니다.
 - 한 에이전트에서만 되는 항목은 항목의 `agents` 로 적습니다 (예: Claude Code Setup 은 Claude 전용, ECC 는 Gemini 제외, Agency Agents 는 Grok 제외). 연결 명령이 에이전트마다 다른 단계는 단계의 `agents` 로 나눕니다 (예: Graphify `--platform codex`, Claude-Mem `--ide codex`).
 - 채팅 앱(Claude Desktop 채팅, claude.ai, ChatGPT, Gemini)은 설치 대상이 아닙니다. 앱 화면이 자주 바뀌어 자동 설정이 쉽게 깨지므로, 앱 설정의 커넥터 화면에 MCP 서버 주소를 넣는 공통 방법을 `installer/guide.html` 「채팅 앱에서 쓰려면」에서 안내합니다. 커넥터로 붙는 항목은 `items.json` 의 `connector` 주소가 있는 것입니다.
 
 ### 설치 스크립트가 하는 일
 
-- 고른 에이전트(Claude Code, Codex, Gemini CLI, Grok Build)가 없으면 공식 방법으로 설치할지 묻습니다. 끝내 없으면 그 에이전트의 항목만 건너뜁니다.
+- 고른 에이전트(Claude Code, Codex, Gemini CLI, Grok Build, Antigravity CLI)가 없으면 공식 방법으로 설치할지 묻습니다. 끝내 없으면 그 에이전트의 항목만 건너뜁니다.
 - 필요한 도구(Node.js, uv, Git, Python, Docker)를 확인합니다. uv는 없으면 자동 설치하고, 나머지가 없으면 그 항목만 건너뜁니다.
 - 플러그인은 `claude plugin install … --scope user|project` 로 설치합니다. Claude Code 2.1.292 이상이면 `--marketplace` 한 줄 설치, 그보다 낮으면 마켓플레이스 추가 후 설치합니다.
 - MCP는 `claude mcp add` 로 등록합니다(이미 있으면 건너뜀). Windows에서 npx 기반 MCP는 `cmd /c` 로 감쌉니다.

@@ -6,6 +6,11 @@ Agent Toolkit(plugin-picker)의 버전마다 무엇이 달라졌는지 적습니
 - 버전 올리는 기준: 항목·동작이 바뀌면 올립니다. 문서만 바뀌면 올리지 않고 다음 버전에 함께 적습니다. 큰 구조 변경은 앞자리(3.0.0), 기능 추가는 가운데(3.1.0), 고침은 끝자리(3.0.1).
 - 버전을 올려 main 에 머지하면 GitHub Actions(`.github/workflows/release.yml`)가 릴리스 `v버전` 을 이 파일의 그 버전 내용으로 자동으로 만듭니다. 웹 화면(GitHub Pages)도 머지되면 자동으로 배포됩니다.
 
+## 3.11.0 — 2026-12-24
+- 추가: Antigravity CLI(구글, `agy` 명령) 지원. 설치 화면·안내 페이지·`--for antigravity` 에서 고를 수 있고, 플러그인은 `agy plugin install`, MCP는 `agy mcp add`, 스킬은 `npx skills` 로 설치. 플러그인·MCP는 프로젝트별로 나눌 수 없어 내 모든 프로젝트에 적용됨.
+- 추가: Graphify, Claude-Mem, Agency Agents 에 Antigravity 연결 단계. ECC 도 Antigravity 에서 설치됨.
+- 확인 범위: Antigravity CLI 1.6.4 (Linux)에서 설치와 목록까지. 로그인한 대화에서 쓰는 것과 macOS·Windows 는 확인하지 못함.
+
 ## 3.10.0 — 2026-12-24
 - 변경: 「꼭 필요한 것」의 기준을 도구가 아니라 요구에서 출발하게. ① 그 일을 하는 사람 대부분이 챙기는 공통 요구이고 ② 빠지면 쓰는 사람이 외면하거나 믿지 않게 되며 ③ 이 도구가 직접 풀어 주고 기본 세팅만으로는 부족할 때만.
 - 추가: `rules.yaml` `requirements` 에 작업 영역마다 공통 요구, 빠졌을 때, 공개 근거 주소를 적음. 근거 없는 항목은 꼭 필요한 것에 못 넣게 검사. 설치 화면의 「왜 필요한가요」와 `recommend` 결과(`need`·`without`·`source`)에도 나옴.
