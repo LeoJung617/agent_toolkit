@@ -20,3 +20,4 @@
 - v1 2026-12-23 rewritten in the updated 139-principle format (one line per What and How, grounds kept here), still a draft until the owner confirms. Why: So anyone, with any AI agent, can start the work with fitting tools at once.
 - v1 2026-12-23 confirmed by the owner with no line changed ("why는 좋아", then "이대로 진행"); draft mark removed. Grounds are unchanged: What 1 is still the weakest and its small test has not been run.
 - v1 2026-12-24 ground result for What 1 (no line changed): partial test with Claude on three projects, see Grounds. Recommendations became smaller, then split into must have and nice to have (3.7.0 to 3.9.0).
+- v1 2026-12-24 no line changed: the owner set how to tell must have from nice to have. Common requirement, what happens without it, the tool's share (3.10.0, `requirements` in `rules.yaml`). In the owner's words, a common requirement is one where "그런 부분을 고려하지 않았을 때 시장에서 배척당하기 쉽다".

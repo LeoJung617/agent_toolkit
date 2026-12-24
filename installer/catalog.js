@@ -1,6 +1,6 @@
 /* 자동 생성 파일입니다. 직접 고치지 마세요.
  * 원본: installer/catalog/ → node installer/build.js
- * 데이터 버전: c0315fc21a1c
+ * 데이터 버전: 9711bd3e98fe
  */
 (function (root) {
   const CATALOG = {
@@ -11,11 +11,11 @@
         "hint": "코드를 짜고 고치고 테스트하는 일",
         "items": [
           "playwright-mcp",
+          "unslop",
           "security-audit"
         ],
         "more": [
           "ponytail",
-          "unslop",
           "ui-ux-pro-max",
           "mattpocock-skills",
           "egm"
@@ -38,10 +38,10 @@
         "name": "리서치",
         "hint": "웹·SNS 정보 수집과 요약",
         "items": [
-          "last30days",
-          "agent-reach"
+          "last30days"
         ],
         "more": [
+          "agent-reach",
           "playwright-mcp",
           "graphify"
         ]
@@ -50,10 +50,9 @@
         "id": "creative",
         "name": "영상·3D·사운드",
         "hint": "영상, 이미지, 3D, 효과음 제작",
-        "items": [
-          "hyperframes"
-        ],
+        "items": [],
         "more": [
+          "hyperframes",
           "remotion",
           "blender-mcp",
           "earshot",
@@ -64,11 +63,10 @@
         "id": "marketing",
         "name": "마케팅·SNS",
         "hint": "검색 최적화, 인스타 운영",
-        "items": [
-          "claude-seo",
-          "instagram"
-        ],
+        "items": [],
         "more": [
+          "claude-seo",
+          "instagram",
           "last30days",
           "agent-reach",
           "agency-agents"
@@ -78,10 +76,9 @@
         "id": "biz",
         "name": "창업·커리어",
         "hint": "사업 검증, 구직, 직군별 에이전트",
-        "items": [
-          "founder-skill"
-        ],
+        "items": [],
         "more": [
+          "founder-skill",
           "career-ops",
           "agency-agents"
         ]
@@ -126,6 +123,136 @@
         "more": [
           "ponytail",
           "headroom"
+        ]
+      }
+    ],
+    "REQUIREMENTS": [
+      {
+        "area": "dev",
+        "when": "화면이 있으면",
+        "need": "눌러 봤을 때 고장 없이 움직이는 화면",
+        "without": "앱에 문제가 있으면 그 브랜드를 아예 떠날 것 같다고 58%가 답함 (영국 2,000명, Amplitude)",
+        "source": "https://amplitude.com/en-us/blog/uk-tech-frustration-survey.md",
+        "items": [
+          "playwright-mcp"
+        ]
+      },
+      {
+        "area": "dev",
+        "when": "화면이 있으면",
+        "need": "어설프지 않고 믿음이 가는 화면",
+        "without": "사이트를 믿을지 정할 때 46.1%가 겉모습을 봄 (2,684명, 스탠퍼드 2002)",
+        "source": "https://en.wikipedia.org/wiki/Stanford_Web_Credibility_Project",
+        "items": [
+          "unslop"
+        ]
+      },
+      {
+        "area": "dev",
+        "when": "인터넷에 공개되면",
+        "need": "남의 정보가 새지 않는 안전한 코드",
+        "without": "권한 확인 누락과 잘못된 보안 설정이 가장 널리 쓰는 웹 보안 점검표의 대표 위험 (OWASP Top 10 2025)",
+        "source": "https://top10.owasp.org/2025/0x00_2025-Introduction/",
+        "items": [
+          "security-audit"
+        ]
+      },
+      {
+        "area": "plan",
+        "need": "빠진 것과 틀린 가정이 없는 명세",
+        "without": "목표를 못 이룬 프로젝트의 47%가 요구 사항 관리 문제 (PMI 2014)",
+        "source": "https://www.pmi.org/learning/thought-leadership/pulse/core-competency-project-program-success",
+        "items": [
+          "egm"
+        ]
+      },
+      {
+        "area": "research",
+        "need": "최신이고 출처를 확인할 수 있는 정보",
+        "without": "온라인 정보의 진위를 62%가 걱정하고, AI 챗봇 답을 믿는 사람은 20% (로이터 연구소 2026, 뉴스 기준)",
+        "source": "https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/dnr-executive-summary",
+        "items": [
+          "last30days"
+        ]
+      },
+      {
+        "area": "creative",
+        "when": "영상을 만들면",
+        "need": "품질이 믿음직한 영상",
+        "without": "94%가 영상 품질이 브랜드 신뢰에 영향을 준다고 답함 (Wyzowl 2027)",
+        "source": "https://www.wyzowl.com/video-marketing-statistics/",
+        "items": [
+          "hyperframes"
+        ]
+      },
+      {
+        "area": "marketing",
+        "when": "인스타를 운영하면",
+        "need": "손님이 모인 채널에서 눈에 띄기",
+        "without": "브랜드 70%가 쓰는 채널이라 묻히기 쉬움 (HubSpot)",
+        "source": "https://blog.hubspot.com/marketing/marketing-channels?fromCourse=23",
+        "items": [
+          "instagram"
+        ]
+      },
+      {
+        "area": "marketing",
+        "when": "웹사이트나 블로그로 알리면",
+        "need": "검색에서 찾을 수 있는 글과 페이지",
+        "without": "마케터 40%대가 쓰는 채널이고, 검색에 안 나오면 읽히지 않음 (HubSpot)",
+        "source": "https://blog.hubspot.com/marketing/marketing-channels?fromCourse=23",
+        "items": [
+          "claude-seo"
+        ]
+      },
+      {
+        "area": "marketing",
+        "need": "AI가 대충 만든 티가 나지 않는 글과 이미지",
+        "without": "브랜드가 AI를 쓴 뒤 마케팅을 덜 믿게 됐다고 62%가 답함 (1,000명, Optimizely 2026)",
+        "source": "https://whito.co.uk/research/do-customers-care-about-ai-slop/",
+        "items": []
+      },
+      {
+        "area": "biz",
+        "when": "창업을 준비하면",
+        "need": "시장이 원하는 것인지 만들기 전에 따져 보기",
+        "without": "실패한 스타트업의 42%가 시장에 필요가 없었다고 답함 (101곳, CB Insights)",
+        "source": "https://fortune.com/2014/09/25/why-startups-fail-according-to-their-founders/",
+        "items": [
+          "founder-skill"
+        ]
+      },
+      {
+        "area": "biz",
+        "when": "창업을 준비하면",
+        "need": "진짜 손님에게 물어보고 확인하기",
+        "without": "AI 시뮬레이션만으로는 실제 수요를 알 수 없음 (위와 같은 근거)",
+        "source": "https://fortune.com/2014/09/25/why-startups-fail-according-to-their-founders/",
+        "items": []
+      },
+      {
+        "area": "biz",
+        "when": "구직 중이면",
+        "need": "공고에 맞춘 이력서",
+        "without": "58%가 맞춰 쓴 이력서의 결과가 더 좋았다고 답함 (미국 구직자 900명, Resume Genius 2026)",
+        "source": "https://resumegenius.com/blog/job-hunting/state-of-job-hunting",
+        "items": [
+          "career-ops"
+        ]
+      },
+      {
+        "area": "game",
+        "need": "해 보고 재미있는지 확인하기",
+        "without": "부정적인 스팀 리뷰의 57%가 게임 설계를 지적 (버그는 17%)",
+        "source": "https://gamedeveloper.com/business/steam-reviews-study-suggests-bad-design-not-bugs-irks-players-most",
+        "items": []
+      },
+      {
+        "area": "saver",
+        "need": "답변 길이 줄이기",
+        "without": "출력이 길수록 비용이 늘어남",
+        "items": [
+          "caveman"
         ]
       }
     ],
@@ -1639,12 +1766,13 @@
             "dev"
           ],
           "items": [
-            "playwright-mcp"
+            "playwright-mcp",
+            "unslop"
           ],
           "more": [
-            "unslop",
             "ui-ux-pro-max"
           ],
+          "only": true,
           "if": {
             "any": [
               {
@@ -1704,6 +1832,7 @@
           "more": [
             "mattpocock-skills"
           ],
+          "only": true,
           "if": {
             "any": [
               {
@@ -1855,8 +1984,7 @@
           "pattern": "리서치|조사|트렌드|research|trend|뉴스",
           "profile": "research",
           "items": [
-            "last30days",
-            "agent-reach"
+            "last30days"
           ]
         },
         {
@@ -1881,14 +2009,19 @@
           ]
         },
         {
-          "pattern": "seo|검색 최적화|마케팅|marketing|블로그|blog|랜딩",
+          "pattern": "마케팅|marketing|sns",
+          "profile": "marketing",
+          "items": []
+        },
+        {
+          "pattern": "seo|검색 최적화|블로그|blog|랜딩",
           "profile": "marketing",
           "items": [
             "claude-seo"
           ]
         },
         {
-          "pattern": "인스타|instagram|릴스|reels|sns",
+          "pattern": "인스타|instagram|릴스|reels",
           "profile": "marketing",
           "items": [
             "instagram"
@@ -1950,6 +2083,21 @@
           "pattern": "웹|앱|개발|코딩|프론트|백엔드|페이지|사이트|api|web|app|site|frontend|backend",
           "profile": "dev",
           "items": []
+        },
+        {
+          "pattern": "웹 ?화면|프론트|홈페이지|웹 ?페이지|사이트|랜딩|frontend|website|landing",
+          "profile": "dev",
+          "items": [
+            "playwright-mcp",
+            "unslop"
+          ]
+        },
+        {
+          "pattern": "백엔드|웹 ?서버|api ?서버|backend",
+          "profile": "dev",
+          "items": [
+            "security-audit"
+          ]
         }
       ],
       "overlaps": [
@@ -2106,8 +2254,8 @@
       }
     }
   };
-  CATALOG.VERSION = 'c0315fc21a1c';
-  CATALOG.RELEASE = {"version":"3.9.0","date":"2026-12-24"};
+  CATALOG.VERSION = '9711bd3e98fe';
+  CATALOG.RELEASE = {"version":"3.10.0","date":"2026-12-24"};
   if (typeof module === 'object' && module.exports) module.exports = CATALOG;
   else root.CATALOG = CATALOG;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

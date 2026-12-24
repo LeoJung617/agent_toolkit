@@ -156,3 +156,12 @@ test('작업 영역·모드의 두 칸: 없는 항목, 양쪽 중복, 주의 배
   assert.match(withDev({ more: ['ponytail', 'unslop', 'egm', 'graphify', 'caveman', 'remotion'] }), /많아도 5개/);
   assert.match(withDev({ items: undefined }), /목록이 필요/);
 });
+
+test('꼭 필요한 것은 공통 요구와 공개 근거에 걸려 있어야 함', () => {
+  const d = load();
+  const without = (f) => validate({ ...d, requirements: f(d.requirements) }).join('\n');
+  assert.match(without((q) => q.filter((x) => !x.items.includes('unslop'))), /dev: 꼭 필요한 것 unslop 가 어떤 요구를 푸는지/);
+  assert.match(without((q) => q.map((x) => ({ ...x, source: undefined }))), /공개 근거 주소/);
+  assert.match(without((q) => [...q, { area: 'nope', need: 'a', without: 'b', source: 'https://x', items: ['zzz'] }]), /모르는 작업 영역·모드 nope[\s\S]*없는 항목 zzz/);
+  assert.deepStrictEqual(require('../catalog.js').REQUIREMENTS, d.requirements);
+});
