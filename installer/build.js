@@ -90,6 +90,20 @@ function validate({ items, profiles, modes = [], meta, rules, std }) {
   const pids = new Set(profiles.map((p) => p.id));
   const mids = new Set(modes.map((m) => m.id));
   profiles.forEach((p) => (p.flags || []).forEach((f) => badge(f) || errs.push(`${at0} profiles ${p.id}: 기준에 없는 배지 ${f}`)));
+  const allIds = new Set(items.map((it) => it.id));
+  // 작업 영역·모드마다 꼭 필요한 것(items)과 있으면 좋은 것(more)
+  [...profiles, ...modes].forEach((p) => {
+    const at = `${at0} ${p.id}`;
+    if (!Array.isArray(p.items) || !Array.isArray(p.more)) { errs.push(`${at}: items(꼭 필요한 것)·more(있으면 좋은 것) 목록이 필요 (없으면 [])`); return; }
+    [...p.items, ...p.more].forEach((id) => allIds.has(id) || errs.push(`${at}: 없는 항목 ${id}`));
+    p.more.forEach((id) => p.items.includes(id) && errs.push(`${at}: ${id} 가 items 와 more 양쪽에 있음`));
+    if (rules && rules.moreMax && p.more.length > rules.moreMax) errs.push(`${at}: more 는 많아도 ${rules.moreMax}개 (moreMax)`);
+    p.items.forEach((id) => {
+      const it = items.find((x) => x.id === id);
+      const bad = it && (it.flags || []).filter((f) => ((rules && rules.riskyFlags) || []).includes(f));
+      if (bad && bad.length) errs.push(`${at}: ${id} 는 주의 배지(${bad.join(', ')})가 있어 자동 체크되는 items 에 둘 수 없음`);
+    });
+  });
   const nos = new Set();
   for (const it of items) {
     const at = `items.json ${it.id || '(id 없음)'}`;

@@ -146,7 +146,7 @@ details.self ol{margin:8px 0 0;padding-left:20px}details.self li{margin:6px 0}
 </div>
 <div class="panel prof" role="group" aria-labelledby="profTitle">
   <h3 id="profTitle"><span class="num">3</span>주로 하는 일을 고르세요 <span class="sub">(여러 개 가능)</span></h3>
-  <p class="sub">고른 일에 맞는 항목이 아래 목록에서 자동으로 체크됩니다. 모드는 어떤 일에든 겹쳐 켤 수 있습니다.</p>
+  <p class="sub">고른 일에 꼭 필요한 항목만 아래에서 자동으로 체크됩니다. 있으면 좋은 항목은 따로 보여 드리니 원하는 것만 고르세요. 모드는 어떤 일에든 겹쳐 켤 수 있습니다.</p>
   <div class="chips" id="profiles"></div>
 </div>
 <div class="main">
@@ -216,7 +216,11 @@ S.agents = AIDS.filter((a) => (S.agents || []).includes(a));
 if (!AG[S.agentTab] || !EG[S.agentTab]) S.agentTab = 'claude';
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
-const isRec = (it) => it.profiles.some((p) => S.prof.includes(p)) || (it.modes || []).some((m) => S.prof.includes(m));
+// 고른 일·모드마다 꼭 필요한 것(items, 자동 체크)과 있으면 좋은 것(more, 보여 주기만). 기준은 rules.yaml
+const AREAS = [...C.PROFILES, ...(C.MODES || [])];
+const picked = () => AREAS.filter((a) => S.prof.includes(a.id));
+const isRec = (it) => it.tier === 'pick' && picked().some((a) => a.items.includes(it.id));
+const isMore = (it) => it.tier === 'pick' && !isRec(it) && picked().some((a) => a.more.includes(it.id));
 const recIds = () => C.ITEMS.filter((it) => it.tier === 'core' || isRec(it)).map((it) => it.id);
 if (!Array.isArray(S.sel)) S.sel = recIds();
 
@@ -242,7 +246,7 @@ function availability(it) {
 
 
 function itemHTML(it) {
-  const on = S.sel.includes(it.id), rec = it.tier === 'pick' && isRec(it), av = availability(it);
+  const on = S.sel.includes(it.id), rec = isRec(it), av = availability(it);
   const flags = it.flags.map((f) => `<span class="tag flag" title="${esc(C.FLAGS[f].tip)}">${esc(C.FLAGS[f].label)}</span>`).join('');
   const needs = it.needs.map((n) => `<span class="tag">${esc(C.NEEDS[n].name.replace(' (자동 설치됨)', ''))} 필요</span>`).join('');
   const how = it.steps.map((s) => s.op === 'plugin' ? `플러그인 <code>${esc(s.id)}</code>` : s.op === 'mcp' ? `MCP <code>${esc(s.cmd.join(' '))}</code>` : s.op === 'mcphttp' ? `원격 MCP <code>${esc(s.url)}</code>` : s.op === 'skills' ? `스킬 <code>npx skills add ${esc(s.args)}</code>` : s.op === 'clone' ? `저장소에서 <code>${esc(s.from + '/' + s.match)}</code> 복사` : `<code>${esc(s.sh)}</code>`).join('<br>') || '자동 설치 없음';
@@ -262,10 +266,10 @@ function itemHTML(it) {
     </details></div>`;
 }
 
-// 목록 모양: 기본 세팅 → 고른 일에 맞춘 추천 → 나머지는 작업 영역별 접힌 묶음.
+// 목록 모양: 기본 세팅 → 꼭 필요한 것 → 있으면 좋은 것 → 나머지는 작업 영역별 접힌 묶음.
 // 항목이나 작업 영역이 늘어도 처음 보이는 길이는 그대로입니다 (묶음 줄만 늘어남).
 function restGroups(rest) {
-  const areas = [...C.PROFILES, ...(C.MODES || [])];
+  const areas = AREAS;
   const home = (it) => (it.profiles || [])[0] || (it.modes || [])[0] || '';
   const out = areas.map((a) => ({ id: a.id, name: a.name, list: rest.filter((it) => home(it) === a.id) }));
   out.push({ id: '', name: '공통·기타', list: rest.filter((it) => !areas.some((a) => a.id === home(it))) });
@@ -273,8 +277,9 @@ function restGroups(rest) {
 }
 function renderGroups() {
   const core = C.ITEMS.filter((it) => it.tier === 'core');
-  const rec = C.ITEMS.filter((it) => it.tier === 'pick' && isRec(it));
-  const rest = C.ITEMS.filter((it) => it.tier === 'pick' && !isRec(it));
+  const rec = C.ITEMS.filter(isRec);
+  const more = C.ITEMS.filter(isMore);
+  const rest = C.ITEMS.filter((it) => it.tier === 'pick' && !isRec(it) && !isMore(it));
   const open = [...document.querySelectorAll('details.more[open]')].map((d) => d.closest('.item').dataset.id);
   const openArea = [...document.querySelectorAll('details.area[open]')].map((d) => d.dataset.area);
   const g = (t, sub, list) => list.length ? `<div class="group"><h4>${t} <span>${sub}</span></h4>${list.map(itemHTML).join('')}</div>` : '';
@@ -284,7 +289,8 @@ function renderGroups() {
   }).join('');
   $('#groups').innerHTML =
     g(esc(C.STANDARD.tiers.core), '누구에게나 도움이 되고 부작용이 적어 기본으로 체크됩니다', core) +
-    g('고른 일에 맞춘 추천', rec.length + '개 · 3단계에서 고른 일에 맞춰 체크됩니다', rec) +
+    g('꼭 필요한 것', rec.length + '개 · 3번에서 고른 일에 맞춰 체크됩니다', rec) +
+    g('있으면 좋은 것', more.length + '개 · 체크하지 않았습니다. 원하는 것만 고르세요', more) +
     (rest.length ? `<div class="group"><h4>그 밖의 항목 <span>${rest.length}개 · 작업 영역별로 접혀 있습니다. 펼쳐서 필요하면 직접 체크하세요</span></h4>${areas}</div>` : '');
   open.forEach((id) => { const d = document.querySelector(`.item[data-id="${CSS.escape(id)}"] details`); if (d) d.open = true; });
 }
@@ -349,9 +355,11 @@ $('#profiles').addEventListener('click', (e) => {
   const b = e.target.closest('.chip'); if (!b) return;
   const p = b.dataset.p, had = S.prof.includes(p);
   S.prof = had ? S.prof.filter((x) => x !== p) : [...S.prof, p];
-  const touched = C.ITEMS.filter((it) => it.tier === 'pick' && (it.profiles.includes(p) || (it.modes || []).includes(p))).map((it) => it.id);
-  if (had) S.sel = S.sel.filter((id) => !touched.includes(id) || isRec(C.ITEMS.find((x) => x.id === id)));
-  else S.sel = [...new Set([...S.sel, ...touched])];
+  const area = AREAS.find((x) => x.id === p);
+  // 일을 빼면 그 일의 항목도 해제. 다른 고른 일에도 걸려 있으면 그대로 둠
+  const kept = (id) => { const it = C.ITEMS.find((x) => x.id === id); return isRec(it) || isMore(it); };
+  if (had) S.sel = S.sel.filter((id) => ![...area.items, ...area.more].includes(id) || kept(id));
+  else S.sel = [...new Set([...S.sel, ...area.items])];
   all();
 });
 $('#groups').addEventListener('change', (e) => {

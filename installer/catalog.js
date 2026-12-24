@@ -1,6 +1,6 @@
 /* 자동 생성 파일입니다. 직접 고치지 마세요.
  * 원본: installer/catalog/ → node installer/build.js
- * 데이터 버전: e79e3e822c94
+ * 데이터 버전: c0315fc21a1c
  */
 (function (root) {
   const CATALOG = {
@@ -8,42 +8,107 @@
       {
         "id": "dev",
         "name": "웹·앱 개발",
-        "hint": "코드를 짜고 고치고 테스트하는 일"
+        "hint": "코드를 짜고 고치고 테스트하는 일",
+        "items": [
+          "playwright-mcp",
+          "security-audit"
+        ],
+        "more": [
+          "ponytail",
+          "unslop",
+          "ui-ux-pro-max",
+          "mattpocock-skills",
+          "egm"
+        ]
       },
       {
         "id": "plan",
         "name": "기획·설계",
-        "hint": "명세서, 설계 리뷰, 문서 정리"
+        "hint": "명세서, 설계 리뷰, 문서 정리",
+        "items": [
+          "egm"
+        ],
+        "more": [
+          "graphify",
+          "founder-skill"
+        ]
       },
       {
         "id": "research",
         "name": "리서치",
-        "hint": "웹·SNS 정보 수집과 요약"
+        "hint": "웹·SNS 정보 수집과 요약",
+        "items": [
+          "last30days",
+          "agent-reach"
+        ],
+        "more": [
+          "playwright-mcp",
+          "graphify"
+        ]
       },
       {
         "id": "creative",
         "name": "영상·3D·사운드",
-        "hint": "영상, 이미지, 3D, 효과음 제작"
+        "hint": "영상, 이미지, 3D, 효과음 제작",
+        "items": [
+          "hyperframes"
+        ],
+        "more": [
+          "remotion",
+          "blender-mcp",
+          "earshot",
+          "lemo-opuscar"
+        ]
       },
       {
         "id": "marketing",
         "name": "마케팅·SNS",
-        "hint": "검색 최적화, 인스타 운영"
+        "hint": "검색 최적화, 인스타 운영",
+        "items": [
+          "claude-seo",
+          "instagram"
+        ],
+        "more": [
+          "last30days",
+          "agent-reach",
+          "agency-agents"
+        ]
       },
       {
         "id": "biz",
         "name": "창업·커리어",
-        "hint": "사업 검증, 구직, 직군별 에이전트"
+        "hint": "사업 검증, 구직, 직군별 에이전트",
+        "items": [
+          "founder-skill"
+        ],
+        "more": [
+          "career-ops",
+          "agency-agents"
+        ]
       },
       {
         "id": "game",
         "name": "게임 개발",
-        "hint": "게임 엔진, 게임 아트, 스프라이트"
+        "hint": "게임 엔진, 게임 아트, 스프라이트",
+        "items": [],
+        "more": [
+          "gdas-godot",
+          "gdas-bevy",
+          "pixelcore",
+          "sprite-gen",
+          "game-studios"
+        ]
       },
       {
         "id": "reverse",
         "name": "분석·리버스 (고급)",
         "hint": "남의 앱·바이너리 분석. 약관 주의",
+        "items": [],
+        "more": [
+          "cli-anything",
+          "rea",
+          "replica"
+        ],
         "flags": [
           "terms"
         ],
@@ -54,7 +119,14 @@
       {
         "id": "saver",
         "name": "비용·토큰 절약",
-        "hint": "답변과 코드를 줄여 비용 절감"
+        "hint": "답변과 코드를 줄여 비용 절감",
+        "items": [
+          "caveman"
+        ],
+        "more": [
+          "ponytail",
+          "headroom"
+        ]
       }
     ],
     "FLAGS": {
@@ -2034,8 +2106,8 @@
       }
     }
   };
-  CATALOG.VERSION = 'e79e3e822c94';
-  CATALOG.RELEASE = {"version":"3.8.0","date":"2026-12-24"};
+  CATALOG.VERSION = 'c0315fc21a1c';
+  CATALOG.RELEASE = {"version":"3.9.0","date":"2026-12-24"};
   if (typeof module === 'object' && module.exports) module.exports = CATALOG;
   else root.CATALOG = CATALOG;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
