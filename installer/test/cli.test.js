@@ -23,8 +23,8 @@ test('웹 TS + Supabase 프로젝트', () => {
     'tsconfig.json': '{}', 'app/page.tsx': '', 'app/layout.tsx': '', 'app/x.tsx': '', 'README.md': '# 쇼핑몰',
   });
   const r = recommend(d);
-  for (const id of ['superpowers', 'playwright-mcp', 'security-audit', 'supabase-mcp']) assert.ok(ids(r).includes(id), id);
-  for (const id of ['unslop', 'mattpocock-skills', 'ponytail']) { assert.ok(!ids(r).includes(id), id); assert.ok(r.more.some((x) => x.id === id && x.why.length), `${id} 는 있으면 좋은 것으로`); }
+  for (const id of ['superpowers', 'playwright-mcp', 'unslop', 'security-audit', 'supabase-mcp']) assert.ok(ids(r).includes(id), id);
+  for (const id of ['mattpocock-skills', 'ponytail']) { assert.ok(!ids(r).includes(id), id); assert.ok(r.more.some((x) => x.id === id && x.why.length), `${id} 는 있으면 좋은 것으로`); }
   assert.ok(r.profiles.includes('dev'));
   assert.ok(!ids(r).includes('ecc'), '훅 많은 올인원은 근거 없이 넣지 않음');
   assert.ok(r.items.every((x) => x.why.length > 0), '모든 추천에 근거');
@@ -80,11 +80,27 @@ test('빈 폴더라도 목표의 작업 영역에서 있으면 좋은 것을 채
   assert.ok(!recommend(fixture({}), '브라우저 게임 만들기').more.some((x) => x.id === 'game-studios'));
   assert.deepStrictEqual(recommend(fixture({}), '리버스').more, []);
   const py = recommend(fixture({ 'a.py': '', 'requirements.txt': 'pandas', 'web/a.html': '', 'web/b.html': '', 'web/c.css': '' }), '웹 화면 고치기');
-  assert.ok(!py.more.some((x) => x.id === 'mattpocock-skills'), '파일 신호로 충분하면 영역에서 더 채우지 않음');
+  assert.ok(!py.more.some((x) => x.id === 'mattpocock-skills'), 'TypeScript 가 아닌 프로젝트에는 TypeScript 용을 채우지 않음');
 });
 
 test('파이썬 웹 서버는 보안 감사를 추천', () => {
   assert.ok(ids(recommend(fixture({ 'requirements.txt': 'pandas\nfastapi>=0.1\n' }))).includes('security-audit'));
+});
+
+test('화면과 서버는 요구가 다름: 화면 없는 서버에는 화면 항목을 권하지 않고, 요구와 근거를 함께 냄', () => {
+  const api = recommend(fixture({ 'requirements.txt': 'fastapi', 'main.py': '' }), 'API 서버 개발');
+  assert.ok(ids(api).includes('security-audit'));
+  for (const id of ['unslop', 'playwright-mcp', 'ui-ux-pro-max']) assert.ok(![...api.items, ...api.more].some((x) => x.id === id), id);
+  const web = recommend(fixture({}), '회사 홈페이지 만들기');
+  assert.ok(ids(web).includes('unslop') && ids(web).includes('playwright-mcp') && !ids(web).includes('security-audit'));
+  const u = web.items.find((x) => x.id === 'unslop');
+  assert.ok(u.need && u.without && /^https:/.test(u.source));
+});
+
+test('영역 이름만으로는 일부에게만 필요한 것을 꼭 필요한 것으로 넣지 않음', () => {
+  const r = recommend(fixture({}), '마케팅 시작하기');
+  for (const id of ['claude-seo', 'instagram']) { assert.ok(!ids(r).includes(id), id); assert.ok(r.more.some((x) => x.id === id), id); }
+  assert.ok(!ids(recommend(fixture({}), '시장 조사')).includes('agent-reach'));
 });
 
 test('빈 폴더는 공통 필수만', () => {

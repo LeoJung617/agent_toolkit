@@ -168,7 +168,9 @@ function checkGroups({ sources, items, rules, candidates, health }) {
   for (const c of loose) for (const t of c.topics) if (!generic.has(t)) topicMap.set(t, [...(topicMap.get(t) || []), c.full]);
   const newGroups = [...topicMap].filter(([, l]) => l.length >= cfg.newGroupMin).sort((a, b) => b[1].length - a[1].length)
     .slice(0, 8).map(([topic, repos]) => ({ topic, repos }));
-  return { sizes, affected, loose: loose.map((c) => c.full), newGroups, names: Object.fromEntries(profiles.map((p) => [p.id, p.name])) };
+  // 빈자리: 공통 요구인데 목록에 맞는 도구가 없는 것 (rules.yaml requirements 의 items: [])
+  const gaps = (rules.requirements || []).filter((q) => !q.items.length).map((q) => ({ area: name(q.area), need: q.need }));
+  return { sizes, affected, gaps, loose: loose.map((c) => c.full), newGroups, names: Object.fromEntries(profiles.map((p) => [p.id, p.name])) };
 }
 
 async function scan({ sources, items, rules = {}, healthChecks = [], decisions = [], prev, now = new Date(), api, repoSlug }) {
@@ -435,6 +437,7 @@ ${hc.length ? `\n**건강 점수** (${hc.length}점, 하나에 1점): ${hc.map((
   out.push('\n## 추천 묶음 점검');
   out.push(`| 묶음 | 항목 수 | 꼭 필요한 것 | 있으면 좋은 것 | 표시 |\n| --- | --- | --- | --- | --- |\n${gr.sizes.map((s) => `| ${s.name} (\`${s.id}\`) | ${s.n} | ${s.must} | ${s.more} | ${s.note} |`).join('\n')}`);
   if (gr.affected.length) out.push(`\n정리 후보가 걸린 곳:\n${gr.affected.map((a) => `- ${a.name}: ${a.where.join(', ')}`).join('\n')}`);
+  if (gr.gaps.length) out.push(`\n빈자리 (공통으로 요구되지만 목록에 맞는 도구가 없음. 맞는 후보가 있으면 먼저 봅니다):\n${gr.gaps.map((g) => `- ${g.area}: ${g.need}`).join('\n')}`);
   out.push(gr.newGroups.length
     ? `\n새 묶음 후보 (어느 묶음에도 안 맞는 후보가 같은 주제로 모임):\n${gr.newGroups.map((x) => `- [ ] \`${x.topic}\` ${x.repos.length}개: ${x.repos.slice(0, 5).join(', ')}`).join('\n')}`
     : '\n새 묶음 후보: 없음');

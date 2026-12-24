@@ -146,7 +146,7 @@ details.self ol{margin:8px 0 0;padding-left:20px}details.self li{margin:6px 0}
 </div>
 <div class="panel prof" role="group" aria-labelledby="profTitle">
   <h3 id="profTitle"><span class="num">3</span>주로 하는 일을 고르세요 <span class="sub">(여러 개 가능)</span></h3>
-  <p class="sub">고른 일에 꼭 필요한 항목만 아래에서 자동으로 체크됩니다. 있으면 좋은 항목은 따로 보여 드리니 원하는 것만 고르세요. 모드는 어떤 일에든 겹쳐 켤 수 있습니다.</p>
+  <p class="sub">그 일을 하는 사람 대부분이 챙기고, 빠지면 외면받기 쉬운 것을 직접 풀어 주는 항목만 자동으로 체크됩니다. 나머지는 「있으면 좋은 것」에서 원하는 것만 고르세요. 모드는 어떤 일에든 겹쳐 켤 수 있습니다.</p>
   <div class="chips" id="profiles"></div>
 </div>
 <div class="main">
@@ -221,6 +221,8 @@ const AREAS = [...C.PROFILES, ...(C.MODES || [])];
 const picked = () => AREAS.filter((a) => S.prof.includes(a.id));
 const isRec = (it) => it.tier === 'pick' && picked().some((a) => a.items.includes(it.id));
 const isMore = (it) => it.tier === 'pick' && !isRec(it) && picked().some((a) => a.more.includes(it.id));
+// 고른 일에서 이 항목이 푸는 공통 요구 (rules.yaml requirements)
+const reqOf = (it) => C.REQUIREMENTS.find((q) => q.items.includes(it.id) && S.prof.includes(q.area));
 const recIds = () => C.ITEMS.filter((it) => it.tier === 'core' || isRec(it)).map((it) => it.id);
 if (!Array.isArray(S.sel)) S.sel = recIds();
 
@@ -247,7 +249,8 @@ function availability(it) {
 
 function itemHTML(it) {
   const on = S.sel.includes(it.id), rec = isRec(it), av = availability(it);
-  const flags = it.flags.map((f) => `<span class="tag flag" title="${esc(C.FLAGS[f].tip)}">${esc(C.FLAGS[f].label)}</span>`).join('');
+  const rq = isRec(it) || isMore(it) ? reqOf(it) : null;
+  const flags = (rq && !rec && rq.when ? `<span class="tag rec">${esc(rq.when)} 꼭 필요</span>` : '') + it.flags.map((f) => `<span class="tag flag" title="${esc(C.FLAGS[f].tip)}">${esc(C.FLAGS[f].label)}</span>`).join('');
   const needs = it.needs.map((n) => `<span class="tag">${esc(C.NEEDS[n].name.replace(' (자동 설치됨)', ''))} 필요</span>`).join('');
   const how = it.steps.map((s) => s.op === 'plugin' ? `플러그인 <code>${esc(s.id)}</code>` : s.op === 'mcp' ? `MCP <code>${esc(s.cmd.join(' '))}</code>` : s.op === 'mcphttp' ? `원격 MCP <code>${esc(s.url)}</code>` : s.op === 'skills' ? `스킬 <code>npx skills add ${esc(s.args)}</code>` : s.op === 'clone' ? `저장소에서 <code>${esc(s.from + '/' + s.match)}</code> 복사` : `<code>${esc(s.sh)}</code>`).join('<br>') || '자동 설치 없음';
   const ov = C.RULES.overlaps.filter((o) => o.items.includes(it.id) && o.items.every((x) => x === it.id || S.sel.includes(x))).map((o) => o.note);
@@ -258,6 +261,7 @@ function itemHTML(it) {
       <span class="tags">${flags}${needs}${av ? `<span class="tag o">${esc(av)}</span>` : ''}</span></span>
     </label>
     <details class="more"><summary>무엇을 해 주나요</summary>
+      ${rq ? `<p><span class="k">왜 필요한가요</span> ${rq.when ? esc(rq.when) + ', ' : ''}${esc(rq.need)}. ${esc(rq.without)}${rq.source ? ` <a href="${esc(rq.source)}" target="_blank" rel="noopener">근거</a>` : ''}</p>` : ''}
       <p>${esc(it.what)}</p><p><span class="k">쓰는 법</span> ${esc(it.use)}</p>
       ${ov.map((n) => `<p class="k" style="color:var(--acc)">${esc(n)}</p>`).join('')}
       ${(it.after || []).map((a) => `<p>· ${esc(a)}</p>`).join('')}

@@ -23,7 +23,7 @@ const read = (f) => JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'));
 const RULES_STANDARD = 'agent_toolkit.rules';
 const RULES_VERSIONS = [1];
 const RULES_FILE = 'rules.yaml';
-const pickRules = (r) => ({ profiles: (r && r.profiles) || [], modes: (r && r.modes) || [], rules: (r && r.recommend) || {} });
+const pickRules = (r) => ({ profiles: (r && r.profiles) || [], modes: (r && r.modes) || [], requirements: (r && r.requirements) || [], rules: (r && r.recommend) || {} });
 const TIERS = ['core', 'pick'];
 
 // 지금 플러그인 버전과 CHANGELOG.md 의 그 버전 날짜. 화면 위쪽 "v3.1.0 · 날짜 업데이트" 에 씁니다.
@@ -63,7 +63,7 @@ const STEP_KEYS = new Set(['op', 'agents', 'name', 'src', 'id', 'gext', 'label',
 const AGENT_IDS = ['claude', 'codex', 'gemini', 'grok'];
 
 // 데이터가 서로, 그리고 기준(rules.yaml)과 맞는지 검사합니다. 문제 목록을 돌려줍니다.
-function validate({ items, profiles, modes = [], meta, rules, std }) {
+function validate({ items, profiles, modes = [], requirements = [], meta, rules, std }) {
   const errs = [];
   const at0 = `catalog/${RULES_FILE}`;
   if (!Array.isArray(items)) { errs.push('도구 목록(items)이 배열이 아님'); return errs; }
@@ -104,6 +104,17 @@ function validate({ items, profiles, modes = [], meta, rules, std }) {
       if (bad && bad.length) errs.push(`${at}: ${id} 는 주의 배지(${bad.join(', ')})가 있어 자동 체크되는 items 에 둘 수 없음`);
     });
   });
+  // 요구와 근거: 꼭 필요한 것은 그 영역의 요구에 걸려 있어야 합니다 (느낌으로 넣지 않도록)
+  requirements.forEach((q, i) => {
+    const at = `${at0} requirements[${i}]`;
+    if (!pids.has(q.area) && !mids.has(q.area)) errs.push(`${at}: 모르는 작업 영역·모드 ${q.area}`);
+    if (!q.need || !q.without || !Array.isArray(q.items)) errs.push(`${at}: need·without·items 가 필요 (맞는 도구가 없으면 items: [])`);
+    if (!mids.has(q.area) && !/^https:\/\//.test(q.source || '')) errs.push(`${at}: 공개 근거 주소(source)가 필요`);
+    (q.items || []).forEach((id) => allIds.has(id) || errs.push(`${at}: 없는 항목 ${id}`));
+  });
+  [...profiles, ...modes].forEach((p) => (p.items || []).forEach((id) => {
+    if (!requirements.some((q) => q.area === p.id && (q.items || []).includes(id))) errs.push(`${at0} ${p.id}: 꼭 필요한 것 ${id} 가 어떤 요구를 푸는지 requirements 에 없음`);
+  }));
   const nos = new Set();
   for (const it of items) {
     const at = `items.json ${it.id || '(id 없음)'}`;
@@ -182,6 +193,7 @@ function render(data) {
   const body = {
     PROFILES: data.profiles,
     MODES: data.modes,
+    REQUIREMENTS: data.requirements,
     FLAGS,
     NEEDS: meta.needs,
     ITEMS: data.items.map((it) => ({ ...it, type: typeOf(it) })),

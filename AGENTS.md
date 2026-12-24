@@ -55,7 +55,7 @@ With `--json`, every command prints exactly one JSON object to stdout. Invalid i
 node installer/cli.js list --json
     → { profiles, modes, items[] }  items: id, name, tier, type, line, what, use, profiles, flags, agents, needs, connector ...
 node installer/cli.js recommend --dir <folder> --goal "<one-sentence goal>" --for <agent> --json
-    → { items[{id,name,why[]}], more[{id,name,line,flags,why[]}] (nice to have, at most 5; the user picks), profiles, needsReason, overlaps, unsupported, catalogVersion }
+    → { items[{id,name,why[], need,without,source (the common requirement it meets, if known)}], more[{id,name,line,flags,why[]}] (nice to have, at most 5; the user picks), profiles, needsReason, overlaps, unsupported, catalogVersion }
 node installer/cli.js install --ids a,b --for <agent> --scope user|project --json
     → plan only, nothing runs: { dryRun: true, items, notAutomatic, next }
 node installer/cli.js install --ids a,b --for <agent> --scope user|project --yes --json
@@ -97,7 +97,7 @@ Every week GitHub Actions opens a 「주간 점검」 issue (details in `install
 2. Look first at what a person checked or picked in a comment, then at the top 3 to 5 「검토 후보」 (review candidates). If nobody picked anything, report the checks and proposals and stop.
 3. Check each candidate following "Adding or changing an item" in `installer/catalog/README.md`: confirm the install command in its README, install it for real if possible, and work out the agents it supports (`agents`), its badges (`flags`) and any overlap with existing items (`overlaps`). If it overlaps, propose a replacement rather than an addition. Keep the list at around 40 items.
 4. For 「정리 후보」 (cleanup candidates) and 「설치 안내가 바뀐 항목」 (items whose install instructions changed), open the repository and propose fixing or removing the install steps.
-5. From 「추천 묶음 점검」 (bundle check), propose changes to the bundles (`rules.yaml` `profiles`, including each area's must-have `items` and nice-to-have `more`) and recommendation rules (`signals`, `keywords`). Creating or merging bundles is a human decision.
+5. From 「추천 묶음 점검」 (bundle check), propose changes to the bundles (`rules.yaml` `profiles`, including each area's must-have `items`, nice-to-have `more`, and the `requirements` with public evidence behind them; look for candidates that fill the listed gaps 「빈자리」) and recommendation rules (`signals`, `keywords`). Creating or merging bundles is a human decision.
 6. Leave the checks and proposals as one short comment on that week's issue, so check → report → decision → change is visible on GitHub too.
 7. Open a PR only for what a person picked (see "Rules" below). In the same PR, add the decision (added, removed, replaced, kept, rejected; a one-line reason; the issue number) to `installer/watch/decisions.json`. It shows up in the next issue's 「지난 점검 뒤 결정과 변화」 section, and rejected candidates do not come back. Comment the PR link on the issue you acted on.
 

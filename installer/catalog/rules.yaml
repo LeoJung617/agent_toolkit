@@ -22,15 +22,20 @@ engines:
 
 # ------------------------------------------------------------ 작업 영역과 추천 규칙
 # profiles = 작업 영역. 프로젝트 목적을 이 중 하나 이상으로 본다.
-#   items = 그 일을 하면 꼭 필요한 것 (웹 화면에서 자동 체크). more = 있으면 좋은 것 (보여 주기만, 많아도 recommend.moreMax 개).
+#   items = 꼭 필요한 것 (웹 화면에서 자동 체크). more = 있으면 좋은 것 (보여 주기만, 많아도 recommend.moreMax 개).
+#   꼭 필요한 것의 기준: 도구가 아니라 그 일에 공통으로 요구되는 것에서 출발해, 셋 다 맞아야 한다. 일부만 맞으면 있으면 좋은 것.
+#     1) 공통 요구: 그 일을 하는 사람 대부분이 챙기는가 (공개 자료로 확인. 별 수가 많은 것과는 다르다)
+#     2) 빠졌을 때: 챙기지 않으면 쓰는 사람이 외면하거나 믿지 않게 되는가 (고장, 위험, 어설픔 포함)
+#     3) 도구의 몫: 이 도구가 그 요구를 직접 풀어 주고, 기본 세팅만으로는 부족한가
+#   요구와 근거는 아래 requirements 에 적는다. 영역 안에서도 일부에게만 맞는 요구(예: 영상을 만들 때만)면 more 에 두고 when 을 적는다.
 #   둘 다 아닌 항목은 「그 밖의 항목」에 둔다. 모드도 같다.
 profiles:
-  - {id: dev,       name: "웹·앱 개발",        hint: "코드를 짜고 고치고 테스트하는 일", items: [playwright-mcp, security-audit], more: [ponytail, unslop, ui-ux-pro-max, mattpocock-skills, egm]}
+  - {id: dev,       name: "웹·앱 개발",        hint: "코드를 짜고 고치고 테스트하는 일", items: [playwright-mcp, unslop, security-audit], more: [ponytail, ui-ux-pro-max, mattpocock-skills, egm]}
   - {id: plan,      name: "기획·설계",          hint: "명세서, 설계 리뷰, 문서 정리", items: [egm], more: [graphify, founder-skill]}
-  - {id: research,  name: "리서치",             hint: "웹·SNS 정보 수집과 요약", items: [last30days, agent-reach], more: [playwright-mcp, graphify]}
-  - {id: creative,  name: "영상·3D·사운드",      hint: "영상, 이미지, 3D, 효과음 제작", items: [hyperframes], more: [remotion, blender-mcp, earshot, lemo-opuscar]}
-  - {id: marketing, name: "마케팅·SNS",          hint: "검색 최적화, 인스타 운영", items: [claude-seo, instagram], more: [last30days, agent-reach, agency-agents]}
-  - {id: biz,       name: "창업·커리어",         hint: "사업 검증, 구직, 직군별 에이전트", items: [founder-skill], more: [career-ops, agency-agents]}
+  - {id: research,  name: "리서치",             hint: "웹·SNS 정보 수집과 요약", items: [last30days], more: [agent-reach, playwright-mcp, graphify]}
+  - {id: creative,  name: "영상·3D·사운드",      hint: "영상, 이미지, 3D, 효과음 제작", items: [], more: [hyperframes, remotion, blender-mcp, earshot, lemo-opuscar]}
+  - {id: marketing, name: "마케팅·SNS",          hint: "검색 최적화, 인스타 운영", items: [], more: [claude-seo, instagram, last30days, agent-reach, agency-agents]}
+  - {id: biz,       name: "창업·커리어",         hint: "사업 검증, 구직, 직군별 에이전트", items: [], more: [founder-skill, career-ops, agency-agents]}
   - {id: game,      name: "게임 개발",          hint: "게임 엔진, 게임 아트, 스프라이트", items: [], more: [gdas-godot, gdas-bevy, pixelcore, sprite-gen, game-studios]}
   - {id: reverse,   name: "분석·리버스 (고급)",  hint: "남의 앱·바이너리 분석. 약관 주의", items: [], more: [cli-anything, rea, replica], flags: [terms], needs_reason: true}
 
@@ -38,19 +43,39 @@ profiles:
 modes:
   - {id: saver, name: "비용·토큰 절약", hint: "답변과 코드를 줄여 비용 절감", items: [caveman], more: [ponytail, headroom]}
 
+# requirements = 작업 영역마다 공통으로 요구되는 것과 그 근거. 꼭 필요한 것(items)은 여기 한 줄 이상에 걸려 있어야 한다 (build.js 가 검사).
+#   area: 작업 영역·모드 id, when: 그 영역 안에서도 이럴 때만 (없으면 영역 전체), need: 요구, without: 빠졌을 때,
+#   source: 공개 근거 주소 (모드는 사용자가 고른 제약 자체가 요구라 없어도 된다), items: 그 요구를 직접 풀어 주는 항목. [] 면 빈자리 (목록에 맞는 도구가 없음, 주간 점검에 표시)
+requirements:
+  - {"area": "dev", "when": "화면이 있으면", "need": "눌러 봤을 때 고장 없이 움직이는 화면", "without": "앱에 문제가 있으면 그 브랜드를 아예 떠날 것 같다고 58%가 답함 (영국 2,000명, Amplitude)", "source": "https://amplitude.com/en-us/blog/uk-tech-frustration-survey.md", "items": ["playwright-mcp"]}
+  - {"area": "dev", "when": "화면이 있으면", "need": "어설프지 않고 믿음이 가는 화면", "without": "사이트를 믿을지 정할 때 46.1%가 겉모습을 봄 (2,684명, 스탠퍼드 2002)", "source": "https://en.wikipedia.org/wiki/Stanford_Web_Credibility_Project", "items": ["unslop"]}
+  - {"area": "dev", "when": "인터넷에 공개되면", "need": "남의 정보가 새지 않는 안전한 코드", "without": "권한 확인 누락과 잘못된 보안 설정이 가장 널리 쓰는 웹 보안 점검표의 대표 위험 (OWASP Top 10 2025)", "source": "https://top10.owasp.org/2025/0x00_2025-Introduction/", "items": ["security-audit"]}
+  - {"area": "plan", "need": "빠진 것과 틀린 가정이 없는 명세", "without": "목표를 못 이룬 프로젝트의 47%가 요구 사항 관리 문제 (PMI 2014)", "source": "https://www.pmi.org/learning/thought-leadership/pulse/core-competency-project-program-success", "items": ["egm"]}
+  - {"area": "research", "need": "최신이고 출처를 확인할 수 있는 정보", "without": "온라인 정보의 진위를 62%가 걱정하고, AI 챗봇 답을 믿는 사람은 20% (로이터 연구소 2026, 뉴스 기준)", "source": "https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/dnr-executive-summary", "items": ["last30days"]}
+  - {"area": "creative", "when": "영상을 만들면", "need": "품질이 믿음직한 영상", "without": "94%가 영상 품질이 브랜드 신뢰에 영향을 준다고 답함 (Wyzowl 2027)", "source": "https://www.wyzowl.com/video-marketing-statistics/", "items": ["hyperframes"]}
+  - {"area": "marketing", "when": "인스타를 운영하면", "need": "손님이 모인 채널에서 눈에 띄기", "without": "브랜드 70%가 쓰는 채널이라 묻히기 쉬움 (HubSpot)", "source": "https://blog.hubspot.com/marketing/marketing-channels?fromCourse=23", "items": ["instagram"]}
+  - {"area": "marketing", "when": "웹사이트나 블로그로 알리면", "need": "검색에서 찾을 수 있는 글과 페이지", "without": "마케터 40%대가 쓰는 채널이고, 검색에 안 나오면 읽히지 않음 (HubSpot)", "source": "https://blog.hubspot.com/marketing/marketing-channels?fromCourse=23", "items": ["claude-seo"]}
+  - {"area": "marketing", "need": "AI가 대충 만든 티가 나지 않는 글과 이미지", "without": "브랜드가 AI를 쓴 뒤 마케팅을 덜 믿게 됐다고 62%가 답함 (1,000명, Optimizely 2026)", "source": "https://whito.co.uk/research/do-customers-care-about-ai-slop/", "items": []}
+  - {"area": "biz", "when": "창업을 준비하면", "need": "시장이 원하는 것인지 만들기 전에 따져 보기", "without": "실패한 스타트업의 42%가 시장에 필요가 없었다고 답함 (101곳, CB Insights)", "source": "https://fortune.com/2014/09/25/why-startups-fail-according-to-their-founders/", "items": ["founder-skill"]}
+  - {"area": "biz", "when": "창업을 준비하면", "need": "진짜 손님에게 물어보고 확인하기", "without": "AI 시뮬레이션만으로는 실제 수요를 알 수 없음 (위와 같은 근거)", "source": "https://fortune.com/2014/09/25/why-startups-fail-according-to-their-founders/", "items": []}
+  - {"area": "biz", "when": "구직 중이면", "need": "공고에 맞춘 이력서", "without": "58%가 맞춰 쓴 이력서의 결과가 더 좋았다고 답함 (미국 구직자 900명, Resume Genius 2026)", "source": "https://resumegenius.com/blog/job-hunting/state-of-job-hunting", "items": ["career-ops"]}
+  - {"area": "game", "need": "해 보고 재미있는지 확인하기", "without": "부정적인 스팀 리뷰의 57%가 게임 설계를 지적 (버그는 17%)", "source": "https://gamedeveloper.com/business/steam-reviews-study-suggests-bad-design-not-bugs-irks-players-most", "items": []}
+  - {"area": "saver", "need": "답변 길이 줄이기", "without": "출력이 길수록 비용이 늘어남", "items": ["caveman"]}
+
 recommend:
   # 우선순위: 1) 아래 signals (프로젝트 파일) 2) keywords (목표 문장). 에이전트가 목적을 보고 더하거나 뺀다.
   # items = 꼭 필요한 것 (바로 추천). more = 있으면 좋은 것 (이유와 함께 보여 주고 사용자가 원하는 것만 추가).
   #   more 에는 역할이 겹치거나, 훅이 있거나, 이 신호만으로는 꼭 필요한지 모르는 것을 둔다.
-  # 둘 다 도구 목록(catalog/items.json)의 id. 적게 고르는 것이 기준이라, 프로젝트 대부분에 필요하다고 볼 근거가 있을 때만 items에 둔다.
+  # 둘 다 도구 목록(catalog/items.json)의 id. items 에는 위 profiles 의 세 가지 기준이 다 맞는 것과, 파일이나 목표가 그 도구를 직접 가리키는 것(예: Supabase 를 씀)만 둔다.
   # if 형식: 적힌 키를 모두 만족, any는 하나만 만족. 키: deps(package.json 의존성 이름 정규식), exts+min(확장자 파일 수),
   #   names(있어야 할 파일·폴더, 폴더는 끝에 /), python(requirements/pyproject 존재), pydeps(requirements.txt 줄 정규식), minFiles(전체 파일 수), docsHeavy(문서가 코드보다 많고 10개 이상).
+  # only: true 면 그 신호가 있을 때만 맞는 항목. 코드가 있는데 신호가 없으면 작업 영역에서 채울 때도 뺀다 (예: TypeScript 용, 화면 디자인용)
   moreMax: 5   # 있으면 좋은 것은 많아도 이만큼만. 파일 신호의 more 를 쓰고, 3개가 안 되면 목표에 걸린 작업 영역의 more 로 채운다. 적으면 억지로 채우지 않는다
   signals:
     - {"why": "소스 코드가 있음", "profiles": ["dev"], "items": [], "more": ["ponytail"], "if": {"any": [{"deps": "."}, {"python": true}, {"exts": [".js", ".ts", ".tsx", ".jsx", ".py", ".go", ".rs", ".java", ".kt", ".swift", ".rb", ".php", ".cs"], "min": 5}]}}
-    - {"why": "웹 화면 코드가 있음", "profiles": ["dev"], "items": ["playwright-mcp"], "more": ["unslop", "ui-ux-pro-max"], "if": {"any": [{"names": ["vercel.json"]}, {"deps": "^(react|next|vue|nuxt|svelte|@sveltejs/kit|vite|astro|@angular/core|solid-js)$"}, {"exts": [".html", ".css", ".tsx", ".jsx", ".vue", ".svelte"], "min": 3}]}}
+    - {"why": "웹 화면 코드가 있음", "profiles": ["dev"], "items": ["playwright-mcp", "unslop"], "more": ["ui-ux-pro-max"], "only": true, "if": {"any": [{"names": ["vercel.json"]}, {"deps": "^(react|next|vue|nuxt|svelte|@sveltejs/kit|vite|astro|@angular/core|solid-js)$"}, {"exts": [".html", ".css", ".tsx", ".jsx", ".vue", ".svelte"], "min": 3}]}}
     - {"why": "웹에 공개되는 서버 코드가 있음", "profiles": ["dev"], "items": ["security-audit"], "if": {"any": [{"names": ["vercel.json"]}, {"names": ["supabase/"]}, {"deps": "^(next|nuxt|express|fastify|koa|hono|@nestjs/core|@supabase/supabase-js)$"}, {"pydeps": "^(django|flask|fastapi)\\b"}]}}
-    - {"why": "TypeScript 프로젝트", "items": [], "more": ["mattpocock-skills"], "if": {"any": [{"names": ["tsconfig.json"]}, {"deps": "^typescript$"}]}}
+    - {"why": "TypeScript 프로젝트", "items": [], "more": ["mattpocock-skills"], "only": true, "if": {"any": [{"names": ["tsconfig.json"]}, {"deps": "^typescript$"}]}}
     - {"why": "Playwright를 이미 씀", "items": ["playwright-mcp"], "if": {"deps": "playwright"}}
     - {"why": "Supabase를 씀", "items": ["supabase-mcp"], "if": {"any": [{"deps": "supabase"}, {"names": ["supabase/"]}]}}
     - {"why": "Remotion 영상 프로젝트", "profiles": ["creative"], "items": ["remotion"], "if": {"deps": "remotion"}}
@@ -65,12 +90,13 @@ recommend:
   #   영어 낱말은 앞이 다른 영어 글자면 맞지 않는 것으로 본다 (예: happy 의 app).
   keywords:
     - {"pattern": "설계|기획|명세|스펙|spec|design doc|prd", "profile": "plan", "items": ["egm"]}
-    - {"pattern": "리서치|조사|트렌드|research|trend|뉴스", "profile": "research", "items": ["last30days", "agent-reach"]}
+    - {"pattern": "리서치|조사|트렌드|research|trend|뉴스", "profile": "research", "items": ["last30days"]}
     - {"pattern": "영상|비디오|video|애니메이션|animation|모션", "profile": "creative", "items": ["hyperframes"]}
     - {"pattern": "3d|블렌더|blender", "profile": "creative", "items": ["blender-mcp"]}
     - {"pattern": "효과음|sound", "profile": "creative", "items": ["earshot"]}
-    - {"pattern": "seo|검색 최적화|마케팅|marketing|블로그|blog|랜딩", "profile": "marketing", "items": ["claude-seo"]}
-    - {"pattern": "인스타|instagram|릴스|reels|sns", "profile": "marketing", "items": ["instagram"]}
+    - {"pattern": "마케팅|marketing|sns", "profile": "marketing", "items": []}
+    - {"pattern": "seo|검색 최적화|블로그|blog|랜딩", "profile": "marketing", "items": ["claude-seo"]}
+    - {"pattern": "인스타|instagram|릴스|reels", "profile": "marketing", "items": ["instagram"]}
     - {"pattern": "창업|스타트업|startup|사업|비즈니스|business|아이디어 검증", "profile": "biz", "items": ["founder-skill"]}
     - {"pattern": "이력서|구직|채용|취업|resume|job", "profile": "biz", "items": ["career-ops"]}
     - {"pattern": "토큰|비용|cost|token|절약", "items": ["caveman"], "mode": "saver"}
@@ -80,6 +106,8 @@ recommend:
     - {"pattern": "bevy", "profile": "game", "items": ["gdas-bevy"]}
     - {"pattern": "리버스|reverse|바이너리|binary|분석해서 재현|clone", "profile": "reverse", "items": []}
     - {"pattern": "웹|앱|개발|코딩|프론트|백엔드|페이지|사이트|api|web|app|site|frontend|backend", "profile": "dev", "items": []}
+    - {"pattern": "웹 ?화면|프론트|홈페이지|웹 ?페이지|사이트|랜딩|frontend|website|landing", "profile": "dev", "items": ["playwright-mcp", "unslop"]}
+    - {"pattern": "백엔드|웹 ?서버|api ?서버|backend", "profile": "dev", "items": ["security-audit"]}
   # overlaps: 같이 넣으면 역할이 겹치는 쌍. 둘 다 고르면 note를 보여 주고 하나를 고르게 한다.
   overlaps:
     - {"items": ["ecc", "superpowers"], "note": "ECC는 Superpowers와 역할이 겹칩니다. 둘 중 하나만 쓰는 편이 깔끔합니다."}

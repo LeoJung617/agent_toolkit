@@ -119,8 +119,10 @@ function recommend(dir, goal, agents) {
   const add = (id, why) => put(reasons, id, why);
   CAT.ITEMS.filter((it) => it.tier === 'core').forEach((it) => add(it.id, CAT.STANDARD.tiers.core));
   const R = CAT.RULES;
+  const notHere = new Set(); let anySignal = false;
   for (const r of R.signals) {
-    if (!holds(s, r.if)) continue;
+    if (!holds(s, r.if)) { if (r.only) r.more.forEach((id) => notHere.add(id)); continue; }
+    anySignal = true;
     (r.profiles || []).forEach((p) => profiles.add(p));
     r.items.forEach((id) => add(id, r.why));
     (r.more || []).forEach((id) => put(hints, id, r.why));
@@ -144,15 +146,17 @@ function recommend(dir, goal, agents) {
   const few = Object.keys(hints).filter((id) => !chosen.has(id) && works(byId.get(id))).length < 3;
   for (const p of few ? [...CAT.PROFILES, ...CAT.MODES] : []) {
     if (p.needs_reason || !fromGoal.has(p.id)) continue;
-    p.more.filter((id) => !byId.get(id).flags.some((f) => R.riskyFlags.includes(f))).forEach((id) => put(hints, id, `${modes.has(p.id) ? '모드' : '작업 영역'}: ${p.name}`));
+    p.more.filter((id) => !(anySignal && notHere.has(id)) && !byId.get(id).flags.some((f) => R.riskyFlags.includes(f))).forEach((id) => put(hints, id, `${modes.has(p.id) ? '모드' : '작업 영역'}: ${p.name}`));
   }
   const more = Object.keys(hints).map((id) => byId.get(id)).filter((it) => it && !chosen.has(it.id) && works(it)).slice(0, R.moreMax)
     .map((it) => ({ id: it.id, name: it.name, line: it.line, flags: it.flags, why: hints[it.id] }));
   const overlaps = R.overlaps.filter((o) => o.items.every((id) => chosen.has(id))).map((o) => o.note);
   // needs_reason 인 작업 영역은 사용자에게 이유를 받아 결과 보고에 남겨야 함
+  // 그 항목이 푸는 공통 요구 (rules.yaml requirements). 걸린 작업 영역 것만
+  const needOf = (id) => { const q = CAT.REQUIREMENTS.find((x) => x.items.includes(id) && (profiles.has(x.area) || modes.has(x.area))); return q ? { need: q.need, without: q.without, source: q.source } : {}; };
   const needsReason = CAT.PROFILES.filter((p) => p.needs_reason && profiles.has(p.id)).map((p) => p.id);
   const profile = [...profiles][0] || null;
-  return { dir: path.resolve(dir), agents: agents || null, unsupported, catalogVersion: CAT.VERSION, standard: `${CAT.STANDARD.standard} v${CAT.STANDARD.version}`, scanned: s.files, profiles: [...profiles], modes: [...modes], profile, needsReason, overlaps, items: ids.map((id) => ({ id, name: CAT.ITEMS.find((x) => x.id === id).name, why: reasons[id] })), more };
+  return { dir: path.resolve(dir), agents: agents || null, unsupported, catalogVersion: CAT.VERSION, standard: `${CAT.STANDARD.standard} v${CAT.STANDARD.version}`, scanned: s.files, profiles: [...profiles], modes: [...modes], profile, needsReason, overlaps, items: ids.map((id) => ({ id, name: byId.get(id).name, why: reasons[id], ...needOf(id) })), more };
 }
 
 /* ---------- 출력 ---------- */
@@ -202,7 +206,7 @@ function main() {
     console.log(`${r.dir} (파일 ${r.scanned}개 확인)`);
     console.log(`작업 영역: ${r.profiles.map((p) => CAT.PROFILES.find((x) => x.id === p).name).join(', ') || '판단 근거 없음'}`);
     console.log('\n꼭 필요한 것');
-    r.items.forEach((x) => console.log(`  ${x.id.padEnd(20)} ${x.name} — ${x.why.join(', ')}`));
+    r.items.forEach((x) => console.log(`  ${x.id.padEnd(20)} ${x.name} — ${x.why.join(', ')}${x.need ? ` · ${x.need}` : ''}`));
     if (r.more.length) console.log('\n있으면 좋은 것 (원하는 것만 --ids 에 추가)');
     r.more.forEach((x) => console.log(`  ${x.id.padEnd(20)} ${x.name} — ${x.line} (${x.why.join(', ')})`));
     r.unsupported.forEach((x) => console.log(`  (제외) ${x.name} — ${r.agents.map((k) => AGENTS[k].name).join(', ')} 에서 못 씀`));
