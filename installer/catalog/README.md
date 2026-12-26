@@ -65,7 +65,7 @@ Both web pages read categories and agents from `catalog.js`. Fill in only the pa
 | `modes` | | array of mode ids (e.g. `saver`) |
 | `needs` | yes | prerequisites: `node`, `uv`, `git`, `python`, `docker` |
 | `flags` | yes | badges: `hooks`, `paid`, `login`, `terms`, `remote`, `server`, `manual`. Items with `hooks`·`paid`·`terms`·`server`·`remote` are recommended only with a clear reason |
-| `agents` | | only the agents it works in: `claude`, `codex`, `antigravity`, `gemini`, `grok`. If missing, all |
+| `agents` | | only the agents it works in: `claude`, `codex`, `antigravity`, `grok`. If missing, all |
 | `steps` | yes | install steps (below) |
 | `after` | | sentences shown under "next steps" after installing |
 | `connector` | | remote MCP URL (https) to add as a chat app connector |
@@ -78,7 +78,7 @@ Any step can carry `agents` to run only in those agents. Write steps for Claude;
 
 | `op` | Fields | Example |
 | --- | --- | --- |
-| `plugin` | `name`, `src` (marketplace `owner/repo`), `id` (`name@marketplace`), `gext` (Gemini extension https URL, optional) | `{"op":"plugin","name":"superpowers","src":"anthropics/claude-plugins-official","id":"superpowers@claude-plugins-official","gext":"https://github.com/obra/superpowers"}` |
+| `plugin` | `name`, `src` (marketplace `owner/repo`), `id` (`name@marketplace`) | `{"op":"plugin","name":"superpowers","src":"anthropics/claude-plugins-official","id":"superpowers@claude-plugins-official"}` |
 | `skills` | `args` (what follows `npx skills add`) | `{"op":"skills","args":"higgsfield-ai/skills"}` |
 | `mcp` | `name`, `cmd` (command array) | `{"op":"mcp","name":"blender","cmd":["uvx","mcp-for-blender"]}` |
 | `mcphttp` | `name`, `url` | `{"op":"mcphttp","name":"supabase","url":"https://mcp.supabase.com/mcp"}` |

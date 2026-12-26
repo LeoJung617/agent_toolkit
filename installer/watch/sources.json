@@ -8,7 +8,6 @@
     "topic:claude-code-plugin stars:>=100 pushed:>{pushed}",
     "topic:mcp-server stars:>=300 pushed:>{pushed}",
     "topic:codex-cli stars:>=100 pushed:>{pushed}",
-    "topic:gemini-cli stars:>=100 pushed:>{pushed}",
     "claude skill in:name,description stars:>=100 created:>{created}",
     "agent skills in:name,description stars:>=100 created:>{created}",
     "mcp server in:name,description stars:>=100 created:>{created}"

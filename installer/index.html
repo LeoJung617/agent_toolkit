@@ -98,7 +98,7 @@ details.self ol{margin:8px 0 0;padding-left:20px}details.self li{margin:6px 0}
 </div></nav>
 <header class="hero"><div class="wrap">
   <h1>AI 에이전트 원클릭 세팅</h1>
-  <p class="lead"><span id="agentNames">Claude Code, Codex CLI(OpenAI), Antigravity CLI(Google), Gemini CLI(Google), Grok Build(xAI)</span>에 쓸 플러그인·스킬·MCP <span id="itemCount">40여</span>개 가운데 필요한 것을 골라 한 번에 설치합니다. 아래 두 방법 중 하나를 고르세요.</p>
+  <p class="lead"><span id="agentNames">Claude Code, Codex CLI, Antigravity CLI(예전 Gemini CLI), Grok Build(예전 Cursor)</span>에 쓸 플러그인·스킬·MCP <span id="itemCount">40여</span>개 가운데 필요한 것을 골라 한 번에 설치합니다. 아래 두 방법 중 하나를 고르세요.</p>
   <p class="rel" id="rel"></p>
 </div></header>
 <div class="wrap">
@@ -202,7 +202,7 @@ const AG = G.AGENTS, AIDS = Object.keys(AG);
 // 에이전트별 글(세팅 도구 붙이는 명령, 부르는 법, 설치 방식)은 catalog/meta.json engineGuide 에서 옵니다
 const EG = Object.fromEntries(C.ENGINES.map((e) => [e.id, e]));
 // 에이전트 이름은 rules.yaml engines 에서 (catalog.js)
-document.getElementById('agentNames').textContent = AIDS.map((a) => (a === 'claude' ? AG[a].name : `${AG[a].name}(${AG[a].vendor})`)).join(', ');
+document.getElementById('agentNames').textContent = AIDS.map((a) => AG[a].name + (EG[a].former ? `(예전 ${EG[a].former})` : '')).join(', ');
 const guessOS = () => { const u = navigator.userAgent; return /Windows/.test(u) ? 'windows' : /Mac/.test(u) ? 'mac' : 'linux'; };
 let S = { os: guessOS(), agents: ['claude'], agentTab: 'claude', scope: 'user', prof: ['dev'], sel: null, view: 'paste' };
 try {
@@ -323,7 +323,7 @@ function renderSide() {
 function renderTop() {
   document.querySelectorAll('#os button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === S.os));
   $('#osNote').textContent = OSNOTE[S.os];
-  $('#targets').innerHTML = AIDS.map((a) => `<label class="opt"><input type="checkbox" data-a="${a}" ${S.agents.includes(a) ? 'checked' : ''}><span>${esc(AG[a].name)} <span class="sub">(${esc(AG[a].vendor)})</span><small>${esc((EG[a] || {}).installNote || '')}</small></span></label>`).join('');
+  $('#targets').innerHTML = AIDS.map((a) => `<label class="opt"><input type="checkbox" data-a="${a}" ${S.agents.includes(a) ? 'checked' : ''}><span>${esc(AG[a].name)} <span class="sub">(${esc(AG[a].vendor)}${(EG[a] || {}).former ? `, 예전 ${esc(EG[a].former)}` : ''})</span><small>${esc((EG[a] || {}).installNote || '')}</small></span></label>`).join('');
   $('#agTabs').innerHTML = AIDS.filter((a) => EG[a] && EG[a].attach).map((a) => `<button data-a="${a}" aria-pressed="${S.agentTab === a}">${esc(AG[a].name)}</button>`).join('');
   $('#agentCmd').textContent = (EG[S.agentTab] || {}).attach || '';
   $('#agentUse').innerHTML = ticks((EG[S.agentTab] || {}).call);

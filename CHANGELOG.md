@@ -6,6 +6,11 @@ Agent Toolkit(plugin-picker)의 버전마다 무엇이 달라졌는지 적습니
 - 버전 올리는 기준: 항목·동작이 바뀌면 올립니다. 문서만 바뀌면 올리지 않고 다음 버전에 함께 적습니다. 큰 구조 변경은 앞자리(3.0.0), 기능 추가는 가운데(3.1.0), 고침은 끝자리(3.0.1).
 - 버전을 올려 main 에 머지하면 GitHub Actions(`.github/workflows/release.yml`)가 릴리스 `v버전` 을 이 파일의 그 버전 내용으로 자동으로 만듭니다. 웹 화면(GitHub Pages)도 머지되면 자동으로 배포됩니다.
 
+## 3.12.0 — 2026-12-26
+- 삭제: Gemini CLI 지원. 설치할 수 있는 AI는 Claude Code, Codex CLI, Antigravity CLI, Grok Build 4종. `--for gemini` 는 이제 모르는 에이전트로 거절. 이미 Gemini CLI 에 설치한 것은 그대로 남음. 구글이 개인용 Gemini CLI 를 Antigravity CLI 로 옮겼으므로([구글 안내](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/)) 구글 쪽은 Antigravity CLI 를 고르면 됨.
+- 삭제: 항목 데이터의 `gext`(Gemini 확장 주소), Graphify·Claude-Mem·Agency Agents 의 Gemini CLI 단계, `GEMINI.md`, 주간 점검의 `gemini-cli` 주제 검색.
+- 변경: 설치 화면·안내 페이지·README 에 예전 이름을 함께 적음. Antigravity CLI(예전 Gemini CLI), Grok Build(예전 Cursor, [공식 안내](https://grok.com/news/cursor-is-now-grok-build)).
+
 ## 3.11.2 — 2026-12-26
 - 고침: 새 컴퓨터에서 Graphify 를 깐 뒤 AI에 연결하는 단계가 `graphify: command not found` 로 실패하던 것. uv 가 명령을 넣는 폴더가 경로(PATH)에 없어도 설치 스크립트가 찾아 씀 (macOS·Linux·WSL·Windows).
 - 문서: Grok Build 1.0.116 (Linux, 로그인 안 함)에서 실제 설치를 확인한 결과를 README 에 적음.
