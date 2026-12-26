@@ -26,7 +26,18 @@ What 3: A living, trustworthy list
 - How 3.2: Machines check and propose; people decide changes
 - How 3.3: Keep all operating rules inside this repository
 
-Rule: Check work against this. On conflict (breaks a How, drops a What, or costly work serving no What): stop, quote the lines, offer keep (adjust work) / change (swap one) / one-time exception, and recommend one by whether the line's reason still holds (see `PRINCIPLE-LOG.md` Grounds). Edit only on the user's yes (139-principle skill).
+Rule: Check work against this. On conflict (breaks a How, drops a What, or costly work serving no What): stop, quote the lines, offer keep (adjust work) / change (swap one) / one-time exception, and recommend one by whether the line's reason still holds (see `PRINCIPLE-LOG.md` Grounds). Change this block only on the user's yes (how: `principle.md` in the playbook skill).
+
+### Working on this repository
+Also only for agents that change this repository. The steps below come from the project playbook (https://github.com/LeoJung617/project_playbook); you can follow them without having it.
+
+- Playbook: 8.0.1 (the edition in use)
+- Apply: full, why in depth
+- Full check: `node installer/build.js` and `node --test installer/test/*.test.js` (CI runs the same tests before a release and before the web pages go out). Single test: `node --test installer/test/<name>.test.js`. Security check: none yet, look through the diff for keys and personal data.
+- Proof: before saying that something is done, run the check and report the command with its result. Say what could not be run, and mark what is only a guess.
+- Tests: never change, delete or skip a test to make it pass. A test changes only when the wanted behavior changed; if one merely looks wrong, stop and ask.
+- Scope: do the task and nothing more; suggest the rest.
+- Writing: the main thing first, in full sentences and everyday words. One thing always has one name.
 
 ## If you were only given this address (no install needed)
 
