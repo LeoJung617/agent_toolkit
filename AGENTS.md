@@ -1,6 +1,6 @@
 # AGENTS.md — guide for agents
 
-This repository (**Agent Toolkit**, repo name agent_toolkit, formerly agent_settings) is a one-click setup tool for AI agents (plugin-picker). It picks the plugins, skills and MCP servers from a list (the catalog) that fit a project and installs them into Claude Code, Codex CLI, Antigravity CLI, Gemini CLI and Grok Build. The human-facing description is `README.md`, and the web page where people pick items themselves is https://leojung617.github.io/agent_toolkit/ (give the user this address if they want to choose by hand). The web page, README, CHANGELOG and catalog descriptions are in Korean; agent instructions are in English. Always reply to the user in the user's own language.
+This repository (**Agent Toolkit**, repo name agent_toolkit, formerly agent_settings) is a one-click setup tool for AI agents (plugin-picker). It picks the plugins, skills and MCP servers from a list (the catalog) that fit a project and installs them into Claude Code, Codex CLI, Antigravity CLI and Grok Build. The human-facing description is `README.md`, and the web page where people pick items themselves is https://leojung617.github.io/agent_toolkit/ (give the user this address if they want to choose by hand). The web page, README, CHANGELOG and catalog descriptions are in Korean; agent instructions are in English. Always reply to the user in the user's own language.
 
 All it needs is Node.js. There are no external packages, so `npm install` is not needed. It works from this repository alone, with no other services or accounts.
 
@@ -74,7 +74,7 @@ node installer/cli.js install --ids a,b --for <agent> --scope user|project --yes
     → after installing: { done[], failed[], skipped[{name,why}], next[], exitCode }  (install log goes to stderr)
 ```
 
-- `--for`: any of `claude`, `codex`, `antigravity` (the `agy` command), `gemini`, `grok`, comma-separated. The default `auto` means the CLIs found on this machine.
+- `--for`: any of `claude`, `codex`, `antigravity` (the `agy` command), `grok`, comma-separated. The default `auto` means the CLIs found on this machine.
 - `install --yes` does not run steps a person must do, such as logging in; it leaves them in `next`. Pass them on to the user as they are.
 - Installing can take a few minutes. Use a timeout of 5 minutes or more.
 - If anything fails, `exitCode` is 1. The remaining items are still installed.
@@ -120,6 +120,6 @@ Every week GitHub Actions opens a 「주간 점검」 issue (details in `install
 - When you change behavior, update the related docs (README, AGENTS.md, SKILL.md, catalog/README.md, CHANGELOG.md) in the same PR.
 - Keep agent instructions (AGENTS.md, SKILL.md, catalog/README.md, watch/report-prompt.md) in English. Human-facing text (web pages, README, CHANGELOG, catalog descriptions) stays in Korean.
 - After a change, `node --test installer/test/*.test.js` must pass.
-- Install targets are only the five terminal AIs. Do not add automatic setup for chat apps (Claude Desktop chat, claude.ai, ChatGPT, Gemini). For chat apps, `guide.html` only explains how to connect a connector.
+- Install targets are only the four terminal AIs. Do not add automatic setup for chat apps (Claude Desktop chat, claude.ai, ChatGPT, Gemini). For chat apps, `guide.html` only explains how to connect a connector.
 - Do not connect directly to other services (external memory, sync). The single source is this repository's `installer/catalog/`.
 - The web pages live only on GitHub Pages (`.github/workflows/pages.yml`, deployed automatically after merge). There is no Vercel or other deployment.

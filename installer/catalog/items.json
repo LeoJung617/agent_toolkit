@@ -42,8 +42,7 @@
         "op": "plugin",
         "name": "superpowers",
         "src": "anthropics/claude-plugins-official",
-        "id": "superpowers@claude-plugins-official",
-        "gext": "https://github.com/obra/superpowers"
+        "id": "superpowers@claude-plugins-official"
       }
     ]
   },
@@ -92,8 +91,7 @@
         "op": "plugin",
         "name": "ponytail",
         "src": "DietrichGebert/ponytail",
-        "id": "ponytail@ponytail",
-        "gext": "https://github.com/DietrichGebert/ponytail"
+        "id": "ponytail@ponytail"
       }
     ]
   },
@@ -248,8 +246,7 @@
         "op": "plugin",
         "name": "hyperframes",
         "src": "anthropics/claude-plugins-official",
-        "id": "hyperframes@claude-plugins-official",
-        "gext": "https://github.com/heygen-com/hyperframes"
+        "id": "hyperframes@claude-plugins-official"
       }
     ]
   },
@@ -382,15 +379,6 @@
         "ps": "graphify install --platform codex",
         "agents": [
           "codex"
-        ]
-      },
-      {
-        "op": "run",
-        "label": "Graphify를 Gemini CLI에 연결",
-        "sh": "graphify install --platform gemini",
-        "ps": "graphify install --platform gemini",
-        "agents": [
-          "gemini"
         ]
       },
       {
@@ -750,15 +738,6 @@
       },
       {
         "op": "run",
-        "label": "Claude-Mem 기록 훅 (Gemini CLI)",
-        "sh": "npx -y claude-mem gemini install || { npx -y claude-mem install && npx -y claude-mem gemini install; }",
-        "ps": "npx -y claude-mem gemini install; if ($LASTEXITCODE -ne 0) { npx -y claude-mem install; npx -y claude-mem gemini install }",
-        "agents": [
-          "gemini"
-        ]
-      },
-      {
-        "op": "run",
         "label": "Claude-Mem 기억 불러오기 (Grok Build, 지금 폴더)",
         "sh": "npx -y claude-mem grok install",
         "ps": "npx -y claude-mem grok install",
@@ -779,8 +758,7 @@
     "after": [
       "통계 끄기: npx claude-mem telemetry disable",
       "npm install -g claude-mem 은 SDK만 설치하니 쓰지 마세요.",
-      "Codex: 처음 열 때 훅을 믿을지 물으면 허용하세요. 지나쳤다면 Codex 안에서 /hooks 로 허용합니다.",
-      "Gemini CLI에만 설치했다면 http://127.0.0.1:37700 을 열어 첫 설정을 마치세요."
+      "Codex: 처음 열 때 훅을 믿을지 물으면 허용하세요. 지나쳤다면 Codex 안에서 /hooks 로 허용합니다."
     ]
   },
   {
@@ -804,8 +782,7 @@
         "op": "plugin",
         "name": "caveman",
         "src": "JuliusBrussee/caveman",
-        "id": "caveman@caveman",
-        "gext": "https://github.com/JuliusBrussee/caveman"
+        "id": "caveman@caveman"
       }
     ]
   },
@@ -831,8 +808,7 @@
     "agents": [
       "claude",
       "codex",
-      "antigravity",
-      "gemini"
+      "antigravity"
     ],
     "steps": [
       {
@@ -853,16 +829,6 @@
         "why": "설치 스크립트가 bash 전용입니다. Windows에서는 Agency Agents 앱(Windows·macOS·Linux)으로 클릭 설치하거나 WSL에서 설치하세요.",
         "agents": [
           "codex"
-        ]
-      },
-      {
-        "op": "run",
-        "label": "Agency Agents 설치 (Gemini CLI)",
-        "sh": "tmp=\"$(mktemp -d)\" && git clone --depth 1 https://github.com/msitarzewski/agency-agents \"$tmp/agency-agents\" && (cd \"$tmp/agency-agents\" && ./scripts/install.sh --tool gemini-cli)",
-        "ps": null,
-        "why": "설치 스크립트가 bash 전용입니다. Windows에서는 Agency Agents 앱(Windows·macOS·Linux)으로 클릭 설치하거나 WSL에서 설치하세요.",
-        "agents": [
-          "gemini"
         ]
       },
       {

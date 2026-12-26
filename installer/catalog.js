@@ -1,6 +1,6 @@
 /* 자동 생성 파일입니다. 직접 고치지 마세요.
  * 원본: installer/catalog/ → node installer/build.js
- * 데이터 버전: f5dd12944643
+ * 데이터 버전: 962ea374ae69
  */
 (function (root) {
   const CATALOG = {
@@ -373,8 +373,7 @@
             "op": "plugin",
             "name": "superpowers",
             "src": "anthropics/claude-plugins-official",
-            "id": "superpowers@claude-plugins-official",
-            "gext": "https://github.com/obra/superpowers"
+            "id": "superpowers@claude-plugins-official"
           }
         ],
         "type": "plugin"
@@ -425,8 +424,7 @@
             "op": "plugin",
             "name": "ponytail",
             "src": "DietrichGebert/ponytail",
-            "id": "ponytail@ponytail",
-            "gext": "https://github.com/DietrichGebert/ponytail"
+            "id": "ponytail@ponytail"
           }
         ],
         "type": "plugin"
@@ -585,8 +583,7 @@
             "op": "plugin",
             "name": "hyperframes",
             "src": "anthropics/claude-plugins-official",
-            "id": "hyperframes@claude-plugins-official",
-            "gext": "https://github.com/heygen-com/hyperframes"
+            "id": "hyperframes@claude-plugins-official"
           }
         ],
         "type": "plugin"
@@ -723,15 +720,6 @@
             "ps": "graphify install --platform codex",
             "agents": [
               "codex"
-            ]
-          },
-          {
-            "op": "run",
-            "label": "Graphify를 Gemini CLI에 연결",
-            "sh": "graphify install --platform gemini",
-            "ps": "graphify install --platform gemini",
-            "agents": [
-              "gemini"
             ]
           },
           {
@@ -1097,15 +1085,6 @@
           },
           {
             "op": "run",
-            "label": "Claude-Mem 기록 훅 (Gemini CLI)",
-            "sh": "npx -y claude-mem gemini install || { npx -y claude-mem install && npx -y claude-mem gemini install; }",
-            "ps": "npx -y claude-mem gemini install; if ($LASTEXITCODE -ne 0) { npx -y claude-mem install; npx -y claude-mem gemini install }",
-            "agents": [
-              "gemini"
-            ]
-          },
-          {
-            "op": "run",
             "label": "Claude-Mem 기억 불러오기 (Grok Build, 지금 폴더)",
             "sh": "npx -y claude-mem grok install",
             "ps": "npx -y claude-mem grok install",
@@ -1126,8 +1105,7 @@
         "after": [
           "통계 끄기: npx claude-mem telemetry disable",
           "npm install -g claude-mem 은 SDK만 설치하니 쓰지 마세요.",
-          "Codex: 처음 열 때 훅을 믿을지 물으면 허용하세요. 지나쳤다면 Codex 안에서 /hooks 로 허용합니다.",
-          "Gemini CLI에만 설치했다면 http://127.0.0.1:37700 을 열어 첫 설정을 마치세요."
+          "Codex: 처음 열 때 훅을 믿을지 물으면 허용하세요. 지나쳤다면 Codex 안에서 /hooks 로 허용합니다."
         ]
       },
       {
@@ -1151,8 +1129,7 @@
             "op": "plugin",
             "name": "caveman",
             "src": "JuliusBrussee/caveman",
-            "id": "caveman@caveman",
-            "gext": "https://github.com/JuliusBrussee/caveman"
+            "id": "caveman@caveman"
           }
         ],
         "type": "plugin"
@@ -1179,8 +1156,7 @@
         "agents": [
           "claude",
           "codex",
-          "antigravity",
-          "gemini"
+          "antigravity"
         ],
         "steps": [
           {
@@ -1201,16 +1177,6 @@
             "why": "설치 스크립트가 bash 전용입니다. Windows에서는 Agency Agents 앱(Windows·macOS·Linux)으로 클릭 설치하거나 WSL에서 설치하세요.",
             "agents": [
               "codex"
-            ]
-          },
-          {
-            "op": "run",
-            "label": "Agency Agents 설치 (Gemini CLI)",
-            "sh": "tmp=\"$(mktemp -d)\" && git clone --depth 1 https://github.com/msitarzewski/agency-agents \"$tmp/agency-agents\" && (cd \"$tmp/agency-agents\" && ./scripts/install.sh --tool gemini-cli)",
-            "ps": null,
-            "why": "설치 스크립트가 bash 전용입니다. Windows에서는 Agency Agents 앱(Windows·macOS·Linux)으로 클릭 설치하거나 WSL에서 설치하세요.",
-            "agents": [
-              "gemini"
             ]
           },
           {
@@ -2228,24 +2194,17 @@
         "label": "Google Antigravity",
         "product": "Antigravity CLI",
         "company": "Google",
+        "former": "Gemini CLI",
         "attach": "agy plugin install https://github.com/LeoJung617/agent_toolkit",
         "call": "프로젝트 폴더에서 Antigravity CLI(agy)를 새로 열고 “이 프로젝트에 맞게 세팅해줘”",
         "installNote": "다른 AI용 플러그인도 바꿔서 설치합니다 (훅 일부는 빠질 수 있음). 플러그인·MCP는 내 모든 프로젝트에 적용"
-      },
-      {
-        "id": "gemini",
-        "label": "Google Gemini",
-        "product": "Gemini CLI",
-        "company": "Google",
-        "attach": "gemini skills install https://github.com/LeoJung617/agent_toolkit --path installer/skills/setup --consent",
-        "call": "프로젝트 폴더에서 Gemini CLI를 새로 열고 “이 프로젝트에 맞게 세팅해줘” (처음 한 번 이 도구를 내려받습니다)",
-        "installNote": "확장이 있는 도구는 확장으로, 없는 도구는 스킬만 설치합니다 (훅은 빠짐)"
       },
       {
         "id": "grok",
         "label": "xAI Grok",
         "product": "Grok Build",
         "company": "xAI",
+        "former": "Cursor",
         "attach": "grok plugin marketplace add LeoJung617/agent_toolkit; grok plugin install plugin-picker --trust",
         "call": "프로젝트 폴더에서 Grok Build를 새로 열고 `/plugin-picker:setup` 또는 “이 프로젝트에 맞게 세팅해줘”",
         "installNote": "Claude 플러그인 형식을 그대로 읽습니다. Claude Code 설정도 함께 읽습니다"
@@ -2295,8 +2254,8 @@
       }
     }
   };
-  CATALOG.VERSION = 'f5dd12944643';
-  CATALOG.RELEASE = {"version":"3.11.2","date":"2026-12-26"};
+  CATALOG.VERSION = '962ea374ae69';
+  CATALOG.RELEASE = {"version":"3.12.0","date":"2026-12-26"};
   if (typeof module === 'object' && module.exports) module.exports = CATALOG;
   else root.CATALOG = CATALOG;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

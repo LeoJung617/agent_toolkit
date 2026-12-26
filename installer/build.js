@@ -58,9 +58,9 @@ function load() {
 const OPS = new Set(['plugin', 'mcp', 'mcphttp', 'skills', 'clone', 'run']);
 // 항목·단계에 쓸 수 있는 키. 오타(예: profile, agent)를 잡습니다. 뜻은 catalog/README.md
 const ITEM_KEYS = new Set(['no', 'id', 'name', 'cat', 'tier', 'type', 'line', 'what', 'use', 'repo', 'profiles', 'modes', 'needs', 'flags', 'agents', 'steps', 'after', 'connector']);
-const STEP_KEYS = new Set(['op', 'agents', 'name', 'src', 'id', 'gext', 'label', 'sh', 'ps', 'interactive', 'why', 'args', 'cmd', 'url', 'repo', 'from', 'match', 'to']);
+const STEP_KEYS = new Set(['op', 'agents', 'name', 'src', 'id', 'label', 'sh', 'ps', 'interactive', 'why', 'args', 'cmd', 'url', 'repo', 'from', 'match', 'to']);
 // 설치 대상 에이전트. generator.js 의 AGENTS 와 같아야 합니다 (테스트가 확인). 이름·회사는 rules.yaml engines 에서 읽습니다.
-const AGENT_IDS = ['claude', 'codex', 'antigravity', 'gemini', 'grok'];
+const AGENT_IDS = ['claude', 'codex', 'antigravity', 'grok'];
 
 // 데이터가 서로, 그리고 기준(rules.yaml)과 맞는지 검사합니다. 문제 목록을 돌려줍니다.
 function validate({ items, profiles, modes = [], requirements = [], meta, rules, std }) {
@@ -142,7 +142,6 @@ function validate({ items, profiles, modes = [], requirements = [], meta, rules,
       Object.keys(s).forEach((k) => STEP_KEYS.has(k) || errs.push(`${at}: steps[${i}] 모르는 키 ${k}`));
       agentList(`steps[${i}]`, s.agents);
       if (s.agents && it.agents && s.agents.some((x) => !it.agents.includes(x))) errs.push(`${at}: steps[${i}] 의 agents 가 항목 agents 밖에 있음`);
-      if (s.gext !== undefined && (s.op !== 'plugin' || !/^https:\/\//.test(s.gext))) errs.push(`${at}: steps[${i}] gext 는 plugin 단계의 https 저장소 주소`);
       if (s.op === 'plugin' && !(s.name && s.src && s.id)) errs.push(`${at}: plugin 단계에는 name, src, id 가 필요`);
       if (s.op === 'run' && !(s.label && s.sh && (s.ps || s.ps === null))) errs.push(`${at}: run 단계에는 label, sh, ps(없으면 null) 가 필요`);
     });
@@ -199,7 +198,7 @@ function render(data) {
     ITEMS: data.items.map((it) => ({ ...it, type: typeOf(it) })),
     RULES: data.rules,
     TYPES: Object.fromEntries((std.resource_types || []).map((t) => [t, (meta.types || {})[t] || { name: t, desc: '' }])),
-    ENGINES: (std.engines || []).map((e) => ({ id: e.id, label: e.label, product: e.product, company: e.company, ...((meta.engineGuide || {})[e.id] || {}) })),
+    ENGINES: (std.engines || []).map((e) => ({ id: e.id, label: e.label, product: e.product, company: e.company, ...(e.former ? { former: e.former } : {}), ...((meta.engineGuide || {})[e.id] || {}) })),
     HEALTH: meta.health,
     OFFICIAL: meta.official,
     source: meta.source,

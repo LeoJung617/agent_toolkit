@@ -14,12 +14,12 @@ flags:            # 고를 때 알아야 할 주의 표시. core·pick 은 기�
   server: "로컬 서버를 띄움"
   manual: "수동 설치 단계 있음"
 # 설치 대상 에이전트. id 는 generator.js AGENTS 와 같아야 한다 (테스트가 확인). Agent Office 책상 엔진 id 와 같은 뜻.
+# former 는 화면에 「(예전 …)」로 붙일 옛 이름 (없으면 뺀다). 설치 대상이 아니라 알아보게 돕는 글이다.
 engines:
   - {id: claude, label: "Claude",        product: "Claude Code", company: Anthropic}
   - {id: codex,  label: "OpenAI",        product: "Codex CLI",   company: OpenAI}
-  - {id: antigravity, label: "Google Antigravity", product: "Antigravity CLI", company: Google}
-  - {id: gemini, label: "Google Gemini", product: "Gemini CLI",  company: Google}
-  - {id: grok,   label: "xAI Grok",      product: "Grok Build",  company: xAI}
+  - {id: antigravity, label: "Google Antigravity", product: "Antigravity CLI", company: Google, former: "Gemini CLI"}
+  - {id: grok,   label: "xAI Grok",      product: "Grok Build",  company: xAI, former: "Cursor"}
 
 # ------------------------------------------------------------ 작업 영역과 추천 규칙
 # profiles = 작업 영역. 프로젝트 목적을 이 중 하나 이상으로 본다.
