@@ -1,7 +1,7 @@
 // 실행: node --test installer/test
 const test = require('node:test');
 const assert = require('node:assert');
-const { execFileSync } = require('node:child_process');
+const { execFileSync, spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -81,6 +81,26 @@ test('가짜 명령으로 bash 스크립트를 끝까지 실행', () => {
   assert.ok(!fs.existsSync(path.join(home, 'Library/Application Support/Claude')), 'Claude Desktop 채팅 설정은 건드리지 않음');
   assert.doesNotMatch(out, /실패/);
   assert.match(out, /결과/);
+});
+
+test('uv 로 깐 명령이 경로에 없는 폴더에 있어도 다음 단계에서 찾음 (Graphify)', () => {
+  const root = path.join(tmp, 'uvpath');
+  const bin = path.join(root, 'bin'), home = path.join(root, 'home'), tools = path.join(root, 'uv tools');
+  for (const d of [bin, home, tools]) fs.mkdirSync(d, { recursive: true });
+  const log = path.join(root, 'calls.log');
+  const stub = (name, body) => fs.writeFileSync(path.join(bin, name), `#!/bin/bash\necho "${name} $*" >> "${log}"\n${body}\n`, { mode: 0o755 });
+  stub('claude', '[ "$1" = "--version" ] && echo "2.1.300 (Claude Code)"; exit 0');
+  stub('uv', `case "$*" in "tool dir --bin") echo "${tools}";; "tool install graphifyy") printf '#!/bin/bash\\necho "graphify $*" >> "${log}"\\n' > "${tools}/graphify"; chmod +x "${tools}/graphify";; esac`);
+  const real = (n) => execFileSync('bash', ['-c', `command -v ${n}`]).toString().trim();
+  for (const n of ['bash', 'grep', 'head', 'sort', 'chmod']) fs.symlinkSync(real(n), path.join(bin, n));
+  const g = generate({ os: 'linux', code: true, scope: 'user', ids: ['graphify'] }, CAT);
+  const f = path.join(root, 'run.sh');
+  fs.writeFileSync(f, g.script);
+  const r = spawnSync(path.join(bin, 'bash'), [f], { env: { PATH: bin, HOME: home }, input: '' });
+  assert.strictEqual(r.status, 0, r.stdout.toString() + r.stderr.toString());
+  assert.match(fs.readFileSync(log, 'utf8'), /^graphify install$/m);
+  const w = generate({ os: 'windows', code: true, scope: 'user', ids: ['graphify'] }, CAT);
+  assert.match(w.script, /Add-UvToolPath \}/, 'Windows 도 uv 준비 뒤에 같은 폴더를 경로에 넣음');
 });
 
 test('구버전 Claude Code 는 마켓플레이스 추가 후 이름@마켓으로 설치', () => {

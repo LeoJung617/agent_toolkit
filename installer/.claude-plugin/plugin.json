@@ -1,6 +1,6 @@
 {
   "name": "plugin-picker",
-  "version": "3.11.1",
+  "version": "3.11.2",
   "description": "Analyzes a project and installs the matching plugins, skills and MCP servers from the list into Claude Code, Codex, Antigravity CLI, Gemini CLI and Grok Build (one-click setup)",
   "author": {
     "name": "LeoJung617"

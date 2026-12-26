@@ -6,6 +6,10 @@ Agent Toolkit(plugin-picker)의 버전마다 무엇이 달라졌는지 적습니
 - 버전 올리는 기준: 항목·동작이 바뀌면 올립니다. 문서만 바뀌면 올리지 않고 다음 버전에 함께 적습니다. 큰 구조 변경은 앞자리(3.0.0), 기능 추가는 가운데(3.1.0), 고침은 끝자리(3.0.1).
 - 버전을 올려 main 에 머지하면 GitHub Actions(`.github/workflows/release.yml`)가 릴리스 `v버전` 을 이 파일의 그 버전 내용으로 자동으로 만듭니다. 웹 화면(GitHub Pages)도 머지되면 자동으로 배포됩니다.
 
+## 3.11.2 — 2026-12-26
+- 고침: 새 컴퓨터에서 Graphify 를 깐 뒤 AI에 연결하는 단계가 `graphify: command not found` 로 실패하던 것. uv 가 명령을 넣는 폴더가 경로(PATH)에 없어도 설치 스크립트가 찾아 씀 (macOS·Linux·WSL·Windows).
+- 문서: Grok Build 1.0.116 (Linux, 로그인 안 함)에서 실제 설치를 확인한 결과를 README 에 적음.
+
 ## 3.11.1 — 2026-12-24
 - 변경: AI를 고르는 곳과 문서에서 Antigravity CLI 를 Gemini CLI 앞에 보여 줌. 두 AI 모두 전처럼 설치할 수 있음.
 

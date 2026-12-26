@@ -155,9 +155,11 @@
     L.push('skip() { printf "%s  건너뜀: %s (%s)%s\\n" "$Y" "$1" "$2" "$N"; SKIP+=("$1 · $2"); }');
     L.push('ask() { local a; read -r -p "$1 [y/N] " a </dev/tty || return 1; [[ "$a" =~ ^[Yy] ]]; }');
     L.push('ensure_uv() { have uv && return 0; echo "uv 설치 중..."; curl -LsSf https://astral.sh/uv/install.sh | sh && export PATH="$HOME/.local/bin:$PATH"; have uv; }');
+    // uv 가 까는 명령(graphify 등)의 폴더는 새 컴퓨터에서 PATH 에 없을 수 있어 뒤 단계가 못 찾는다
+    L.push('uv_tool_path() { local d; d="$(uv tool dir --bin 2>/dev/null)"; [ -n "$d" ] || d="$HOME/.local/bin"; case ":$PATH:" in *":$d:"*) ;; *) export PATH="$PATH:$d";; esac; }');
     L.push('need() { local t; for t in "$@"; do case "$t" in');
     L.push('  node) have node && have npx || { MISSING="Node.js"; return 1; } ;;');
-    L.push('  uv) ensure_uv || { MISSING="uv"; return 1; } ;;');
+    L.push('  uv) ensure_uv || { MISSING="uv"; return 1; }; uv_tool_path ;;');
     L.push('  git) have git || { MISSING="Git"; return 1; } ;;');
     L.push('  python) have python3 || { MISSING="Python 3"; return 1; } ;;');
     L.push('  docker) have docker || { MISSING="Docker"; return 1; } ;;');
@@ -299,11 +301,12 @@
     L.push('function Skip($name, $why) { Write-Host "  건너뜀: $name ($why)" -ForegroundColor Yellow; [void]$Skip.Add("$name · $why") }');
     L.push('function Add-UserPath { $env:Path = "$env:USERPROFILE\\.local\\bin;$env:LOCALAPPDATA\\agy\\bin;" + [Environment]::GetEnvironmentVariable("Path","User") + ";" + [Environment]::GetEnvironmentVariable("Path","Machine") }');
     L.push('function Ensure-Uv { if (Have uv) { return $true }; Write-Host "uv 설치 중..."; powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"; Add-UserPath; return (Have uv) }');
+    L.push('function Add-UvToolPath { $d = (uv tool dir --bin 2>$null | Select-Object -First 1); if (-not $d) { $d = "$env:USERPROFILE\\.local\\bin" }; if (($env:Path -split ";") -notcontains $d) { $env:Path += ";$d" } }');
     L.push('function Need([string[]]$tools) {');
     L.push('  foreach ($t in $tools) {');
     L.push('    switch ($t) {');
     L.push("      'node'   { if (-not ((Have node) -and (Have npx))) { $script:Missing = 'Node.js'; return $false } }");
-    L.push("      'uv'     { if (-not (Ensure-Uv)) { $script:Missing = 'uv'; return $false } }");
+    L.push("      'uv'     { if (-not (Ensure-Uv)) { $script:Missing = 'uv'; return $false }; Add-UvToolPath }");
     L.push("      'git'    { if (-not (Have git)) { $script:Missing = 'Git'; return $false } }");
     L.push("      'python' { if (-not ((Have python) -or (Have py))) { $script:Missing = 'Python 3'; return $false } }");
     L.push("      'docker' { if (-not (Have docker)) { $script:Missing = 'Docker'; return $false } }");
