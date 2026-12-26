@@ -106,8 +106,9 @@
       itNeeds.forEach((n) => needs.add(n));
       items.push({ it, steps: acts, needs: [...itNeeds] });
       if (useCode && it.after) notes.push(...it.after.map((a) => `${it.name}: ${a}`));
-      acts.filter((s) => s.op === 'mcphttp' && s.agent === 'codex').forEach((s) => notes.push(`${it.name} (Codex): 로그인 → codex mcp login ${s.name}`));
-      acts.filter((s) => s.op === 'mcphttp' && s.agent === 'antigravity').forEach((s) => notes.push(`${it.name} (Antigravity CLI): agy 안에서 /mcp 를 열고 ${s.name} 를 골라 Authenticate 로 로그인하세요.`));
+      const login = (it.flags || []).includes('login'); // 가입 없이 쓰는 원격 MCP 에는 로그인 안내를 붙이지 않음
+      if (login) acts.filter((s) => s.op === 'mcphttp' && s.agent === 'codex').forEach((s) => notes.push(`${it.name} (Codex): 로그인 → codex mcp login ${s.name}`));
+      if (login) acts.filter((s) => s.op === 'mcphttp' && s.agent === 'antigravity').forEach((s) => notes.push(`${it.name} (Antigravity CLI): agy 안에서 /mcp 를 열고 ${s.name} 를 골라 Authenticate 로 로그인하세요.`));
     }
     if (os === 'wsl' && has('claude')) notes.push('Desktop 앱 Code 탭에서 쓰려면 환경 선택에서 WSL의 배포판을 고르세요. 여기서 설치한 스킬·MCP는 그 세션에서 쓰이지만, 플러그인은 Desktop의 WSL 세션에서 지원되지 않습니다. 플러그인까지 쓰려면 Windows용으로도 한 번 설치하세요.');
     const used = (a, ops) => items.some((x) => x.steps.some((s) => s.agent === a && ops.includes(s.op)));

@@ -1,6 +1,6 @@
 /* 자동 생성 파일입니다. 직접 고치지 마세요.
  * 원본: installer/catalog/ → node installer/build.js
- * 데이터 버전: 962ea374ae69
+ * 데이터 버전: 0f7ddefef126
  */
 (function (root) {
   const CATALOG = {
@@ -17,6 +17,7 @@
         "more": [
           "ponytail",
           "ui-ux-pro-max",
+          "context7",
           "mattpocock-skills",
           "egm"
         ]
@@ -30,7 +31,8 @@
         ],
         "more": [
           "graphify",
-          "founder-skill"
+          "founder-skill",
+          "document-skills"
         ]
       },
       {
@@ -53,10 +55,10 @@
         "items": [],
         "more": [
           "hyperframes",
+          "ffmpeg-skill",
           "remotion",
           "blender-mcp",
-          "earshot",
-          "lemo-opuscar"
+          "earshot"
         ]
       },
       {
@@ -65,11 +67,11 @@
         "hint": "검색 최적화, 인스타 운영",
         "items": [],
         "more": [
+          "marketing-skills",
           "claude-seo",
           "instagram",
           "last30days",
-          "agent-reach",
-          "agency-agents"
+          "agent-reach"
         ]
       },
       {
@@ -79,6 +81,7 @@
         "items": [],
         "more": [
           "founder-skill",
+          "marketing-skills",
           "career-ops",
           "agency-agents"
         ]
@@ -207,7 +210,18 @@
       },
       {
         "area": "marketing",
-        "need": "AI가 대충 만든 티가 나지 않는 글과 이미지",
+        "when": "글로 알리면",
+        "need": "AI가 대충 쓴 티가 나지 않는 글",
+        "without": "브랜드가 AI를 쓴 뒤 마케팅을 덜 믿게 됐다고 62%가 답함 (1,000명, Optimizely 2026)",
+        "source": "https://whito.co.uk/research/do-customers-care-about-ai-slop/",
+        "items": [
+          "marketing-skills"
+        ]
+      },
+      {
+        "area": "marketing",
+        "when": "이미지로 알리면",
+        "need": "AI가 대충 만든 티가 나지 않는 이미지",
         "without": "브랜드가 AI를 쓴 뒤 마케팅을 덜 믿게 됐다고 62%가 답함 (1,000명, Optimizely 2026)",
         "source": "https://whito.co.uk/research/do-customers-care-about-ai-slop/",
         "items": []
@@ -228,7 +242,9 @@
         "need": "진짜 손님에게 물어보고 확인하기",
         "without": "AI 시뮬레이션만으로는 실제 수요를 알 수 없음 (위와 같은 근거)",
         "source": "https://fortune.com/2014/09/25/why-startups-fail-according-to-their-founders/",
-        "items": []
+        "items": [
+          "marketing-skills"
+        ]
       },
       {
         "area": "biz",
@@ -1715,6 +1731,127 @@
           "설치만으로는 잘 켜지지 않습니다. 스킬 폴더의 references/environments.md 에 있는 활성화 문단을 CLAUDE.md 에 붙이고, 원하면 같은 파일의 세션 시작 훅도 넣으세요.",
           "확인: 새 세션에서 평소 일을 한 뒤 skill-observations/observation-log/ 폴더가 생기는지 봅니다."
         ]
+      },
+      {
+        "no": 44,
+        "id": "marketing-skills",
+        "name": "Marketing Skills",
+        "cat": "마케팅/글쓰기",
+        "tier": "pick",
+        "line": "카피·전환율·손님 조사까지 돕는 마케팅 스킬 53개",
+        "what": "홈페이지 문구, 소개 글, SNS 글, 이메일, 가격, 출시 계획을 돕는 스킬 53개 묶음입니다. 글을 고칠 때 AI가 쓴 티가 나는 표현을 걷어 내고, 손님 인터뷰와 설문을 준비하고 정리하는 방법도 들어 있습니다. AI 티를 거르는 기준은 영어 글로 만들어져 한국어에서는 덜 맞을 수 있습니다.",
+        "use": "“이 소개 글에서 AI 티 나는 부분을 고쳐줘”, “손님 인터뷰 질문을 만들어줘” 처럼 요청하세요.",
+        "repo": "https://github.com/coreyhaines31/marketingskills",
+        "profiles": [
+          "marketing",
+          "biz"
+        ],
+        "needs": [],
+        "flags": [],
+        "steps": [
+          {
+            "op": "plugin",
+            "name": "marketing-skills",
+            "src": "coreyhaines31/marketingskills",
+            "id": "marketing-skills@marketingskills"
+          }
+        ],
+        "after": [
+          "먼저 “내 제품 소개를 정리해줘” 라고 하면 제품 설명 파일(.agents/product-marketing.md)을 만들고, 다른 스킬이 그 파일을 읽습니다."
+        ],
+        "type": "plugin"
+      },
+      {
+        "no": 45,
+        "id": "context7",
+        "name": "Context7",
+        "cat": "개발 문서",
+        "tier": "pick",
+        "line": "라이브러리의 최신 공식 문서를 찾아 주는 MCP",
+        "what": "AI가 예전에 배운 사용법 대신, 지금 쓰는 라이브러리의 최신 문서와 예제를 찾아 읽고 코드를 짜게 합니다. 없어진 기능을 쓰는 실수를 줄여 줍니다. 찾는 말은 Context7 서버로 보내지니 비밀 내용은 넣지 마세요.",
+        "use": "“Next.js 최신 문서를 context7 로 확인하고 짜줘” 처럼 요청하세요.",
+        "repo": "https://github.com/upstash/context7",
+        "profiles": [
+          "dev"
+        ],
+        "needs": [],
+        "flags": [
+          "remote"
+        ],
+        "steps": [
+          {
+            "op": "mcphttp",
+            "name": "context7",
+            "url": "https://mcp.context7.com/mcp"
+          }
+        ],
+        "after": [
+          "가입 없이 쓸 수 있습니다. 자주 써서 한도에 걸리면 context7.com 에서 무료 키를 받아 연결하세요."
+        ],
+        "connector": "https://mcp.context7.com/mcp",
+        "type": "mcp"
+      },
+      {
+        "no": 46,
+        "id": "document-skills",
+        "name": "문서 스킬 (Anthropic)",
+        "cat": "문서 작업",
+        "tier": "pick",
+        "line": "워드·엑셀·파워포인트·PDF를 만들고 고치는 공식 스킬",
+        "what": "워드, 엑셀, 파워포인트, PDF 파일을 읽고, 새로 만들고, 고치는 Anthropic 공식 스킬 4개입니다. 보고서, 표, 발표 자료를 파일로 주고받는 일에 좋습니다.",
+        "use": "“이 내용을 발표 자료(pptx)로 만들어줘”, “이 엑셀에 합계를 넣어줘” 처럼 요청하세요.",
+        "repo": "https://github.com/anthropics/skills",
+        "profiles": [
+          "plan",
+          "biz"
+        ],
+        "needs": [
+          "node",
+          "python"
+        ],
+        "flags": [],
+        "steps": [
+          {
+            "op": "skills",
+            "args": "anthropics/skills --skill docx xlsx pptx pdf"
+          }
+        ],
+        "after": [
+          "작업에 따라 LibreOffice 나 파이썬 패키지가 더 필요할 수 있습니다. 없으면 AI가 설치를 물어봅니다."
+        ],
+        "type": "skill"
+      },
+      {
+        "no": 47,
+        "id": "ffmpeg-skill",
+        "name": "ffmpeg-skill",
+        "cat": "영상 편집",
+        "tier": "pick",
+        "line": "찍어 둔 영상을 말로 자르고 자막을 넣는 편집 스킬",
+        "what": "이미 찍어 둔 영상을 말로 편집합니다. 말 없는 부분 자르기, 세로 화면으로 바꾸기, 자막 넣기, 소리 크기 맞추기를 하고 결과 파일까지 확인합니다. 영상은 내 컴퓨터 안에서만 처리합니다. 새 영상을 코드로 그리는 HyperFrames 와는 하는 일이 다릅니다.",
+        "use": "“말 없는 부분을 자르고 세로 영상으로 바꿔줘” 처럼 요청하세요.",
+        "repo": "https://github.com/kajisho5/ffmpeg-skill",
+        "profiles": [
+          "creative",
+          "marketing"
+        ],
+        "needs": [
+          "node"
+        ],
+        "flags": [],
+        "steps": [
+          {
+            "op": "plugin",
+            "name": "ffmpeg-skill",
+            "src": "kajisho5/ffmpeg-skill",
+            "id": "ffmpeg-skill@ffmpeg-skill"
+          }
+        ],
+        "after": [
+          "FFmpeg 가 없으면 터미널에서 npx ffmpeg-skill setup 을 한 번 실행하세요.",
+          "자막을 자동으로 받아쓰려면 npx ffmpeg-skill setup speech 로 음성 인식 모델(약 250MB)을 한 번 받으세요."
+        ],
+        "type": "plugin"
       }
     ],
     "RULES": {
@@ -1845,6 +1982,23 @@
           }
         },
         {
+          "why": "외부 라이브러리를 씀",
+          "items": [],
+          "more": [
+            "context7"
+          ],
+          "if": {
+            "any": [
+              {
+                "deps": "."
+              },
+              {
+                "python": true
+              }
+            ]
+          }
+        },
+        {
           "why": "Playwright를 이미 씀",
           "items": [
             "playwright-mcp"
@@ -1906,6 +2060,9 @@
           "items": [
             "hyperframes"
           ],
+          "more": [
+            "ffmpeg-skill"
+          ],
           "if": {
             "exts": [
               ".mp4",
@@ -1959,6 +2116,20 @@
           }
         },
         {
+          "why": "워드·엑셀·파워포인트 파일이 있음",
+          "items": [
+            "document-skills"
+          ],
+          "if": {
+            "exts": [
+              ".docx",
+              ".xlsx",
+              ".pptx"
+            ],
+            "min": 1
+          }
+        },
+        {
           "why": "문서 위주 폴더",
           "items": [],
           "more": [
@@ -1979,6 +2150,13 @@
           ]
         },
         {
+          "pattern": "엑셀|워드 ?(문서|파일)|파워포인트|발표 ?자료|슬라이드(?!쇼)|스프레드시트|excel|powerpoint|pptx|docx|xlsx|spreadsheet|slide deck",
+          "profile": "plan",
+          "items": [
+            "document-skills"
+          ]
+        },
+        {
           "pattern": "리서치|조사|트렌드|research|trend|뉴스",
           "profile": "research",
           "items": [
@@ -1990,6 +2168,13 @@
           "profile": "creative",
           "items": [
             "hyperframes"
+          ]
+        },
+        {
+          "pattern": "영상 ?편집|컷 ?편집|자막|쇼츠|숏폼|shorts|subtitle|video edit",
+          "profile": "creative",
+          "items": [
+            "ffmpeg-skill"
           ]
         },
         {
@@ -2012,6 +2197,13 @@
           "items": []
         },
         {
+          "pattern": "카피라이팅|홍보 ?글|홍보 ?문구|소개 ?글|광고 ?문구|뉴스레터|copywriting|newsletter",
+          "profile": "marketing",
+          "items": [
+            "marketing-skills"
+          ]
+        },
+        {
           "pattern": "seo|검색 최적화|블로그|blog|랜딩",
           "profile": "marketing",
           "items": [
@@ -2030,6 +2222,13 @@
           "profile": "biz",
           "items": [
             "founder-skill"
+          ]
+        },
+        {
+          "pattern": "손님 ?인터뷰|고객 ?인터뷰|고객 ?조사|설문|customer interview|customer research",
+          "profile": "biz",
+          "items": [
+            "marketing-skills"
           ]
         },
         {
@@ -2254,8 +2453,8 @@
       }
     }
   };
-  CATALOG.VERSION = '962ea374ae69';
-  CATALOG.RELEASE = {"version":"3.12.0","date":"2026-12-26"};
+  CATALOG.VERSION = '0f7ddefef126';
+  CATALOG.RELEASE = {"version":"3.13.0","date":"2026-12-27"};
   if (typeof module === 'object' && module.exports) module.exports = CATALOG;
   else root.CATALOG = CATALOG;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

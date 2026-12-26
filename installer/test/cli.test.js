@@ -173,3 +173,13 @@ test('install --yes --json: 완료·실패·건너뜀을 JSON 으로, 로그는 
   assert.ok(out.skipped.some((x) => x.why.includes('Grok')), JSON.stringify(out.skipped));
   assert.ok(r.stderr.toString().includes('결과'));
 });
+
+test('오피스 문서·영상 편집·홍보 글·라이브러리에 맞는 항목을 추천', () => {
+  assert.ok(ids(recommend(fixture({ 'a.xlsx': '' }))).includes('document-skills'));
+  assert.ok(ids(recommend(fixture({}), '발표 자료 만들기')).includes('document-skills'));
+  assert.ok(!ids(recommend(fixture({}), '슬라이드쇼 영상 만들기')).includes('document-skills'));
+  assert.ok(ids(recommend(fixture({}), '찍어 둔 영상 편집')).includes('ffmpeg-skill'));
+  assert.ok(ids(recommend(fixture({}), '홍보 글 쓰기')).includes('marketing-skills'));
+  const lib = recommend(fixture({ 'package.json': JSON.stringify({ dependencies: { express: '5' } }) }));
+  assert.ok(lib.more.some((x) => x.id === 'context7') && !ids(lib).includes('context7'));
+});
