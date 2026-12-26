@@ -31,12 +31,12 @@ engines:
 #   요구와 근거는 아래 requirements 에 적는다. 영역 안에서도 일부에게만 맞는 요구(예: 영상을 만들 때만)면 more 에 두고 when 을 적는다.
 #   둘 다 아닌 항목은 「그 밖의 항목」에 둔다. 모드도 같다.
 profiles:
-  - {id: dev,       name: "웹·앱 개발",        hint: "코드를 짜고 고치고 테스트하는 일", items: [playwright-mcp, unslop, security-audit], more: [ponytail, ui-ux-pro-max, mattpocock-skills, egm]}
-  - {id: plan,      name: "기획·설계",          hint: "명세서, 설계 리뷰, 문서 정리", items: [egm], more: [graphify, founder-skill]}
+  - {id: dev,       name: "웹·앱 개발",        hint: "코드를 짜고 고치고 테스트하는 일", items: [playwright-mcp, unslop, security-audit], more: [ponytail, ui-ux-pro-max, context7, mattpocock-skills, egm]}
+  - {id: plan,      name: "기획·설계",          hint: "명세서, 설계 리뷰, 문서 정리", items: [egm], more: [graphify, founder-skill, document-skills]}
   - {id: research,  name: "리서치",             hint: "웹·SNS 정보 수집과 요약", items: [last30days], more: [agent-reach, playwright-mcp, graphify]}
-  - {id: creative,  name: "영상·3D·사운드",      hint: "영상, 이미지, 3D, 효과음 제작", items: [], more: [hyperframes, remotion, blender-mcp, earshot, lemo-opuscar]}
-  - {id: marketing, name: "마케팅·SNS",          hint: "검색 최적화, 인스타 운영", items: [], more: [claude-seo, instagram, last30days, agent-reach, agency-agents]}
-  - {id: biz,       name: "창업·커리어",         hint: "사업 검증, 구직, 직군별 에이전트", items: [], more: [founder-skill, career-ops, agency-agents]}
+  - {id: creative,  name: "영상·3D·사운드",      hint: "영상, 이미지, 3D, 효과음 제작", items: [], more: [hyperframes, ffmpeg-skill, remotion, blender-mcp, earshot]}
+  - {id: marketing, name: "마케팅·SNS",          hint: "검색 최적화, 인스타 운영", items: [], more: [marketing-skills, claude-seo, instagram, last30days, agent-reach]}
+  - {id: biz,       name: "창업·커리어",         hint: "사업 검증, 구직, 직군별 에이전트", items: [], more: [founder-skill, marketing-skills, career-ops, agency-agents]}
   - {id: game,      name: "게임 개발",          hint: "게임 엔진, 게임 아트, 스프라이트", items: [], more: [gdas-godot, gdas-bevy, pixelcore, sprite-gen, game-studios]}
   - {id: reverse,   name: "분석·리버스 (고급)",  hint: "남의 앱·바이너리 분석. 약관 주의", items: [], more: [cli-anything, rea, replica], flags: [terms], needs_reason: true}
 
@@ -56,9 +56,10 @@ requirements:
   - {"area": "creative", "when": "영상을 만들면", "need": "품질이 믿음직한 영상", "without": "94%가 영상 품질이 브랜드 신뢰에 영향을 준다고 답함 (Wyzowl 2027)", "source": "https://www.wyzowl.com/video-marketing-statistics/", "items": ["hyperframes"]}
   - {"area": "marketing", "when": "인스타를 운영하면", "need": "손님이 모인 채널에서 눈에 띄기", "without": "브랜드 70%가 쓰는 채널이라 묻히기 쉬움 (HubSpot)", "source": "https://blog.hubspot.com/marketing/marketing-channels?fromCourse=23", "items": ["instagram"]}
   - {"area": "marketing", "when": "웹사이트나 블로그로 알리면", "need": "검색에서 찾을 수 있는 글과 페이지", "without": "마케터 40%대가 쓰는 채널이고, 검색에 안 나오면 읽히지 않음 (HubSpot)", "source": "https://blog.hubspot.com/marketing/marketing-channels?fromCourse=23", "items": ["claude-seo"]}
-  - {"area": "marketing", "need": "AI가 대충 만든 티가 나지 않는 글과 이미지", "without": "브랜드가 AI를 쓴 뒤 마케팅을 덜 믿게 됐다고 62%가 답함 (1,000명, Optimizely 2026)", "source": "https://whito.co.uk/research/do-customers-care-about-ai-slop/", "items": []}
+  - {"area": "marketing", "when": "글로 알리면", "need": "AI가 대충 쓴 티가 나지 않는 글", "without": "브랜드가 AI를 쓴 뒤 마케팅을 덜 믿게 됐다고 62%가 답함 (1,000명, Optimizely 2026)", "source": "https://whito.co.uk/research/do-customers-care-about-ai-slop/", "items": ["marketing-skills"]}
+  - {"area": "marketing", "when": "이미지로 알리면", "need": "AI가 대충 만든 티가 나지 않는 이미지", "without": "브랜드가 AI를 쓴 뒤 마케팅을 덜 믿게 됐다고 62%가 답함 (1,000명, Optimizely 2026)", "source": "https://whito.co.uk/research/do-customers-care-about-ai-slop/", "items": []}
   - {"area": "biz", "when": "창업을 준비하면", "need": "시장이 원하는 것인지 만들기 전에 따져 보기", "without": "실패한 스타트업의 42%가 시장에 필요가 없었다고 답함 (101곳, CB Insights)", "source": "https://fortune.com/2014/09/25/why-startups-fail-according-to-their-founders/", "items": ["founder-skill"]}
-  - {"area": "biz", "when": "창업을 준비하면", "need": "진짜 손님에게 물어보고 확인하기", "without": "AI 시뮬레이션만으로는 실제 수요를 알 수 없음 (위와 같은 근거)", "source": "https://fortune.com/2014/09/25/why-startups-fail-according-to-their-founders/", "items": []}
+  - {"area": "biz", "when": "창업을 준비하면", "need": "진짜 손님에게 물어보고 확인하기", "without": "AI 시뮬레이션만으로는 실제 수요를 알 수 없음 (위와 같은 근거)", "source": "https://fortune.com/2014/09/25/why-startups-fail-according-to-their-founders/", "items": ["marketing-skills"]}
   - {"area": "biz", "when": "구직 중이면", "need": "공고에 맞춘 이력서", "without": "58%가 맞춰 쓴 이력서의 결과가 더 좋았다고 답함 (미국 구직자 900명, Resume Genius 2026)", "source": "https://resumegenius.com/blog/job-hunting/state-of-job-hunting", "items": ["career-ops"]}
   - {"area": "game", "need": "해 보고 재미있는지 확인하기", "without": "부정적인 스팀 리뷰의 57%가 게임 설계를 지적 (버그는 17%)", "source": "https://gamedeveloper.com/business/steam-reviews-study-suggests-bad-design-not-bugs-irks-players-most", "items": []}
   - {"area": "saver", "need": "답변 길이 줄이기", "without": "출력이 길수록 비용이 늘어남", "items": ["caveman"]}
@@ -77,28 +78,34 @@ recommend:
     - {"why": "웹 화면 코드가 있음", "profiles": ["dev"], "items": ["playwright-mcp", "unslop"], "more": ["ui-ux-pro-max"], "only": true, "if": {"any": [{"names": ["vercel.json"]}, {"deps": "^(react|next|vue|nuxt|svelte|@sveltejs/kit|vite|astro|@angular/core|solid-js)$"}, {"exts": [".html", ".css", ".tsx", ".jsx", ".vue", ".svelte"], "min": 3}]}}
     - {"why": "웹에 공개되는 서버 코드가 있음", "profiles": ["dev"], "items": ["security-audit"], "if": {"any": [{"names": ["vercel.json"]}, {"names": ["supabase/"]}, {"deps": "^(next|nuxt|express|fastify|koa|hono|@nestjs/core|@supabase/supabase-js)$"}, {"pydeps": "^(django|flask|fastapi)\\b"}]}}
     - {"why": "TypeScript 프로젝트", "items": [], "more": ["mattpocock-skills"], "only": true, "if": {"any": [{"names": ["tsconfig.json"]}, {"deps": "^typescript$"}]}}
+    - {"why": "외부 라이브러리를 씀", "items": [], "more": ["context7"], "if": {"any": [{"deps": "."}, {"python": true}]}}
     - {"why": "Playwright를 이미 씀", "items": ["playwright-mcp"], "if": {"deps": "playwright"}}
     - {"why": "Supabase를 씀", "items": ["supabase-mcp"], "if": {"any": [{"deps": "supabase"}, {"names": ["supabase/"]}]}}
     - {"why": "Remotion 영상 프로젝트", "profiles": ["creative"], "items": ["remotion"], "if": {"deps": "remotion"}}
     - {"why": "블렌더 파일(.blend)이 있음", "profiles": ["creative"], "items": ["blender-mcp"], "if": {"exts": [".blend"], "min": 1}}
-    - {"why": "영상 파일이 있음", "profiles": ["creative"], "items": ["hyperframes"], "if": {"exts": [".mp4", ".mov", ".webm", ".mkv"], "min": 1}}
+    - {"why": "영상 파일이 있음", "profiles": ["creative"], "items": ["hyperframes"], "more": ["ffmpeg-skill"], "if": {"exts": [".mp4", ".mov", ".webm", ".mkv"], "min": 1}}
     - {"why": "오디오 파일이 여러 개 있음", "profiles": ["creative"], "items": ["earshot"], "if": {"exts": [".wav", ".mp3", ".ogg"], "min": 3}}
     - {"why": "Godot 프로젝트", "profiles": ["game"], "items": ["gdas-godot"], "if": {"names": ["project.godot"]}}
     - {"why": "파일이 많음", "items": [], "more": ["graphify", "claude-mem"], "if": {"minFiles": 300}}
+    - {"why": "워드·엑셀·파워포인트 파일이 있음", "items": ["document-skills"], "if": {"exts": [".docx", ".xlsx", ".pptx"], "min": 1}}
     - {"why": "문서 위주 폴더", "items": [], "more": ["egm", "graphify"], "if": {"docsHeavy": true}}
   # keywords: 목표 문장에 맞으면 profile(또는 mode)과 items를 추천. 맞는 것 모두.
   #   README 같은 문서에만 나온 말은 추천 근거로 쓰지 않는다 (예: 코드 옵션 cost, 주소 blog 가 잘못 걸림).
   #   영어 낱말은 앞이 다른 영어 글자면 맞지 않는 것으로 본다 (예: happy 의 app).
   keywords:
     - {"pattern": "설계|기획|명세|스펙|spec|design doc|prd", "profile": "plan", "items": ["egm"]}
+    - {"pattern": "엑셀|워드 ?(문서|파일)|파워포인트|발표 ?자료|슬라이드(?!쇼)|스프레드시트|excel|powerpoint|pptx|docx|xlsx|spreadsheet|slide deck", "profile": "plan", "items": ["document-skills"]}
     - {"pattern": "리서치|조사|트렌드|research|trend|뉴스", "profile": "research", "items": ["last30days"]}
     - {"pattern": "영상|비디오|video|애니메이션|animation|모션", "profile": "creative", "items": ["hyperframes"]}
+    - {"pattern": "영상 ?편집|컷 ?편집|자막|쇼츠|숏폼|shorts|subtitle|video edit", "profile": "creative", "items": ["ffmpeg-skill"]}
     - {"pattern": "3d|블렌더|blender", "profile": "creative", "items": ["blender-mcp"]}
     - {"pattern": "효과음|sound", "profile": "creative", "items": ["earshot"]}
     - {"pattern": "마케팅|marketing|sns", "profile": "marketing", "items": []}
+    - {"pattern": "카피라이팅|홍보 ?글|홍보 ?문구|소개 ?글|광고 ?문구|뉴스레터|copywriting|newsletter", "profile": "marketing", "items": ["marketing-skills"]}
     - {"pattern": "seo|검색 최적화|블로그|blog|랜딩", "profile": "marketing", "items": ["claude-seo"]}
     - {"pattern": "인스타|instagram|릴스|reels", "profile": "marketing", "items": ["instagram"]}
     - {"pattern": "창업|스타트업|startup|사업|비즈니스|business|아이디어 검증", "profile": "biz", "items": ["founder-skill"]}
+    - {"pattern": "손님 ?인터뷰|고객 ?인터뷰|고객 ?조사|설문|customer interview|customer research", "profile": "biz", "items": ["marketing-skills"]}
     - {"pattern": "이력서|구직|채용|취업|resume|job", "profile": "biz", "items": ["career-ops"]}
     - {"pattern": "토큰|비용|cost|token|절약", "items": ["caveman"], "mode": "saver"}
     - {"pattern": "게임|game|godot|bevy|스프라이트|sprite|픽셀아트|pixel art", "profile": "game", "items": []}

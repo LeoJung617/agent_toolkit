@@ -129,3 +129,10 @@ test('채팅 앱(Claude Desktop 채팅) 설정은 만들지 않음: 터미널 AI
   const w = generate({ os: 'wsl', agents: ['claude'], scope: 'user', ids: ['playwright-mcp', 'superpowers'] }, CAT);
   assert.ok(w.notes.some((n) => n.includes('플러그인은 Desktop의 WSL 세션에서 지원되지 않습니다')), 'Desktop 앱 Code 탭 안내는 남김');
 });
+
+test('원격 MCP 로그인 안내는 로그인이 필요한 항목에만 붙음', () => {
+  const notes = (id) => generate({ os: 'linux', agents: ['codex', 'antigravity'], scope: 'user', ids: [id] }, CAT).notes.join('\n');
+  assert.match(notes('supabase-mcp'), /codex mcp login supabase/);
+  assert.match(notes('supabase-mcp'), /Authenticate/);
+  assert.doesNotMatch(notes('context7'), /codex mcp login|Authenticate/);
+});

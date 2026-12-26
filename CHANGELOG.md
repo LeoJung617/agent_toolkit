@@ -6,6 +6,14 @@ Agent Toolkit(plugin-picker)의 버전마다 무엇이 달라졌는지 적습니
 - 버전 올리는 기준: 항목·동작이 바뀌면 올립니다. 문서만 바뀌면 올리지 않고 다음 버전에 함께 적습니다. 큰 구조 변경은 앞자리(3.0.0), 기능 추가는 가운데(3.1.0), 고침은 끝자리(3.0.1).
 - 버전을 올려 main 에 머지하면 GitHub Actions(`.github/workflows/release.yml`)가 릴리스 `v버전` 을 이 파일의 그 버전 내용으로 자동으로 만듭니다. 웹 화면(GitHub Pages)도 머지되면 자동으로 배포됩니다.
 
+## 3.13.0 — 2026-12-27
+- 추가: Marketing Skills (홍보 글, 전환율, 손님 조사 스킬 53개). 맞는 도구가 없던 요구 두 곳, 마케팅의 「AI가 쓴 티가 나지 않는 글」과 창업의 「진짜 손님에게 물어보기」를 맡음. AI 티를 거르는 기준은 영어 글로 만들어져 한국어 효과는 확인하지 못함.
+- 추가: Context7 (라이브러리 최신 문서를 찾는 MCP), 문서 스킬 (워드·엑셀·파워포인트·PDF를 다루는 Anthropic 공식 스킬 4개), ffmpeg-skill (찍어 둔 영상을 말로 편집).
+- 추가: 추천 규칙. 외부 라이브러리를 쓰면 Context7, 오피스 파일이 있거나 발표 자료·엑셀을 만들면 문서 스킬, 영상 편집·자막이면 ffmpeg-skill, 홍보 글·손님 인터뷰면 Marketing Skills.
+- 변경: 있으면 좋은 것은 많아도 5개라서, 영상에서는 Lemo Opuscar, 마케팅에서는 Agency Agents 를 「그 밖의 항목」으로 옮김. 목록에는 그대로 있음.
+- 고침: 로그인이 필요 없는 원격 MCP에도 Codex·Antigravity 로그인 안내가 붙던 것.
+- 변경: 마케팅의 빈자리를 글과 이미지로 나눔. 남은 빈자리는 마케팅 이미지, 게임의 재미 확인 2곳.
+
 ## 3.12.0 — 2026-12-26
 - 삭제: Gemini CLI 지원. 설치할 수 있는 AI는 Claude Code, Codex CLI, Antigravity CLI, Grok Build 4종. `--for gemini` 는 이제 모르는 에이전트로 거절. 이미 Gemini CLI 에 설치한 것은 그대로 남음. 구글이 개인용 Gemini CLI 를 Antigravity CLI 로 옮겼으므로([구글 안내](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/)) 구글 쪽은 Antigravity CLI 를 고르면 됨.
 - 삭제: 항목 데이터의 `gext`(Gemini 확장 주소), Graphify·Claude-Mem·Agency Agents 의 Gemini CLI 단계, `GEMINI.md`, 주간 점검의 `gemini-cli` 주제 검색.
