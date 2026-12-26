@@ -31,6 +31,7 @@ Rule: Check work against this. On conflict (breaks a How, drops a What, or costl
 ### Working on this repository
 Also only for agents that change this repository. The steps below come from the project playbook (https://github.com/LeoJung617/project_playbook); you can follow them without having it.
 
+- Documents: `docs/project/`, in Korean (PLAN: why, scope, items R · STUDY: what was found · DESIGN: how it works · PROGRESS: tasks T, where the work stands · OPERATE: what keeps it right after release). The original is here. Start with PROGRESS.md sections 1 and 4, and update the documents in the same commit as the work. What the 1-3-9 lines stand on stays in `PRINCIPLE-LOG.md`.
 - Playbook: 8.0.1 (the edition in use)
 - Apply: full, why in depth
 - Full check: `node installer/build.js` and `node --test installer/test/*.test.js` (CI runs the same tests before a release and before the web pages go out). Single test: `node --test installer/test/<name>.test.js`. Security check: none yet, look through the diff for keys and personal data.
@@ -93,6 +94,7 @@ installer/
   test/         node --test installer/test/*.test.js
 .claude-plugin/marketplace.json, installer/.claude-plugin/plugin.json   plugin definitions (version is the toolkit version)
 CHANGELOG.md   changes per version (top entry = plugin.json version)
+docs/project/   project documents: plan, study, design, progress, operation (public; no secrets, no personal data)
 PRINCIPLE-LOG.md   grounds (facts and assumptions) and change history of the 1-3-9 above; read it on a conflict or a change
 .github/workflows/release.yml   creates release v<version> automatically when a version lands on main
 .github/workflows/watch.yml     every Sunday 05:30 KST the 「주간 점검」 (weekly check) issue, 07:30 agent report (history and health.json live on the watch-data branch)
