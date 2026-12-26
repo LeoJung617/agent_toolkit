@@ -45,12 +45,12 @@ title: Agent Toolkit DESIGN
 | AI 이름 | `claude`, `codex`, `antigravity`, `gemini`, `grok` (`rules.yaml` `engines`와 같아야 함) | 추천, 설치, 웹 화면 |
 | 꼭 필요한 것 | 셋 다 맞을 때만. ① 그 일을 하는 사람 대부분이 챙긴다 ② 빠지면 쓰는 사람이 외면하거나 못 믿는다 ③ 이 도구가 직접 풀고 기본 세팅만으로는 부족하다. 요구마다 공개된 근거 주소가 있어야 한다 (`rules.yaml` `requirements`) | T-05 정답표, T-15 숫자 돌아보기 |
 | 있으면 좋은 것 | 셋 중 일부만 맞는 것. 많아도 5개, 맞는 것이 적으면 채우지 않는다 | T-05 정답표 |
-| 명령의 결과 | `--json`이면 표준 출력에 JSON 하나. 모양은 저장소 AGENTS.md 'Commands' | T-02 낯선 에이전트 시험, T-05 |
+| 명령의 결과 | `--json`이면 표준 출력에 JSON 하나. 모양은 저장소 AGENTS.md 'Commands' | T-05 정답표, R-01 |
 | 버전 | `plugin.json`의 버전, CHANGELOG 맨 위, `node installer/build.js` 결과가 같아야 한다 | 목록이나 동작을 바꾸는 모든 작업 |
 
 ## 3. 항목별
 ### R-01 낯선 에이전트로 끝까지
-- **쓰는 법:** Antigravity CLI(무료 구글 로그인)를 프로젝트 폴더에서 열고 "https://github.com/LeoJung617/agent_toolkit 의 AGENTS.md를 읽고 이 프로젝트에 맞게 세팅해줘"를 보냅니다. (짐작: Codex와 Grok Build는 지금 쓸 계정이 없고 Gemini CLI는 개인 무료 로그인이 끝나서 남은 길이 이것입니다)
+- **쓰는 법:** Antigravity CLI(무료 구글 로그인)를 프로젝트 폴더에서 열고 "https://github.com/LeoJung617/agent_toolkit 의 AGENTS.md를 읽고 이 프로젝트에 맞게 세팅해줘"를 보냅니다. 무료로 해 볼 수 있을 때만 하고, 안 되면 하지 않습니다(Leo, 12-26).
 - **들어가는 것과 나오는 것:** 문장 하나와 프로젝트 폴더가 들어가고, 추천표와 설치 결과, 사람이 뺀 항목이 나옵니다.
 - **규칙과 예외:** 비공개 코드는 Antigravity에 넣지 않기로 했으므로(Leo, 12-24) 공개해도 되는 프로젝트나 시험용 폴더로 합니다. 설치가 평소 환경을 바꾸므로 따로 만든 환경에서 합니다.
 
@@ -60,7 +60,7 @@ title: Agent Toolkit DESIGN
 - **규칙과 예외:** 규칙이 낸 초안만 잽니다. 에이전트가 더하고 뺀 것은 R-01에서 봅니다. 지금은 `cli.test.js`가 웹, 블렌더, 파이썬 서버 같은 경우를 하나씩 보지만 정답표로 모여 있지 않습니다.
 
 ### R-03 Grok Build 실제 확인
-- **쓰는 법:** Grok Build를 쓸 수 있는 컴퓨터에서 플러그인, MCP, 스킬을 하나씩 깝니다. 명령이 문서와 다르면 설치 쪽을 고치고 테스트를 더합니다.
+- **쓰는 법:** `npm i -g @xai-official/grok`으로 Grok Build를 받아 따로 만든 홈 폴더에서 플러그인, MCP, 스킬을 깝니다. 로그인 없이 설치와 목록까지 볼 수 있습니다. 2026-12-26에 끝났습니다.
 
 ### R-04 Windows 설치 확인
 - **쓰는 법:** Leo의 Windows 노트북에서 웹 화면이 만든 명령을 한 번, 그리고 다시 한 번 돌립니다.
