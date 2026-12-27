@@ -231,7 +231,9 @@ async function scan({ sources, items, rules = {}, healthChecks = [], decisions =
     // 라이선스는 있기만 하면 됨 (NOASSERTION = 파일은 있으나 GitHub 이 종류를 못 알아봄)
     if (!hot) { drop.weak++; why[k] = `별 ${c.stars}·증가 부족`; } else if (c.pushedDays > g.maxDaysSincePush) { drop.stale++; why[k] = `커밋 ${c.pushedDays}일 전`; } else if (!c.license) { drop.noLicense++; why[k] = '라이선스 없음'; } else pass1.push(c);
   }
-  pass1.sort((a, b) => (b.grow || 0) - (a.grow || 0) || b.stars - a.stars);
+  // 지난주 후보(weeks > 0)를 먼저 확인합니다. 증가량 순서만 보면 순위가 바뀔 때 2주 연속 기록이 끊깁니다.
+  const wasCand = (c) => ((old.repos[lc(c.full)] || {}).weeks || 0) > 0;
+  pass1.sort((a, b) => wasCand(b) - wasCand(a) || (b.grow || 0) - (a.grow || 0) || b.stars - a.stars);
 
   // 3. 관문 1-b: README 에 설치 명령이 있는지 (상위 maxReadmeChecks 개만)
   const candidates = [];

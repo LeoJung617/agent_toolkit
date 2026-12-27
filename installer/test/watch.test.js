@@ -221,3 +221,16 @@ test('07:30 보고 예약 작업의 일정·프롬프트가 저장소에 있다'
   assert.match(md, /30 7 \* \* 0/);
   assert.match(md, /```text\n[^]*AGENTS\.md[^]*decisions\.json[^]*```/);
 });
+
+test('README 확인 개수가 모자라도 지난주 후보를 먼저 확인해 2주 연속 기록이 이어진다', async () => {
+  const w = baseWorld();
+  const first = await scan({ sources: SOURCES, items: ITEMS, rules: RULES, prev: null, now: new Date(NOW - 7 * 86400000), api: fakeApi(w) });
+  // 이번 주에는 새 저장소가 훨씬 빨리 크고, README 는 하나만 확인할 수 있음
+  w.search.push(repo('rocket/new', { stargazers_count: 90000, created_at: ago(5), topics: ['quantum'] }));
+  w.readme['rocket/new'] = 'npx skills add rocket/new';
+  const sources = { ...SOURCES, gate: { ...SOURCES.gate, maxReadmeChecks: 1 } };
+  const prev = JSON.parse(JSON.stringify(first.snapshot));
+  for (const k of Object.keys(prev.repos)) if (k !== 'hot/tool') prev.repos[k].weeks = 0;
+  const { report } = await scan({ sources, items: ITEMS, rules: RULES, prev, now: NOW, api: fakeApi(w) });
+  assert.deepStrictEqual(report.review.map((c) => c.full), ['hot/tool']);
+});

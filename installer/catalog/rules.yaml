@@ -33,7 +33,7 @@ engines:
 profiles:
   - {id: dev,       name: "웹·앱 개발",        hint: "코드를 짜고 고치고 테스트하는 일", items: [playwright-mcp, unslop, security-audit], more: [ponytail, ui-ux-pro-max, context7, mattpocock-skills, egm]}
   - {id: plan,      name: "기획·설계",          hint: "명세서, 설계 리뷰, 문서 정리", items: [egm], more: [graphify, founder-skill, document-skills]}
-  - {id: research,  name: "리서치",             hint: "웹·SNS 정보 수집과 요약", items: [last30days], more: [agent-reach, playwright-mcp, graphify]}
+  - {id: research,  name: "리서치",             hint: "웹·SNS 정보 수집과 요약", items: [last30days], more: [agent-reach, watch-video, playwright-mcp, graphify]}
   - {id: creative,  name: "영상·3D·사운드",      hint: "영상, 이미지, 3D, 효과음 제작", items: [], more: [hyperframes, ffmpeg-skill, remotion, blender-mcp, earshot]}
   - {id: marketing, name: "마케팅·SNS",          hint: "검색 최적화, 인스타 운영", items: [], more: [marketing-skills, claude-seo, instagram, last30days, agent-reach]}
   - {id: biz,       name: "창업·커리어",         hint: "사업 검증, 구직, 직군별 에이전트", items: [], more: [founder-skill, marketing-skills, career-ops, agency-agents]}
