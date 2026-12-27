@@ -617,16 +617,17 @@
     "name": "Free LLM API",
     "cat": "AI 게이트웨이",
     "tier": "pick",
-    "type": "setting",
+    "type": "mcp",
     "line": "무료 AI 제공사를 /v1 주소 하나로",
     "what": "무료 AI 제공사 수십 곳을 한 주소로 묶어 주는 서버입니다. Docker가 필요하고 제공사마다 약관과 안정성이 다릅니다. 초보자에게는 필요하지 않습니다.",
-    "use": "설치 뒤 통합 키를 받아 npx freellmapi setup-claude 로 연결합니다.",
+    "use": "설치 뒤 새 대화에서 “FreeLLMAPI 설정해줘”라고 말하면, AI가 라우터(Docker)를 깔고 무료 제공사 키를 넣는 화면을 열어 줍니다.",
     "repo": "https://github.com/tashfeenahmed/freellmapi",
     "profiles": [],
     "modes": [
       "saver"
     ],
     "needs": [
+      "node",
       "docker"
     ],
     "flags": [
@@ -637,15 +638,18 @@
     ],
     "steps": [
       {
-        "op": "run",
-        "label": "Free LLM API 설치 (Docker)",
-        "sh": "curl -fsSL https://freellmapi.co/install.sh | bash",
-        "ps": null,
-        "why": "설치 스크립트가 bash 전용입니다. WSL에서 설치하세요."
+        "op": "mcp",
+        "name": "freellmapi",
+        "cmd": [
+          "npx",
+          "-y",
+          "freellmapi",
+          "mcp"
+        ]
       }
     ],
     "after": [
-      "연결: npx freellmapi setup-claude --url http://localhost:3001 --api-key <통합 키>"
+      "새 대화에서 “FreeLLMAPI 설정해줘”라고 말하세요. 설치 단계마다 AI가 확인을 받고, 제공사 키는 대화에 들어가지 않습니다."
     ]
   },
   {
@@ -1475,6 +1479,87 @@
     "after": [
       "FFmpeg 가 없으면 터미널에서 npx ffmpeg-skill setup 을 한 번 실행하세요.",
       "자막을 자동으로 받아쓰려면 npx ffmpeg-skill setup speech 로 음성 인식 모델(약 250MB)을 한 번 받으세요."
+    ]
+  },
+  {
+    "no": 48,
+    "id": "watch-video",
+    "name": "Watch (영상 보기)",
+    "cat": "영상 이해",
+    "tier": "pick",
+    "line": "유튜브·Loom·영상 파일을 AI가 보고 시간까지 짚어 답함",
+    "what": "유튜브 주소, Loom 링크, 내 영상 파일을 AI에게 보여 주고 질문할 수 있게 합니다. 자막과 화면을 읽어 몇 분 몇 초에 무엇이 나오는지 짚어 답합니다. 계정이나 로그인이 필요 없고 자막은 내 컴퓨터에서 받습니다.",
+    "use": "Claude Code 에서 “/watch <유튜브 주소> 핵심 단계 세 가지만 알려줘” 처럼 씁니다. Codex 에서는 영상 링크를 붙이고 물어보세요.",
+    "repo": "https://github.com/clipy-recorder/claude-watch-video",
+    "profiles": [
+      "research",
+      "creative"
+    ],
+    "needs": [
+      "node"
+    ],
+    "flags": [],
+    "agents": [
+      "claude",
+      "codex"
+    ],
+    "steps": [
+      {
+        "op": "plugin",
+        "name": "watch",
+        "src": "clipy-recorder/clipy",
+        "id": "watch@clipy",
+        "agents": [
+          "claude"
+        ]
+      },
+      {
+        "op": "run",
+        "label": "Clipy 영상 보기 스킬 설치 (Codex)",
+        "sh": "npx -y @clipy/cli@latest agents install codex",
+        "ps": "npx -y '@clipy/cli@latest' agents install codex",
+        "agents": [
+          "codex"
+        ]
+      }
+    ],
+    "after": [
+      "Claude Code 는 다시 시작한 뒤 /watch 를 쓰세요.",
+      "내 영상 파일(MP4)의 말을 받아쓰려면 npx @clipy/cli models download english-fast 로 음성 인식 모델을 한 번 받으세요."
+    ]
+  },
+  {
+    "no": 49,
+    "id": "sculta",
+    "name": "Sculta",
+    "cat": "3D 모델링",
+    "tier": "pick",
+    "line": "블렌더 없이 말로 3D 모델을 만드는 엔진과 MCP",
+    "what": "AI가 코드로 3D 부품과 모델을 만들고 GLB·STL·그림 파일로 내보내는 작은 3D 모델링 엔진입니다. 블렌더를 깔 필요가 없어 가볍습니다. 이미 블렌더를 쓰면 Blender MCP 가, 블렌더 없이 모델만 만들면 Sculta 가 맞습니다.",
+    "use": "“지름 40mm 플랜지를 만들어 STL로 저장해줘” 처럼 요청하세요.",
+    "repo": "https://github.com/wrong-nebula/sculta",
+    "profiles": [
+      "creative"
+    ],
+    "needs": [
+      "node"
+    ],
+    "flags": [],
+    "steps": [
+      {
+        "op": "mcp",
+        "name": "sculta",
+        "cmd": [
+          "npx",
+          "-y",
+          "-p",
+          "sculta-3d",
+          "sculta-mcp"
+        ]
+      }
+    ],
+    "after": [
+      "처음 실행 때 npx 가 sculta-3d 패키지를 받습니다(수 MB)."
     ]
   }
 ]

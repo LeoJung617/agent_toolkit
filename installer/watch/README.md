@@ -58,7 +58,7 @@
 
 1. `queries` 로 검색 (`{pushed}` = `maxDaysSincePush` 일 전, `{created}` = `createdWithinDays` 일 전). 이미 목록에 있는 것, 개발 종료(archived)·포크, `excludeName` 에 맞는 이름은 뺌.
 2. 별 `minStars` 이상 **또는** 4주 증가 `minGrowth28d` 이상, 최근 `maxDaysSincePush` 일 안에 커밋, 라이선스 있음.
-3. README 에 설치 명령(`/plugin`, `npx skills add`, `claude mcp add`, `uvx`, `npm i` 등)이 있음. 상위 `maxReadmeChecks` 개만 확인.
+3. README 에 설치 명령(`/plugin`, `npx skills add`, `claude mcp add`, `uvx`, `npm i` 등)이 있음. 상위 `maxReadmeChecks` 개만 확인하되, 지난주 후보를 먼저 확인해 2주 연속 기록이 끊기지 않게 합니다.
 
 GitHub 에는 별 증가(트렌딩) API 가 없어서 매주 별 수를 `watch-data` 브랜치 `snapshot.json` 에 남기고 차이를 셉니다. 기록이 없으면 첫 주는 증가량 없이 나오고, 만든 지 28일 안 된 저장소는 지금 별 수를 증가로 봅니다.
 

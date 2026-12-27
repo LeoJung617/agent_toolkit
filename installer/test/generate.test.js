@@ -44,7 +44,8 @@ for (const osName of ['mac', 'linux', 'wsl']) {
 test('Windows는 bash 전용 항목을 건너뛰고 이유를 남김', () => {
   const g = generate({ os: 'windows', code: true, scope: 'user', ids: all }, CAT);
   const names = g.skipped.map((s) => s.id);
-  assert.ok(names.includes('freellmapi') && names.includes('agency-agents') && names.includes('craft-anything'));
+  assert.ok(names.includes('agency-agents') && names.includes('craft-anything'));
+  assert.ok(!names.includes('freellmapi'), 'Free LLM API 는 3.14.0 부터 설정용 MCP 라 Windows 에서도 설치');
   assert.ok(g.script.includes("'cmd','/c','npx'"), 'npx MCP는 cmd /c 로 감쌈');
   assert.ok(!g.script.split(/\r\n/).some((l) => l.startsWith("'@")), "here-string 을 끊는 줄이 없음");
   // PowerShell 에서 따옴표 없는 @이름 은 스플래팅으로 해석됨

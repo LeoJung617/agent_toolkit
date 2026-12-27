@@ -6,6 +6,10 @@
     { "date": "2026-12-27", "kind": "candidate", "target": "coreyhaines31/marketingskills", "name": "Marketing Skills", "verdict": "넣음", "why": "마케팅 글과 손님 조사 빈자리를 채움 (Leo가 준 55가지 가이드)" },
     { "date": "2026-12-27", "kind": "candidate", "target": "upstash/context7", "name": "Context7", "verdict": "넣음", "why": "최신 라이브러리 문서를 찾는 도구가 없었음 (55가지 가이드)" },
     { "date": "2026-12-27", "kind": "candidate", "target": "anthropics/skills", "name": "문서 스킬 (Anthropic)", "verdict": "넣음", "why": "오피스 문서를 다루는 도구가 없었음 (55가지 가이드)" },
-    { "date": "2026-12-27", "kind": "candidate", "target": "kajisho5/ffmpeg-skill", "name": "ffmpeg-skill", "verdict": "넣음", "why": "찍어 둔 영상을 편집하는 도구가 없었음 (55가지 가이드)" }
+    { "date": "2026-12-27", "kind": "candidate", "target": "kajisho5/ffmpeg-skill", "name": "ffmpeg-skill", "verdict": "넣음", "why": "찍어 둔 영상을 편집하는 도구가 없었음 (55가지 가이드)" },
+    { "date": "2026-12-27", "kind": "candidate", "target": "clipy-recorder/claude-watch-video", "name": "Watch (영상 보기)", "verdict": "넣음", "why": "영상 내용을 읽는 도구가 없었음. 계정 없이 Claude·Codex 에서 됨 (#60)" },
+    { "date": "2026-12-27", "kind": "candidate", "target": "wrong-nebula/sculta", "name": "Sculta", "verdict": "넣음", "why": "블렌더 없이 도는 3D 모델링 MCP. Blender MCP 와 함께 둠 (#60)" },
+    { "date": "2026-12-27", "kind": "item", "target": "freellmapi", "name": "Free LLM API", "verdict": "바꿈", "why": "README 의 설정용 MCP 로 설치해 Windows·모든 AI 에서 됨 (#60)" },
+    { "date": "2026-12-27", "kind": "candidate", "target": "NousResearch/hermes-agent", "name": "Hermes Agent", "verdict": "탈락", "why": "플러그인·스킬이 아니라 그 자체가 에이전트라 목록 범위 밖 (#60)" }
   ]
 }
